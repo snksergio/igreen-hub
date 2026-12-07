@@ -14,13 +14,13 @@
   :root {
     --bg: #000805;
     --primary: oklch(0.6413 0.1653 152.96);
-    --primary-hover: oklch(0.70 0.17 152.96);
+    --primary-hover: oklch(0.58 0.155 152.96); /* escurece no hover: o branco do texto ganha contraste */
     --primary-glow: oklch(0.80 0.19 152);
     --primary-deep: oklch(0.42 0.11 155);
     --text: #fff;
     --text-desc: rgba(196, 226, 212, .55);
     --text-muted: rgba(255, 255, 255, .55);
-    --text-subtle: rgba(255, 255, 255, .4);
+    --text-subtle: rgba(255, 255, 255, .5); /* 5:1 sobre o fundo */
     --line: rgba(255, 255, 255, .08);
     --radius: 14px;
     --ease: cubic-bezier(.22, 1, .36, 1);
@@ -43,7 +43,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* ================= Estrutura ================= */
-  .app { position: relative; min-height: 100svh; overflow: clip; }
+  .app { position: relative; min-height: 100svh; overflow: clip; --dur: 9s; /* tempo de cada destaque: ~3 palavras por segundo */ }
   .app::before {
     content: ""; position: absolute; inset: 0; z-index: 0;
     background: radial-gradient(70% 70% at 78% 45%, rgba(18, 140, 80, .16), transparent 70%);
@@ -51,7 +51,12 @@
   }
   .foto { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
   .cena { position: absolute; inset: 0; }
-  .cena img { width: 100%; height: 100%; object-fit: cover; transition: filter .6s var(--ease); }
+  /* Uma foto por destaque, empilhadas. A da vez aparece e se aproxima devagar durante o tempo dela */
+  .cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: filter .6s var(--ease), opacity 1s var(--ease); }
+  .cena img.is-ativa { opacity: 1; }
+  .cena img.is-ativa, .cena img.is-saindo { animation: aproxima var(--dur) linear both; }
+  @keyframes aproxima { from { transform: scale(1); } to { transform: scale(1.045); } }
+  .app[data-pausado] .cena img { animation-play-state: paused; }
   .inicio, .passo { position: relative; z-index: 2; }
   body[data-view="passo"] .inicio, body[data-view="inicio"] .passo { display: none; }
 
@@ -107,13 +112,58 @@
   h1 em { font-style: normal; color: var(--primary); }
   .label {
     display: block;
-    font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    font-size: 12px; font-weight: 700; line-height: 1.3;
     letter-spacing: .04em; text-transform: uppercase;
     color: var(--text-muted);
   }
 
   /* Descrição em 3 linhas fixas no desktop, a primeira a mais longa */
   .desc { margin-top: 22px; font-size: 15.5px; line-height: 1.6; font-weight: 500; color: var(--text-desc); white-space: nowrap; }
+
+  /* ---------- Destaques: seguro auto e proteção veicular se alternam ----------
+     Selo, título e descrição de cada destaque ficam empilhados no mesmo lugar: a altura é a do
+     maior e nada pula na troca. O que sai sobe e some; o que entra sobe de baixo, logo depois. */
+  .troca { display: grid; }
+  .troca > * { grid-area: 1 / 1; }
+  .troca > :not(.is-ativo) { opacity: 0; visibility: hidden; transform: translateY(10px); }
+  .troca > .is-ativo { transition: opacity .55s var(--ease) .2s, transform .7s var(--ease) .2s; }
+  .troca > .sai { visibility: visible; opacity: 0; transform: translateY(-8px); transition: opacity .22s ease-in, transform .22s ease-in; }
+  .troca--pill { margin-top: 30px; justify-items: start; }
+  .troca--pill .pill { margin-top: 0; }
+
+  /* Linha do tempo, como nos stories: uma barra por destaque, que enche no tempo dele.
+     No desktop fica no pé da foto; no celular, no topo. */
+  .h-nav {
+    position: absolute; z-index: 3;
+    left: calc(var(--col, 0px) + 64px); right: 24px; bottom: clamp(20px, 5vh, 48px);
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  .h-nav > * { pointer-events: auto; }
+  .h-abas { align-items: center; }
+  .h-aba .dc-aba__barra::after { display: none; }
+  .h-aba__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--primary-glow); transform: scaleX(0); transform-origin: left; }
+  .h-aba.is-feita .h-aba__fill { transform: none; }
+  .h-aba[aria-current="true"] .h-aba__fill { animation: encher var(--dur) linear forwards; }
+  @keyframes encher { to { transform: none; } }
+  .app[data-pausado] .h-aba__fill { animation-play-state: paused; }
+  .h-pausa {
+    flex: none; width: 34px; height: 34px; margin: 0 5px 0 3px;
+    display: grid; place-items: center;
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%;
+    background: rgba(255, 255, 255, .04); color: rgba(255, 255, 255, .8);
+    cursor: pointer; transition: background .2s, color .2s;
+  }
+  .h-pausa svg { width: 13px; height: 13px; }
+  .h-pausa:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .h-pausa:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .provisoria {
+    position: absolute; z-index: 3; top: 24px; right: 24px;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(0, 8, 5, .6); border: 1px solid rgba(255, 255, 255, .12);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+  }
+  body[data-view="passo"] .h-nav, body[data-view="passo"] .provisoria { display: none; }
 
   /* ---------- Bloco das modalidades: formatos para comparar ---------- */
   .fmt { margin-top: clamp(20px, 3.4vh, 32px); }
@@ -365,7 +415,7 @@
   .sim:hover { color: #fff; background: rgba(255, 255, 255, .04); }
   .sim:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-  .passo__nota { margin-top: 22px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, .32); }
+  .passo__nota { margin-top: 22px; text-align: center; font-size: 12px; color: var(--text-subtle); }
 
   /* ================= Detalhe (modal) =================
      Ilustração e nome no topo, depois o que a pessoa precisa saber, uma informação por linha
@@ -589,6 +639,11 @@
     .marca { display: flex; justify-content: center; }
     .marca img { height: 26px; }
     .pill { margin-top: 18px; }
+    .troca--pill { margin-top: 18px; justify-items: center; }
+    .h-nav { left: 16px; right: 16px; top: 14px; bottom: auto; }
+    .h-abas { width: 100%; max-width: 440px; }
+    .h-aba { flex: 1; min-width: 0; }
+    .provisoria { top: 84px; right: 16px; }
     h1 { font-size: clamp(31px, 8.6vw, 42px); margin-top: 16px; }
     .desc { margin-inline: auto; margin-top: 14px; font-size: 14.5px; max-width: 360px; white-space: normal; text-wrap: pretty; }
     .desc br { display: none; }
@@ -642,13 +697,13 @@
     .tab__rot {
       grid-column: 1 / -1; justify-self: center;
       margin-top: -11px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
-      background: #06100b; font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+      background: #06100b; font-size: 12px; font-weight: 600; color: var(--text-muted);
     }
     .tab__linha--topo .tab__rot { display: none; }
     .tab__cel { align-items: flex-start; gap: 7px; padding: 10px 12px 14px; font-size: 13px; }
     .tab__cel > svg { width: 16px; height: 16px; margin-top: 1px; }
     .tab__chips { gap: 4px; }
-    .tab__chips span { padding: 3px 8px; font-size: 11.5px; }
+    .tab__chips span { padding: 3px 8px; font-size: 12px; }
     .tab__linha--topo .tab__cel { padding: 50px 10px 8px; }
     .tab__ilu { top: -42px; left: 4px; width: 92px; height: 92px; }
     .tab__linha--topo .d-tipo { font-size: 11px; padding: 3px 8px; }
@@ -682,7 +737,8 @@
     .dc-card, .dc-aba, .dc-aba__barra::after, .dc-aba__nome, .dc-aba__nome img { transition: none; }
     .lado__item, .lado__item::before, .lado__item .tok, .lado__ilu img, .lado__ilu::before { transition: none; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    .toast, .cena img { transition: none; }
+    .toast, .cena img, .troca > * { transition: none !important; }
+    .cena img.is-ativa, .cena img.is-saindo { animation: none; }
   }
 </style>
 </head>
@@ -705,29 +761,56 @@
   <symbol id="i-placa" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h3M6 14h5M14 10h4M15 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-traco" viewBox="0 0 24 24"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></symbol>
 </svg>
 
 <main class="app">
   <div class="foto" aria-hidden="false">
     <div class="cena">
-      <img src="img/hero-seguros.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <!-- 1 · seguro auto: foto provisória, depois entra a do embaixador da BP -->
+      <img class="is-ativa" src="img/hero-seguro-provisoria.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <!-- 2 · proteção veicular -->
+      <img src="img/hero-seguros.webp" alt="" width="1536" height="1024">
     </div>
   </div>
+
+  <!-- Linha do tempo dos destaques -->
+  <div class="h-nav">
+    <div class="dc-abas h-abas" role="group" aria-label="Destaques: seguro auto e proteção veicular">
+      <button class="dc-aba h-aba" type="button" aria-current="true"><span class="dc-aba__barra"><span class="h-aba__fill"></span></span><span class="dc-aba__nome"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288">Seguro auto</span></button>
+      <button class="dc-aba h-aba" type="button" aria-current="false"><span class="dc-aba__barra"><span class="h-aba__fill"></span></span><span class="dc-aba__nome"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288">Proteção veicular</span></button>
+      <button class="h-pausa" type="button" aria-label="Pausar a troca automática"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
+    </div>
+  </div>
+  <span class="provisoria">Foto provisória</span>
 
   <!-- ===== Tela 1 · boas-vindas ===== -->
   <section class="inicio" aria-labelledby="titulo">
     <div class="inicio__col">
       <div class="marca reveal" style="--i:0"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28"></div>
 
-      <div class="pill reveal" style="--i:1">
-        <span class="pill__tag"><svg aria-hidden="true"><use href="#i-raio"/></svg>Proteção automotiva</span>
-        <span class="pill__text">Seguro auto e proteção veicular</span>
+      <div class="troca troca--pill reveal" style="--i:1">
+        <div class="pill is-ativo" data-s="0">
+          <span class="pill__tag"><svg aria-hidden="true"><use href="#i-seguro"/></svg>Seguro auto</span>
+          <span class="pill__text">Com a BP Seguradora</span>
+        </div>
+        <div class="pill" data-s="1" aria-hidden="true">
+          <span class="pill__tag"><svg aria-hidden="true"><use href="#i-protecao"/></svg>Proteção veicular</span>
+          <span class="pill__text">Programa associativo</span>
+        </div>
       </div>
 
-      <h1 class="reveal" id="titulo" style="--i:2">Proteção inteligente<br> para quem <em>aproveita</em><br> cada caminho</h1>
+      <h1 class="troca reveal" id="titulo" style="--i:2">
+        <span class="is-ativo" data-s="0">Seguro auto<br> para quem <em>aproveita</em><br> cada caminho</span>
+        <span data-s="1" aria-hidden="true">Proteção veicular<br> para quem <em>aproveita</em><br> cada caminho</span>
+      </h1>
 
-      <p class="desc reveal" style="--i:3">A iGreen protege seu carro com seguro auto ou proteção<br> veicular, cotação 100% digital e pagamento<br> mensal que cabe no bolso.</p>
+      <div class="troca reveal" style="--i:3">
+        <p class="desc is-ativo" data-s="0">Apólice no seu nome com a BP Seguradora, assistência<br> 24h em todo o Brasil e cotação 100% digital,<br> sem análise de perfil.</p>
+        <p class="desc" data-s="1" aria-hidden="true">Proteção mútua entre associados, com guincho e carro<br> reserva no plano Completa e cotação 100% digital,<br> num processo descomplicado.</p>
+      </div>
 
       <div class="fmt reveal" style="--i:4">
         <!-- 1 · Lista: um card, divisor de ponta a ponta -->
@@ -1066,6 +1149,70 @@
   }
   addEventListener('popstate', () => ir(location.hash === '#modalidades' ? 'passo' : 'inicio', { historico: false }));
   if (location.hash === '#modalidades') document.body.dataset.view = 'passo';
+
+  // ---------- Destaques da tela inicial ----------
+  // A barra da aba da vez enche em --dur; quando termina, passa para o próximo destaque.
+  // Pausar é pausar a animação da barra (e a aproximação da foto), então o tempo continua de onde parou.
+  // Motivos de pausa: o botão, o mouse sobre o texto, o foco de teclado no texto, um modal aberto,
+  // outra tela, a aba do navegador escondida e o "reduzir movimento" do aparelho (aí começa pausado).
+  const app = document.querySelector('.app');
+  const hNav = document.querySelector('.h-nav');
+  const hAbas = [...hNav.querySelectorAll('.h-aba')];
+  const hPausa = hNav.querySelector('.h-pausa');
+  const fotos = [...document.querySelectorAll('.cena img')];
+  const grupos = [...document.querySelectorAll('.inicio .troca')];
+  const provisoria = document.querySelector('.provisoria');
+  const coluna = document.querySelector('.inicio__col');
+  let hAtual = 0;
+  const pausas = new Set();
+  function hPintar() {
+    app.toggleAttribute('data-pausado', pausas.size > 0);
+    const peloBotao = pausas.has('botao');
+    hPausa.setAttribute('aria-label', peloBotao ? 'Continuar a troca automática' : 'Pausar a troca automática');
+    hPausa.querySelector('use').setAttribute('href', peloBotao ? '#i-play' : '#i-pausa');
+  }
+  function pausar(motivo, sim) { if (sim) pausas.add(motivo); else pausas.delete(motivo); hPintar(); }
+  const reiniciar = (el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+  function hMostrar(i) {
+    i = (i + hAbas.length) % hAbas.length;
+    const antes = hAtual;
+    hAtual = i;
+    hAbas.forEach((a, k) => { a.setAttribute('aria-current', String(k === i)); a.classList.toggle('is-feita', k < i); });
+    reiniciar(hAbas[i].querySelector('.h-aba__fill'));
+    if (antes === i) return;
+    fotos.forEach((f, k) => {
+      clearTimeout(f._t);
+      f.classList.remove('is-saindo');
+      if (k === antes) { f.classList.remove('is-ativa'); f.classList.add('is-saindo'); f._t = setTimeout(() => f.classList.remove('is-saindo'), 1100); }
+      if (k === i) { f.classList.add('is-ativa'); reiniciar(f); }
+    });
+    grupos.forEach((g) => [...g.children].forEach((el) => {
+      const k = Number(el.dataset.s);
+      clearTimeout(el._t);
+      el.classList.remove('sai');
+      if (k === antes) { el.classList.remove('is-ativo'); el.classList.add('sai'); el._t = setTimeout(() => el.classList.remove('sai'), 260); }
+      el.classList.toggle('is-ativo', k === i);
+      el.setAttribute('aria-hidden', String(k !== i));
+    }));
+    provisoria.hidden = i !== 0;
+  }
+  hNav.addEventListener('animationend', (e) => {
+    if (e.target.classList.contains('h-aba__fill') && e.target.closest('.h-aba') === hAbas[hAtual]) hMostrar(hAtual + 1);
+  });
+  hAbas.forEach((a, k) => a.addEventListener('click', () => hMostrar(k)));
+  hPausa.addEventListener('click', () => pausar('botao', !pausas.has('botao')));
+  coluna.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausar('mouse', true); });
+  coluna.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pausar('mouse', false); });
+  coluna.addEventListener('focusin', (e) => pausar('foco', e.target.matches(':focus-visible')));
+  coluna.addEventListener('focusout', (e) => { if (!coluna.contains(e.relatedTarget)) pausar('foco', false); });
+  const olharModais = () => pausar('modal', dlg.open || dlg2.open);
+  [dlg, dlg2].forEach((d) => new MutationObserver(olharModais).observe(d, { attributes: true, attributeFilter: ['open'] }));
+  const olharTela = () => pausar('tela', document.body.dataset.view !== 'inicio');
+  new MutationObserver(olharTela).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  document.addEventListener('visibilitychange', () => pausar('oculto', document.hidden));
+  if (reduz.matches) pausas.add('botao');
+  if (document.hidden) pausas.add('oculto');
+  olharTela();
 
   document.addEventListener('click', (e) => {
     const outra = e.target.closest('[data-outra]');
