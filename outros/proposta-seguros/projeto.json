@@ -1,28 +1,12 @@
 {
   "nome": "Seguros: escolha da modalidade",
-  "descricao": "Proposta para a entrada da cotação da iGreen Seguros: boas-vindas com destaques de seguro auto e proteção veicular, detalhe de cada modalidade e comparação lado a lado.",
+  "descricao": "Proposta para a entrada da cotação da iGreen Seguros: boas-vindas, detalhe de cada modalidade e comparação lado a lado entre seguro auto e proteção veicular.",
   "tipo": "proposta",
   "atualizado": "2026-12-07",
   "status": "rascunho",
   "paginas": [
-    {
-      "nome": "Boas-vindas",
-      "arquivo": "index.html"
-    },
-    {
-      "nome": "Comparação das modalidades",
-      "arquivo": "index.html#modalidades"
-    }
+    { "nome": "Boas-vindas", "arquivo": "index.html" },
+    { "nome": "Comparação das modalidades", "arquivo": "index.html#modalidades" }
   ],
-  "tags": [
-    "seguro auto",
-    "proteção veicular",
-    "cotação",
-    "comparativo",
-    "associação",
-    "seguradora",
-    "carro",
-    "plano",
-    "carrossel"
-  ]
+  "tags": ["seguro auto", "proteção veicular", "cotação", "comparativo", "associação", "seguradora", "carro", "plano"]
 }
