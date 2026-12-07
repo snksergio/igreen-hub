@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iGreen Seguros</title>
+<meta name="theme-color" content="#000805">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  /* Mesma base da tela inicial do Conexão Green (institucional/tela-inicial-conexao-green):
+     cores, rótulo, vidro, selos e botão. O conteúdo e o passo 1 são de Seguros. */
+  :root {
+    --bg: #000805;
+    --primary: oklch(0.6413 0.1653 152.96);
+    --primary-hover: oklch(0.70 0.17 152.96);
+    --primary-glow: oklch(0.80 0.19 152);
+    --primary-deep: oklch(0.42 0.11 155);
+    --text: #fff;
+    --text-desc: rgba(196, 226, 212, .55);
+    --text-muted: rgba(255, 255, 255, .55);
+    --text-subtle: rgba(255, 255, 255, .4);
+    --line: rgba(255, 255, 255, .08);
+    --radius: 14px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --col-w: 476px;
+    --gutter: clamp(24px, 8.5vw, 168px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  ul { list-style: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ================= Estrutura ================= */
+  .app { position: relative; min-height: 100svh; overflow: clip; }
+  .app::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(70% 70% at 78% 45%, rgba(18, 140, 80, .16), transparent 70%);
+    pointer-events: none;
+  }
+  .foto { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .cena { position: absolute; inset: 0; }
+  .cena img { width: 100%; height: 100%; object-fit: cover; transition: filter .6s var(--ease); }
+  .inicio, .passo { position: relative; z-index: 2; }
+  body[data-view="passo"] .inicio, body[data-view="inicio"] .passo { display: none; }
+
+  /* ================= Tela 1 · boas-vindas ================= */
+  .inicio {
+    min-height: 100svh;
+    display: flex; align-items: center;
+    padding: clamp(24px, 5vh, 56px) 0 clamp(24px, 5vh, 56px) max(var(--gutter), calc((100vw - 69svh - var(--col-w)) / 2));
+    pointer-events: none;
+  }
+  .inicio__col { width: var(--col-w); max-width: 100%; pointer-events: auto; }
+  .marca img { height: 28px; width: auto; }
+
+  /* Foto do desktop: 100% da altura, 3:2. A cena começa em ~54% do quadro e fica na posição mais à
+     esquerda entre "começar 40px depois da coluna" e "encostar na borda direita". */
+  @media (min-width: 1024px) {
+    .app { --col: calc(max(var(--gutter), calc((100vw - 69svh - var(--col-w)) / 2)) + var(--col-w)); }
+    .foto { container-type: size; }
+    .cena {
+      inset: auto; top: 0;
+      left: max(calc(var(--col) + 40px - 81cqh), calc(100cqw - 150cqh));
+      height: 100%; aspect-ratio: 3 / 2;
+    }
+    .cena img {
+      -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 40%);
+              mask-image: linear-gradient(to right, transparent 12%, #000 40%);
+    }
+  }
+
+  .pill {
+    margin-top: 30px;
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
+    font-size: 12px; font-weight: 600; line-height: 1;
+  }
+  .pill__tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 9px; border-radius: 999px; background: var(--primary); white-space: nowrap; }
+  .pill__tag svg { width: 14px; height: 14px; }
+  .pill__text { padding: 0 12px 0 8px; white-space: nowrap; }
+
+  /* Régua do título: linhas 1 e 2 parecidas, linha 3 mais curta, como em "Energia inteligente /
+     para quem valoriza / cada centavo". ~430px de largura a 46px. */
+  h1 {
+    margin-top: 30px;
+    font-size: clamp(34px, 3.2vw, 48px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  h1 em { font-style: normal; color: var(--primary); }
+  .label {
+    display: block;
+    font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    letter-spacing: .04em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Descrição em 3 linhas fixas no desktop, a primeira a mais longa */
+  .desc { margin-top: 22px; font-size: 15.5px; line-height: 1.6; font-weight: 500; color: var(--text-desc); white-space: nowrap; }
+
+  /* ---------- Bloco das modalidades: formatos para comparar ---------- */
+  .fmt { margin-top: clamp(20px, 3.4vh, 32px); }
+  .fmt > [data-f] { display: none; }
+  body[data-formato="lista"] .fmt > [data-f="lista"],
+  body[data-formato="lado"] .fmt > [data-f="lado"],
+  body[data-formato="lado2"] .fmt > [data-f="lado2"] { display: block; }
+
+  /* Ícone dos produtos, no mesmo desenho em todos os formatos */
+  .tok {
+    flex: none; display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(145deg, oklch(0.74 0.17 152), var(--primary) 55%, oklch(0.52 0.14 154));
+    box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--primary) 85%, transparent), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  .tok.b {
+    color: var(--primary-glow);
+    background: linear-gradient(145deg, oklch(0.40 0.09 155), oklch(0.27 0.06 158));
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  .tok svg { width: 22px; height: 22px; }
+  .vidro {
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+
+  /* Título do bloco: discreto, como o nome de uma seção */
+  .fmt__titulo { margin-bottom: 12px; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--text-muted); }
+
+  /* Nome e descrição de cada modalidade nos formatos de lista: a descrição cabe em uma linha */
+  .mtxt { flex: 1; min-width: 0; }
+  .mtxt b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+  .mtxt small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mseta { flex: none; width: 18px; height: 18px; color: var(--text-subtle); transition: transform .2s var(--ease), color .2s; }
+  button:hover > .mseta { transform: translateX(3px); color: var(--primary-glow); }
+
+  /* 1 · Lista: um card só, com divisor de ponta a ponta */
+  .lista__card { overflow: hidden; }
+  .lista__card button {
+    width: 100%; display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; border: 0; background: none; cursor: pointer; text-align: left;
+    transition: background .2s;
+  }
+  .lista__card button + button { border-top: 1px solid var(--line); }
+  .lista__card button:hover { background: rgba(255, 255, 255, .04); }
+  .lista__card button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+  /* 2 · Lado a lado: as duas abertas no mesmo card, com divisor de ponta a ponta.
+     Passar o mouse acende uma e apaga um pouco a outra. */
+  .lado__card { position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 22px; }
+  .lado__card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line); z-index: 1; pointer-events: none; }
+  .lado__item {
+    position: relative;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 18px; border: 0; background: none; text-align: left; cursor: pointer;
+    transition: opacity .3s;
+  }
+  .lado__item::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(130% 100% at 0% 0%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 62%);
+    opacity: 0; transition: opacity .35s; pointer-events: none;
+  }
+  .lado__item > * { position: relative; }
+  .lado__item:hover::before, .lado__item:focus-visible::before { opacity: 1; }
+  .lado__card:hover .lado__item:not(:hover) { opacity: .55; }
+  .lado__item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .lado__item .tok { transition: transform .45s var(--ease); }
+  .lado__item:hover .tok { transform: translateY(-2px) scale(1.05); }
+  .lado__item b { margin-top: 14px; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .lado__item small { margin-top: 4px; font-size: 13px; line-height: 1.45; font-weight: 500; color: var(--text-muted); text-wrap: balance; }
+  .lado__ver { margin-top: auto; padding-top: 14px; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--text-subtle); transition: color .2s; }
+  .lado__ver svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
+  .lado__item:hover .lado__ver { color: var(--primary-glow); }
+  .lado__item:hover .lado__ver svg { transform: translateX(3px); }
+
+  /* 3 · Lado a lado 2: título em branco, as duas descrições com duas linhas e
+     uma ilustração 3D no lugar do ícone */
+  .lado--b .fmt__titulo { color: #fff; font-weight: 600; }
+  .lado__ilu { display: block; width: 96px; height: 96px; margin: -6px 0 0 -8px; }
+  .lado__ilu::before {
+    content: ""; position: absolute; inset: 18% 12% 6%; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 42%, transparent), transparent);
+    filter: blur(10px); opacity: .8; transition: opacity .4s;
+  }
+  .lado__ilu img { position: relative; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+  .lado__item:hover .lado__ilu img { transform: translateY(-3px) rotate(-3deg) scale(1.05); }
+  .lado__item:hover .lado__ilu::before { opacity: 1; }
+  .lado--b .lado__item b { margin-top: 8px; }
+  .lado--b .lado__item small { min-height: calc(1.45em * 2); color: var(--text-desc); }
+  .lado--b .lado__ver { padding-top: 22px; }
+
+  .cta-wrap { margin-top: 28px; }
+  .cta {
+    width: 100%; height: 60px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    border: 0; border-radius: var(--radius);
+    background: var(--primary);
+    font-size: 16px; font-weight: 700; color: #fff;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--primary) 70%, transparent);
+    transition: background-color .2s, transform .1s;
+  }
+  .cta svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+  .cta:hover { background: var(--primary-hover); }
+  .cta:hover svg { transform: translateX(3px); }
+  .cta:active { transform: translateY(1px); }
+  .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .alt { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .link {
+    border: 0; background: none; padding: 0; cursor: pointer;
+    font-weight: 600; color: var(--primary-glow);
+    text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--primary-glow) 45%, transparent);
+  }
+  .link:hover { text-decoration-color: var(--primary-glow); }
+  .link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+  /* ================= Tela 2 · passo 1, escolher a modalidade ================= */
+  body[data-view="passo"] .cena img { filter: blur(12px) brightness(.28) saturate(1); }
+  .passo {
+    --pad: clamp(20px, 5vw, 72px);
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    padding: clamp(20px, 3.5vh, 40px) var(--pad) 28px;
+  }
+  /* o conteúdo fica no meio da altura que sobra abaixo do topo */
+  .passo__corpo {
+    margin-block: auto; padding: clamp(12px, 3vh, 32px) 0 8px;
+    /* Medidas da tabela, que o título e a nota também usam para ficar no eixo dos dois cards.
+       A tabela anda para a esquerda o quanto a coluna dos rótulos ocupa (sem encostar na borda);
+       título e nota ocupam só a largura dos cards, alinhados a eles. */
+    --rot: 216px;
+    --gap: 22px;
+    --tw: min(1080px, 100%);
+    --ml: max(calc(16px - var(--pad)), calc((100% - var(--tw)) / 2 - (var(--rot) + var(--gap)) / 2));
+  }
+  .passo__head, .passo__nota { width: calc(var(--tw) - var(--rot) - var(--gap)); margin-left: calc(var(--ml) + var(--rot) + var(--gap)); }
+  .passo__top { width: min(1320px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .passo__top .voltar { justify-self: start; }
+  .voltar {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 14px 0 10px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(0, 8, 5, .5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: 13.5px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+  }
+  .voltar svg { width: 16px; height: 16px; }
+  .voltar:hover { color: #fff; border-color: rgba(255, 255, 255, .25); }
+  .voltar:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .passo__top .marca img { height: 24px; }
+
+  /* Comparação: uma tabela de verdade. As linhas vão de ponta a ponta, atravessando os dois
+     cards; a linha sob o mouse acende e o card sob o mouse também. Cada card tem o seu CTA. */
+  .passo__head { text-align: center; }
+  .passo__head h2 { font-size: clamp(30px, 2.7vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; }
+  .passo__head h2 em { font-style: normal; color: var(--primary); }
+  .passo__head p { margin: 14px auto 0; max-width: 720px; font-size: 15.5px; line-height: 1.5; font-weight: 500; color: var(--text-desc); text-wrap: pretty; }
+
+  .tab {
+    position: relative;
+    width: var(--tw);
+    /* o topo deixa espaço para a ilustração que sai do card */
+    margin: clamp(60px, 8vh, 76px) 0 0 var(--ml);
+    display: grid; grid-template-columns: var(--rot) 1fr 1fr; grid-template-rows: repeat(8, auto);
+    column-gap: var(--gap);
+  }
+  .tab__painel {
+    grid-row: 1 / -1;
+    border-radius: 28px; border: 1px solid rgba(255, 255, 255, .09);
+    /* base escura por baixo do vidro, para a foto não aparecer através do texto */
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)), rgba(4, 12, 8, .78);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 40px 80px -44px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+    transition: border-color .3s, box-shadow .3s, background .3s;
+  }
+  .tab__painel[data-col="seguro"] { grid-column: 2; }
+  .tab__painel[data-col="protecao"] { grid-column: 3; }
+  .tab:has([data-col="seguro"]:hover) .tab__painel[data-col="seguro"],
+  .tab:has([data-col="protecao"]:hover) .tab__painel[data-col="protecao"],
+  .tab:has([data-col="seguro"]:focus-within) .tab__painel[data-col="seguro"],
+  .tab:has([data-col="protecao"]:focus-within) .tab__painel[data-col="protecao"] {
+    border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+    background:
+      linear-gradient(170deg, color-mix(in oklab, var(--primary) 16%, transparent), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), rgba(4, 12, 8, .78);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent), 0 40px 80px -40px color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  /* quem chega pelo detalhe vê o card daquela modalidade acender um instante */
+  .tab__painel.chegou { animation: chegou 1.9s var(--ease) .35s both; }
+  @keyframes chegou {
+    0%, 45% { border-color: color-mix(in oklab, var(--primary) 85%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent), 0 40px 80px -36px color-mix(in oklab, var(--primary) 60%, transparent); }
+  }
+
+  .tab__linha { position: relative; z-index: 1; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 1px solid var(--line); }
+  .tab__linha--topo { border-top: 0; }
+  .tab__linha:not(.tab__linha--topo)::before {
+    content: ""; position: absolute; inset: 4px 0; border-radius: 12px;
+    background: rgba(255, 255, 255, .045);
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .tab__linha:hover::before { opacity: 1; }
+  .tab__rot {
+    position: relative; display: flex; align-items: center; padding: 16px 16px;
+    font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--text-muted);
+    transition: color .2s;
+  }
+  .tab__linha:hover .tab__rot { color: #fff; }
+  .tab__cel {
+    position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 28px;
+    font-size: 15px; font-weight: 600; line-height: 1.45;
+  }
+  .tab__cel > svg { flex: none; width: 18px; height: 18px; color: var(--primary-glow); }
+  .tab__cel.nao { font-weight: 500; color: var(--text-subtle); }
+  .tab__cel.nao > svg { color: var(--text-subtle); }
+  .tab__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab__chips span { padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+
+  /* cabeçalho de cada card: a ilustração sai pela borda de cima */
+  .tab__linha--topo .tab__cel { display: block; padding: 66px 28px 16px; }
+  .tab__ilu { position: absolute; top: -54px; left: 18px; width: 124px; height: 124px; pointer-events: none; }
+  .tab__ilu::before {
+    content: ""; position: absolute; inset: 22% 14% 4%; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 50%, transparent), transparent);
+    filter: blur(12px); opacity: .7; transition: opacity .4s;
+  }
+  .tab__ilu img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5)); transition: transform .6s var(--ease); }
+  .tab:has([data-col="seguro"]:hover) [data-col="seguro"] .tab__ilu img,
+  .tab:has([data-col="protecao"]:hover) [data-col="protecao"] .tab__ilu img { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+  .tab:has([data-col="seguro"]:hover) [data-col="seguro"] .tab__ilu::before,
+  .tab:has([data-col="protecao"]:hover) [data-col="protecao"] .tab__ilu::before { opacity: 1; }
+  .tab__linha--topo .d-tipo { margin-top: 0; }
+  .tab__linha--topo h3 { margin-top: 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .tab__linha--topo p { margin-top: 6px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--text-desc); }
+
+  /* CTA de cada card, logo abaixo do nome, como num card de plano */
+  .tab__acao { display: grid; gap: 4px; margin-top: 20px; }
+  .tab__acao .cta { height: 54px; font-size: 15.5px; }
+  .sim {
+    height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 12px; background: none; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+    transition: color .2s, background .2s;
+  }
+  .sim svg { width: 18px; height: 18px; }
+  .sim:hover { color: #fff; background: rgba(255, 255, 255, .04); }
+  .sim:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .passo__nota { margin-top: 22px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, .32); }
+
+  /* ================= Detalhe (modal) =================
+     Ilustração e nome no topo, depois o que a pessoa precisa saber, uma informação por linha
+     (rótulo pequeno em cima, resposta grande embaixo). No celular vira uma folha que sobe do pé. */
+  dialog {
+    margin: auto; width: min(440px, calc(100% - 32px)); max-width: none;
+    max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain;
+    border: 1px solid rgba(255, 255, 255, .1); border-radius: 28px;
+    background:
+      radial-gradient(90% 46% at 18% 0%, color-mix(in oklab, var(--primary) 24%, transparent), transparent 70%),
+      #07110c;
+    color: var(--text);
+    padding: 22px 24px 18px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  dialog::backdrop { background: rgba(0, 4, 2, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  dialog[open] { animation: subir .4s var(--ease); }
+  @keyframes subir { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .x {
+    position: absolute; right: 16px; top: 16px; z-index: 1; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .75);
+    display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s;
+  }
+  .x:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .x:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .x svg { width: 16px; height: 16px; }
+  .d-conteudo.troca { animation: entrar .45s var(--ease); }
+  .d-ilu { position: relative; display: block; width: 116px; height: 116px; margin: -6px 0 0 -10px; }
+  .d-ilu::before {
+    content: ""; position: absolute; inset: 18% 12% 6%; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 45%, transparent), transparent);
+    filter: blur(12px);
+  }
+  .d-ilu img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .d-tipo {
+    display: inline-flex; margin-top: 8px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; color: var(--primary-glow);
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
+    border: 1px solid color-mix(in oklab, var(--primary) 32%, transparent);
+  }
+  .d-titulo { margin-top: 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .d-sub { margin-top: 6px; font-size: 14.5px; line-height: 1.5; font-weight: 500; color: var(--text-desc); }
+  .d-fatos { margin-top: 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+  .d-fato { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; }
+  .d-fato + .d-fato { border-top: 1px solid var(--line); }
+  .d-fato__ico {
+    flex: none; width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: var(--primary-glow); background: color-mix(in oklab, var(--primary) 14%, transparent);
+  }
+  .d-fato__ico svg { width: 18px; height: 18px; }
+  .d-fato__k { display: block; font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--text-muted); }
+  .d-fato__v { display: block; margin-top: 3px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .d-planos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .d-planos span { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+  dialog .cta { margin-top: 20px; height: 56px; font-size: 15.5px; }
+  .d-outra {
+    width: 100%; height: 48px; margin-top: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 12px; background: none;
+    font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .d-outra img { width: 30px; height: 30px; object-fit: contain; }
+  .d-outra:hover { background: rgba(255, 255, 255, .04); color: #fff; }
+  .d-outra:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+  /* ================= Detalhe, variação carrossel =================
+     As duas modalidades em cards lado a lado: o atual no centro e a borda do outro aparecendo.
+     A ilustração sai pela borda de cima do card. Bolinhas e setas ficam fora do card. */
+  #detalhe2 {
+    --card: min(440px, calc(100vw - 64px));
+    width: min(600px, 100vw); max-width: 100vw; max-height: 100dvh;
+    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .dc-trilho {
+    display: flex; align-items: stretch; gap: 16px;
+    padding: 74px calc((100% - var(--card)) / 2) 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    overscroll-behavior-x: contain; scrollbar-width: none;
+    /* o card vizinho some aos poucos na lateral, em vez de ser cortado seco */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 calc((100% - var(--card)) / 2), #000 calc((100% + var(--card)) / 2), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 calc((100% - var(--card)) / 2), #000 calc((100% + var(--card)) / 2), transparent);
+  }
+  .dc-trilho::-webkit-scrollbar { display: none; }
+  .dc-slide { flex: none; width: var(--card); scroll-snap-align: center; display: flex; }
+  .dc-slide:not(.is-ativo) { cursor: pointer; }
+  .dc-card {
+    position: relative; flex: 1;
+    display: flex; flex-direction: column;
+    padding: 90px 24px 20px; border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background:
+      radial-gradient(90% 40% at 22% 0%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 70%),
+      #07110c;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .07);
+    transition: opacity .4s var(--ease), transform .5s var(--ease);
+  }
+  .dc-slide:not(.is-ativo) .dc-card { opacity: .6; transform: scale(.95); }
+  .dc-slide:not(.is-ativo):hover .dc-card { opacity: .8; }
+  .dc-ilu {
+    position: absolute; top: -66px; left: 12px;
+    width: 150px; height: 150px;
+    transition: transform .6s var(--ease);
+  }
+  .dc-ilu::before {
+    content: ""; position: absolute; inset: 22% 14% 4%; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 50%, transparent), transparent);
+    filter: blur(14px);
+  }
+  .dc-ilu img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55)); }
+  /* ao virar a ativa, a ilustração chega com um pequeno giro e depois flutua */
+  .dc-slide.is-ativo .dc-ilu { animation: chega .75s var(--ease) both, flutua 5s ease-in-out .75s infinite; }
+  @keyframes chega { from { transform: translateY(18px) scale(.84) rotate(-7deg); } }
+  @keyframes flutua { 50% { transform: translateY(-5px); } }
+  .dc-card .d-tipo { margin-top: 0; align-self: flex-start; }
+  .dc-card .cta { margin-top: auto; }
+  .dc-card .d-fatos { margin-bottom: 20px; }
+  .dc-nav { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 0 calc(18px + env(safe-area-inset-bottom)); }
+  /* Paginação: uma barra por modalidade, com o nome embaixo, como nos stories.
+     A barra da modalidade aberta acende e o nome fica branco. */
+  .dc-abas {
+    display: flex; gap: 4px; padding: 5px; border-radius: 18px;
+    background: rgba(6, 15, 11, .78); border: 1px solid rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .dc-aba {
+    display: flex; flex-direction: column; gap: 9px;
+    min-width: 150px; padding: 10px 14px; border: 0; border-radius: 13px;
+    background: none; text-align: left; cursor: pointer; transition: background .3s;
+  }
+  .dc-aba__barra { position: relative; display: block; width: 100%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+  .dc-aba__barra::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--primary-glow);
+    transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease);
+  }
+  .dc-aba__nome { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--text-subtle); transition: color .3s; }
+  .dc-aba__nome img { flex: none; width: 22px; height: 22px; object-fit: contain; opacity: .55; filter: saturate(.4); transition: opacity .3s, filter .3s; }
+  .dc-aba[aria-current="true"] { background: rgba(255, 255, 255, .05); }
+  .dc-aba[aria-current="true"] .dc-aba__barra::after { transform: none; }
+  .dc-aba[aria-current="true"] .dc-aba__nome { color: #fff; }
+  .dc-aba[aria-current="true"] .dc-aba__nome img { opacity: 1; filter: none; }
+  .dc-aba:not([aria-current="true"]):hover { background: rgba(255, 255, 255, .03); }
+  .dc-aba:not([aria-current="true"]):hover .dc-aba__nome { color: rgba(255, 255, 255, .8); }
+  .dc-aba:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  /* No celular as setas saem: troca-se pelas abas ou arrastando o card */
+  @media (max-width: 560px) {
+    .dc-nav .dc-seta { display: none; }
+    .dc-nav { padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+    #detalhe2 .dc-trilho { padding-top: 62px; }
+    .dc-aba { min-width: 0; gap: 7px; padding: 8px 12px; }
+    .dc-aba__nome { font-size: 12.5px; }
+  }
+  .dc-seta {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid rgba(255, 255, 255, .14); background: rgba(7, 17, 12, .7); color: #fff;
+    cursor: pointer; transition: background .2s, border-color .2s, opacity .2s;
+  }
+  .dc-seta svg { width: 16px; height: 16px; }
+  .dc-seta:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); }
+  .dc-seta:disabled { opacity: .3; cursor: default; }
+  .dc-seta:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* Seletor do modal (só para comparar as duas propostas) */
+  .seletor {
+    position: fixed; top: 12px; right: 12px; z-index: 30;
+    display: flex; align-items: center; gap: 2px;
+    padding: 3px 3px 3px 10px; border-radius: 999px;
+    background: rgba(4, 12, 8, .72); border: 1px solid rgba(255, 255, 255, .1);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .55);
+  }
+  .seletor > span { margin-right: 4px; }
+  .seletor button { white-space: nowrap; height: 24px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, .7); cursor: pointer; }
+  .seletor button[aria-pressed="true"] { background: color-mix(in oklab, var(--primary) 45%, transparent); color: #fff; }
+  .seletor button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  /* Escondido por padrão: só aparece abrindo com ?modal= (ex.: ?modal=atual) */
+  body:not([data-comparar]) .seletor,
+  body[data-view="passo"] .seletor { display: none; }
+
+  /* O título do passo recebe o foco ao trocar de tela (para o leitor de tela), mas não é clicável: sem anel */
+  #passoTitulo:focus, .passo:focus { outline: none; }
+
+  /* ================= Toast ================= */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 40;
+    max-width: calc(100% - 32px);
+    transform: translate(-50%, 16px);
+    padding: 12px 16px; border-radius: 12px;
+    background: #0d1f16; border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+    font-size: 14px; line-height: 1.4;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s var(--ease);
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ================= Movimento ================= */
+  .reveal { animation: reveal .7s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
+  @keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
+  /* Passagem para o passo 1: a tela inteira entra de uma vez (cards e conteúdo juntos) */
+  ::view-transition-group(*) { animation-duration: .65s; animation-timing-function: var(--ease); }
+  ::view-transition-old(root) { animation: sair .3s var(--ease) both; }
+  ::view-transition-new(root) { animation: entrar .55s var(--ease) .12s both; }
+  @keyframes sair { to { opacity: 0; transform: translateY(-8px); } }
+  @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+  .passo.sem-vt { animation: entrar .5s var(--ease) both; }
+
+  /* ================= Tablet e celular ================= */
+  @media (max-width: 1023px) {
+    .foto {
+      position: relative; height: clamp(300px, 70vw, 560px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 94%);
+              mask-image: linear-gradient(to bottom, #000 50%, transparent 94%);
+    }
+    .cena img { object-position: 74% 52%; }
+    .inicio { min-height: 0; display: block; padding: 0 20px 24px; margin-top: -88px; }
+    .inicio__col { margin: 0 auto; width: auto; max-width: 440px; text-align: center; }
+    .marca { display: flex; justify-content: center; }
+    .marca img { height: 26px; }
+    .pill { margin-top: 18px; }
+    h1 { font-size: clamp(31px, 8.6vw, 42px); margin-top: 16px; }
+    .desc { margin-inline: auto; margin-top: 14px; font-size: 14.5px; max-width: 360px; white-space: normal; text-wrap: pretty; }
+    .desc br { display: none; }
+    .fmt { margin-top: 22px; text-align: left; }
+    .fmt > [data-f] > .fmt__titulo { text-align: center; }
+    .lado__item { padding: 16px 14px; }
+    .lista__card button { padding: 14px; gap: 12px; }
+    .lado__ilu { width: 80px; height: 80px; margin: -4px 0 0 -6px; }
+    .lado--b .lado__item { padding: 16px 12px; }
+    .lado--b .lado__item small { font-size: 12.5px; }
+    .mtxt small { white-space: normal; }
+    .cta-wrap {
+      position: sticky; bottom: 0; z-index: 5;
+      margin: 18px -20px 0;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 62%, color-mix(in srgb, var(--bg) 0%, transparent));
+    }
+    .toast { bottom: calc(120px + env(safe-area-inset-bottom)); }
+    #detalhe {
+      margin: auto 0 0; width: 100%; max-height: calc(100dvh - 24px);
+      border-radius: 28px 28px 0 0; border-bottom: 0;
+      padding: 20px 20px calc(14px + env(safe-area-inset-bottom));
+    }
+    #detalhe[open] { animation: folha .45s var(--ease); }
+    @keyframes folha { from { transform: translateY(100%); } }
+    .d-ilu { width: 100px; height: 100px; }
+    .dc-card { padding: 84px 20px 18px; }
+    .dc-ilu { width: 136px; height: 136px; top: -60px; left: 8px; }
+    .dc-slide:not(.is-ativo) .dc-card { transform: none; }
+    .seletor { top: 10px; right: 10px; }
+    .d-titulo { font-size: 24px; }
+
+    body[data-view="passo"] .foto { position: absolute; height: 260px; }
+    .passo { --pad: 16px; padding: 16px var(--pad) 24px; }
+    .passo__head p { font-size: 14px; }
+    .passo__corpo { --rot: 136px; --gap: 12px; }
+    .tab__rot { padding: 16px 10px; font-size: 13px; }
+    .tab__cel { padding: 16px 18px; font-size: 14px; }
+    .tab__linha--topo .tab__cel { padding: 62px 18px 14px; }
+  }
+  /* Celular: os dois cards seguem lado a lado; cada rótulo vira uma etiqueta sobre a linha
+     que ele nomeia, atravessando os dois cards */
+  @media (max-width: 719px) {
+    .passo__corpo { padding-top: 22px; --rot: 0px; --gap: 0px; }
+    .passo__head h2 { font-size: 27px; }
+    .tab { margin-top: 56px; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+    .tab__painel { border-radius: 20px; }
+    .tab__painel[data-col="seguro"] { grid-column: 1; }
+    .tab__painel[data-col="protecao"] { grid-column: 2; }
+    .tab__linha::before { display: none; }
+    .tab__rot {
+      grid-column: 1 / -1; justify-self: center;
+      margin-top: -11px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
+      background: #06100b; font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    }
+    .tab__linha--topo .tab__rot { display: none; }
+    .tab__cel { align-items: flex-start; gap: 7px; padding: 10px 12px 14px; font-size: 13px; }
+    .tab__cel > svg { width: 16px; height: 16px; margin-top: 1px; }
+    .tab__chips { gap: 4px; }
+    .tab__chips span { padding: 3px 8px; font-size: 11.5px; }
+    .tab__linha--topo .tab__cel { padding: 50px 10px 8px; }
+    .tab__ilu { top: -42px; left: 4px; width: 92px; height: 92px; }
+    .tab__linha--topo .d-tipo { font-size: 11px; padding: 3px 8px; }
+    .tab__linha--topo h3 { margin-top: 8px; font-size: 17px; }
+    .tab__linha--topo p { font-size: 12.5px; }
+    .tab__acao { margin-top: 14px; gap: 2px; }
+    .tab__acao .cta { height: 46px; font-size: 14px; gap: 8px; }
+    .tab__acao .cta svg { width: 16px; height: 16px; }
+    .cta-ext { display: none; }
+    .sim { height: auto; min-height: 40px; padding: 6px 4px; font-size: 12px; line-height: 1.3; text-align: center; }
+    .sim svg { display: none; }
+    .passo__nota { margin-top: 18px; padding: 0 8px; }
+  }
+  @media (max-width: 600px) {
+    .foto { height: clamp(290px, 86vw, 470px); }
+    .cena { inset: 0 auto 0 0; width: 190%; transform: translateX(-46%); }
+    .cena img { object-position: 50% 55%; }
+    .inicio { margin-top: -82px; }
+  }
+  @media (max-width: 400px) {
+    .pill { font-size: 11px; }
+    .pill__tag { padding: 6px 10px 6px 8px; }
+    .pill__text { padding: 0 10px 0 6px; }
+    h1 { font-size: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, dialog[open], .passo.sem-vt, .d-conteudo.troca, .dc-slide.is-ativo .dc-ilu { animation: none; }
+    .dc-trilho { scroll-behavior: auto; }
+    .tab__painel, .tab__ilu img, .tab__linha::before, .tab__painel.chegou { transition: none; animation: none; }
+    .dc-card, .dc-aba, .dc-aba__barra::after, .dc-aba__nome, .dc-aba__nome img { transition: none; }
+    .lado__item, .lado__item::before, .lado__item .tok, .lado__ilu img, .lado__ilu::before { transition: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    .toast, .cena img { transition: none; }
+  }
+</style>
+</head>
+<body data-view="inicio" data-formato="lado2">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-raio" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4 14h7l-1.5 8L19 10h-7l1.5-8Z"/></symbol>
+  <symbol id="i-seguro" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8c-.5 0-1 .16-1.55.37-.53.2-1.16.47-1.95.83-1.13.5-2.65 1.08-4.25 1.54-.74.21-1.27.4-1.63.63-.57.38-.81.92-.89 1.57-.07.52-.07 1.08-.07 1.93v2.27c0 3.4 1.6 6.05 3.4 7.94 1.8 1.9 3.88 3.2 5.2 3.9.56.3 1.04.52 1.74.52s1.18-.22 1.74-.52c1.32-.7 3.4-2 5.2-3.9 1.8-1.89 3.4-4.54 3.4-7.94V6.67c0-.85 0-1.41-.07-1.93-.08-.65-.32-1.19-.89-1.57-.36-.23-.89-.42-1.63-.63-1.6-.46-3.12-1.04-4.25-1.54-.79-.36-1.42-.63-1.95-.83C13 1.96 12.5 1.8 12 1.8Zm3.96 7.2a.85.85 0 0 1 0 1.2l-4.62 4.62a.85.85 0 0 1-1.2 0l-2.26-2.26a.85.85 0 1 1 1.2-1.2l1.66 1.66 4.02-4.02a.85.85 0 0 1 1.2 0Z"/></symbol>
+  <symbol id="i-protecao" viewBox="0 0 24 24"><path d="M9 2.4 14.6 4.5v4.6c0 3.6-2.4 6.6-5.6 8.4-3.2-1.8-5.6-4.8-5.6-8.4V4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" opacity=".55"/><path fill="currentColor" d="M15.2 6.2c.2 0 .4.03.6.1l4.6 1.75c.5.2.85.68.85 1.22v3.85c0 3.9-2.6 7.1-5.65 8.85-.25.15-.55.15-.8 0-3.05-1.75-5.65-4.95-5.65-8.85V9.27c0-.54.35-1.02.85-1.22l4.6-1.75c.2-.07.4-.1.6-.1Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.6 12.3 3 3 5.9-6.1" fill="none" stroke="#04140b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 20.5h17M5 20.5V9.2L12 4.5l7 4.7v11.3M9.5 20.5v-5h5v5M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 11.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8ZM2.8 20c.5-3.3 3-5.6 6.2-5.6s5.7 2.3 6.2 5.6M15.6 4.7a3.4 3.4 0 0 1 0 6.3M17.6 14.7c2 .7 3.3 2.6 3.6 5.3"/></symbol>
+  <symbol id="i-cartao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.5 5.5h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5ZM3 10h18M7 15h4"/></symbol>
+  <symbol id="i-camadas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3.5 8.5 4.7-8.5 4.7-8.5-4.7L12 3.5ZM3.5 12.2l8.5 4.7 8.5-4.7M3.5 16.1l8.5 4.7 8.5-4.7"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.6Z"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-placa" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h3M6 14h5M14 10h4M15 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-traco" viewBox="0 0 24 24"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></symbol>
+</svg>
+
+<main class="app">
+  <div class="foto" aria-hidden="false">
+    <div class="cena">
+      <img src="img/hero-seguros.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </div>
+  </div>
+
+  <!-- ===== Tela 1 · boas-vindas ===== -->
+  <section class="inicio" aria-labelledby="titulo">
+    <div class="inicio__col">
+      <div class="marca reveal" style="--i:0"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28"></div>
+
+      <div class="pill reveal" style="--i:1">
+        <span class="pill__tag"><svg aria-hidden="true"><use href="#i-raio"/></svg>Proteção automotiva</span>
+        <span class="pill__text">Seguro auto e proteção veicular</span>
+      </div>
+
+      <h1 class="reveal" id="titulo" style="--i:2">Proteção inteligente<br> para quem <em>aproveita</em><br> cada caminho</h1>
+
+      <p class="desc reveal" style="--i:3">A iGreen protege seu carro com seguro auto ou proteção<br> veicular, cotação 100% digital e pagamento<br> mensal que cabe no bolso.</p>
+
+      <div class="fmt reveal" style="--i:4">
+        <!-- 1 · Lista: um card, divisor de ponta a ponta -->
+        <div class="lista" data-f="lista">
+          <p class="fmt__titulo">Modalidades para cada tipo de motorista</p>
+          <div class="lista__card vidro">
+            <button type="button" data-mod="seguro" aria-haspopup="dialog"><span class="tok"><svg aria-hidden="true"><use href="#i-seguro"/></svg></span><span class="mtxt"><b>Seguro auto</b><small>Com seguradora e assistência 24h</small></span><svg class="mseta" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button type="button" data-mod="protecao" aria-haspopup="dialog"><span class="tok b"><svg aria-hidden="true"><use href="#i-protecao"/></svg></span><span class="mtxt"><b>Proteção veicular</b><small>Associação de proteção mútua</small></span><svg class="mseta" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+        </div>
+
+        <!-- 2 · Lado a lado: as duas abertas -->
+        <div class="lado" data-f="lado">
+          <p class="fmt__titulo">Modalidades para cada tipo de motorista</p>
+          <div class="lado__card vidro">
+          <button class="lado__item" type="button" data-mod="seguro" aria-haspopup="dialog">
+            <span class="tok"><svg aria-hidden="true"><use href="#i-seguro"/></svg></span>
+            <b>Seguro auto</b>
+            <small>Com seguradora e assistência 24h</small>
+            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </button>
+          <button class="lado__item" type="button" data-mod="protecao" aria-haspopup="dialog">
+            <span class="tok b"><svg aria-hidden="true"><use href="#i-protecao"/></svg></span>
+            <b>Proteção veicular</b>
+            <small>Associação de proteção mútua</small>
+            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </button>
+          </div>
+        </div>
+
+        <!-- 3 · Lado a lado 2: título em branco, descrições do mesmo tamanho e ilustração 3D -->
+        <div class="lado lado--b" data-f="lado2">
+          <p class="fmt__titulo">Modalidades para cada tipo de motorista</p>
+          <div class="lado__card vidro">
+          <button class="lado__item" type="button" data-mod="seguro" aria-haspopup="dialog">
+            <span class="lado__ilu"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+            <b>Seguro auto</b>
+            <small>Com seguradora e assistência 24h</small>
+            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </button>
+          <button class="lado__item" type="button" data-mod="protecao" aria-haspopup="dialog">
+            <span class="lado__ilu"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+            <b>Proteção veicular</b>
+            <small>Programa associativo de proteção mútua</small>
+            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-wrap reveal" style="--i:5">
+        <button class="cta" type="button" data-ir="passo">Começar cotação<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <p class="alt">Só quer ver o preço? <button class="link" type="button" data-avisar="Na tela real, seguiria para a simulação rápida pela placa.">Simule pela placa, sem CPF</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tela 2 · passo 1: escolher a modalidade, comparando lado a lado ===== -->
+  <section class="passo" aria-labelledby="passoTitulo" tabindex="-1">
+    <div class="passo__top">
+      <button class="voltar" type="button" data-ir="inicio"><svg aria-hidden="true"><use href="#i-volta"/></svg>Voltar</button>
+      <div class="marca"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="75" height="24"></div>
+    </div>
+
+    <div class="passo__corpo">
+      <div class="passo__head">
+        <h2 id="passoTitulo">Como você quer <em>proteger</em> seu carro?</h2>
+        <p>As duas cuidam do seu carro. Compare quem garante, os planos e como você paga.</p>
+      </div>
+
+      <div class="tab" role="table" aria-label="Seguro auto e proteção veicular, lado a lado">
+      <span class="tab__painel" data-col="seguro" aria-hidden="true"></span>
+      <span class="tab__painel" data-col="protecao" aria-hidden="true"></span>
+      <div class="tab__linha tab__linha--topo" role="row" style="grid-row: 1">
+        <span class="tab__rot" role="columnheader"><span class="sr-only">Comparação</span></span>
+        <div class="tab__cel" data-col="seguro" role="columnheader">
+          <span class="tab__ilu"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+          <span class="d-tipo">Com seguradora</span>
+          <h3>Seguro auto</h3>
+          <p>Apólice no seu nome, com a BP Seguradora</p>
+          <div class="tab__acao">
+            <button class="cta" type="button" data-avisar="Na tela real, seguiria para a proposta com CPF de seguro auto (passo 1 de 4)."><span>Cotar seguro<span class="cta-ext"> auto</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <button class="sim" type="button" data-avisar="Na tela real, seguiria para a simulação rápida de seguro auto pela placa."><svg aria-hidden="true"><use href="#i-placa"/></svg>Simular pela placa, sem CPF</button>
+          </div>
+        </div>
+        <div class="tab__cel" data-col="protecao" role="columnheader">
+          <span class="tab__ilu"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+          <span class="d-tipo">Associativa</span>
+          <h3>Proteção veicular</h3>
+          <p>Programa associativo de proteção mútua</p>
+          <div class="tab__acao">
+            <button class="cta" type="button" data-avisar="Na tela real, seguiria para a proposta com CPF de proteção veicular (passo 1 de 4)."><span>Cotar proteção<span class="cta-ext"> veicular</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <button class="sim" type="button" data-avisar="Na tela real, seguiria para a simulação rápida de proteção veicular pela placa."><svg aria-hidden="true"><use href="#i-placa"/></svg>Simular pela placa, sem CPF</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 2">
+        <span class="tab__rot" role="rowheader">Quem garante</span>
+        <div class="tab__cel" data-col="seguro" role="cell">Uma seguradora, a BP Seguradora</div>
+        <div class="tab__cel" data-col="protecao" role="cell">Uma associação, com os associados</div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 3">
+        <span class="tab__rot" role="rowheader">Planos</span>
+        <div class="tab__cel" data-col="seguro" role="cell"><span class="tab__chips"><span>Premium</span><span>Parcial</span><span>Basic</span></span></div>
+        <div class="tab__cel" data-col="protecao" role="cell"><span class="tab__chips"><span>Completa</span><span>Furto e Roubo</span></span></div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 4">
+        <span class="tab__rot" role="rowheader">Como você paga</span>
+        <div class="tab__cel" data-col="seguro" role="cell">Prêmio mensal</div>
+        <div class="tab__cel" data-col="protecao" role="cell">Taxa de adesão e mensalidade</div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 5">
+        <span class="tab__rot" role="rowheader">Desconto no cartão ou Pix</span>
+        <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Com desconto</div>
+        <div class="tab__cel nao" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-traco"/></svg>Sem desconto</div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 6">
+        <span class="tab__rot" role="rowheader">Cobertura</span>
+        <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Roubo, furto, colisão e mais</div>
+        <div class="tab__cel" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Colisão, roubo, furto e terceiros, no plano Completa</div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 7">
+        <span class="tab__rot" role="rowheader">Assistência</span>
+        <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>24h em todo o Brasil</div>
+        <div class="tab__cel" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Guincho e carro reserva, no plano Completa</div>
+      </div>
+      <div class="tab__linha" role="row" style="grid-row: 8">
+        <span class="tab__rot" role="rowheader">Contratação</span>
+        <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Sem análise de perfil</div>
+        <div class="tab__cel" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Processo descomplicado</div>
+      </div>
+      </div>
+
+      <p class="passo__nota">Seguro auto operado por BP Seguradora S.A. · Código Susep 01546 · CNPJ 50.180.527/0001-13</p>
+    </div>
+  </section>
+</main>
+
+<!-- Seletor do modal, só para comparar as duas propostas -->
+<div class="seletor" role="group" aria-label="Modelo do detalhe das modalidades">
+  <span>Modal</span>
+  <button type="button" data-modelo="carrossel">Carrossel</button>
+  <button type="button" data-modelo="atual">Anterior</button>
+</div>
+
+<!-- Detalhe das modalidades -->
+<dialog id="detalhe" aria-labelledby="dTitulo">
+  <button class="x" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="d-conteudo" id="dConteudo"></div>
+  <button class="cta" type="button" data-ir="passo">Começar cotação<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+  <button class="d-outra" type="button" id="dOutra"></button>
+</dialog>
+
+<!-- Detalhe das modalidades, variação carrossel -->
+<dialog id="detalhe2" aria-labelledby="dcT-seguro">
+  <div class="dc-trilho" aria-roledescription="carrossel" aria-label="Modalidades de proteção"></div>
+  <div class="dc-nav">
+    <button class="dc-seta" type="button" data-dc="-1" aria-label="Modalidade anterior"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+    <div class="dc-abas">
+      <button class="dc-aba" type="button"><span class="dc-aba__barra"></span><span class="dc-aba__nome"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288">Seguro auto</span></button>
+      <button class="dc-aba" type="button"><span class="dc-aba__barra"></span><span class="dc-aba__nome"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288">Proteção veicular</span></button>
+    </div>
+    <button class="dc-seta" type="button" data-dc="1" aria-label="Próxima modalidade"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  const avisar = (txt) => {
+    toast.textContent = txt;
+    toast.classList.add('is-on');
+    clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('is-on'), 2600);
+  };
+
+  // As informações de cada modalidade (as mesmas da tela de hoje, em palavras simples)
+  const MODS = {
+    seguro: {
+      nome: 'Seguro auto', tipo: 'Com seguradora', sub: 'Apólice no seu nome, com a BP Seguradora',
+      ilu: 'img/ilustra-seguro.webp', ver: 'Ver o seguro auto', outra: 'protecao',
+      itens: [
+        ['#i-predio', 'Quem garante', 'Uma seguradora, a BP Seguradora'],
+        ['#i-cartao', 'Como você paga', 'Prêmio mensal, com desconto no cartão ou Pix'],
+        ['#i-camadas', 'Planos', ['Premium', 'Parcial', 'Basic']],
+        ['#i-estrela', 'Destaque', 'Assistência 24h em todo o Brasil'],
+      ],
+    },
+    protecao: {
+      nome: 'Proteção veicular', tipo: 'Associativa', sub: 'Programa associativo de proteção mútua',
+      ilu: 'img/ilustra-protecao.webp', ver: 'Ver a proteção veicular', outra: 'seguro',
+      itens: [
+        ['#i-pessoas', 'Quem garante', 'Uma associação, com os associados'],
+        ['#i-cartao', 'Como você paga', 'Taxa de adesão e mensalidade'],
+        ['#i-camadas', 'Planos', ['Completa', 'Furto e Roubo']],
+        ['#i-estrela', 'Destaque', 'Guincho e carro reserva, no plano Completa'],
+      ],
+    },
+  };
+  const fato = ([ico, k, v]) => `<li class="d-fato"><span class="d-fato__ico"><svg aria-hidden="true"><use href="${ico}"/></svg></span><span><span class="d-fato__k">${k}</span>${Array.isArray(v) ? `<span class="d-planos">${v.map((x) => `<span>${x}</span>`).join('')}</span>` : `<span class="d-fato__v">${v}</span>`}</span></li>`;
+
+  const corpo = (m, id) => `<span class="d-tipo">${m.tipo}</span>
+      <h2 class="d-titulo" id="${id}">${m.nome}</h2>
+      <p class="d-sub">${m.sub}</p>
+      <ul class="d-fatos">${m.itens.map(fato).join('')}</ul>`;
+
+  const dlg = document.getElementById('detalhe');
+  const conteudo = document.getElementById('dConteudo');
+  const outraBtn = document.getElementById('dOutra');
+  function mostrarDetalhe(mod, trocar = false) {
+    const m = MODS[mod];
+    if (!m) return;
+    const o = MODS[m.outra];
+    dlg.dataset.mod = mod;
+    conteudo.innerHTML = `<span class="d-ilu"><img src="${m.ilu}" alt="" width="288" height="288"></span>${corpo(m, 'dTitulo')}`;
+    outraBtn.innerHTML = `<img src="${o.ilu}" alt="">${o.ver}`;
+    outraBtn.dataset.outra = m.outra;
+    if (trocar) {
+      conteudo.classList.remove('troca'); void conteudo.offsetWidth; conteudo.classList.add('troca');
+      dlg.scrollTop = 0;
+    }
+  }
+  function abrirDetalhe(mod) {
+    if (document.body.dataset.modelo === 'carrossel') { abrirCarrossel(mod); return; }
+    mostrarDetalhe(mod);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
+  // ---------- Variação carrossel: os dois cards num trilho que desliza ----------
+  const ORDEM = ['seguro', 'protecao'];
+  const dlg2 = document.getElementById('detalhe2');
+  const trilho = dlg2.querySelector('.dc-trilho');
+  trilho.innerHTML = ORDEM.map((k, i) => {
+    const m = MODS[k];
+    return `<div class="dc-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${ORDEM.length}: ${m.nome}">
+      <article class="dc-card">
+        <button class="x" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <span class="dc-ilu"><img src="${m.ilu}" alt="" width="288" height="288"></span>
+        ${corpo(m, 'dcT-' + k)}
+        <button class="cta" type="button" data-ir="passo">Começar cotação<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </article>
+    </div>`;
+  }).join('');
+  const slides = [...trilho.children];
+  const pontos = [...dlg2.querySelectorAll('.dc-aba')];
+  const [antes, depois] = dlg2.querySelectorAll('.dc-seta');
+  let atual = 0;
+  const largura = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  function marcar(i) {
+    atual = i;
+    slides.forEach((sl, k) => { sl.classList.toggle('is-ativo', k === i); sl.querySelector('.dc-card').inert = k !== i; });
+    pontos.forEach((pt, k) => pt.setAttribute('aria-current', k === i));
+    const focado = document.activeElement;
+    antes.disabled = i === 0;
+    depois.disabled = i === slides.length - 1;
+    if ((focado === antes || focado === depois) && focado.disabled) (focado === antes ? depois : antes).focus();
+    dlg2.setAttribute('aria-labelledby', 'dcT-' + ORDEM[i]);
+  }
+  function irPara(i, suave = true) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    marcar(i);
+    trilho.scrollTo({ left: i * largura(), behavior: suave && !reduz.matches ? 'smooth' : 'instant' });
+  }
+  function abrirCarrossel(mod) {
+    const i = Math.max(0, ORDEM.indexOf(mod));
+    marcar(i);
+    dlg2.showModal();
+    trilho.scrollTo({ left: i * largura(), behavior: 'instant' });
+    dlg2.scrollTop = 0;
+  }
+  let quadro;
+  trilho.addEventListener('scroll', () => {
+    cancelAnimationFrame(quadro);
+    quadro = requestAnimationFrame(() => { const i = Math.round(trilho.scrollLeft / largura()); if (i !== atual) marcar(i); });
+  });
+  trilho.addEventListener('click', (e) => {
+    const sl = e.target.closest('.dc-slide');
+    if (sl && !sl.classList.contains('is-ativo')) { e.stopPropagation(); irPara(slides.indexOf(sl)); }
+  });
+  pontos.forEach((pt, k) => pt.addEventListener('click', () => irPara(k)));
+  dlg2.querySelectorAll('[data-dc]').forEach((b) => b.addEventListener('click', () => irPara(atual + Number(b.dataset.dc))));
+  document.addEventListener('keydown', (e) => {
+    if (!dlg2.open) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); irPara(atual + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(atual - 1); }
+  });
+
+  // Passo 1: quem chega pelo detalhe vê o card daquela modalidade acender um instante
+  function realcar(mod) {
+    const painel = document.querySelector(`.tab__painel[data-col="${mod}"]`);
+    if (!painel) return;
+    painel.classList.remove('chegou'); void painel.offsetWidth; painel.classList.add('chegou');
+  }
+
+  // Formato do bloco das modalidades: o escolhido é o Lado a lado 2. Os outros seguem
+  // abrindo por ?formato=lista ou ?formato=lado, para comparar.
+  const params = new URLSearchParams(location.search);
+  const f0 = params.get('formato');
+  document.body.dataset.formato = ['lista', 'lado'].includes(f0) ? f0 : 'lado2';
+
+  // Modelo do modal: o carrossel é o padrão; o anterior segue abrindo por ?modal=atual.
+  // O seletor só aparece quando a página abre com ?modal=, para comparar.
+  if (params.has('modal')) document.body.dataset.comparar = '';
+  function modelo(v) {
+    v = v === 'atual' ? 'atual' : 'carrossel';
+    document.body.dataset.modelo = v;
+    document.querySelectorAll('.seletor [data-modelo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modelo === v));
+    if (v === 'atual') params.set('modal', v); else params.delete('modal');
+    history.replaceState(history.state, '', (params.toString() ? '?' + params : location.pathname) + location.hash);
+  }
+  modelo(params.get('modal'));
+
+  // Troca de tela. Onde o navegador permite, a tela nova entra inteira de uma vez.
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)');
+  function ir(view, { historico = true, mod = null } = {}) {
+    if (document.body.dataset.view === view) return;
+    const trocar = () => { document.body.dataset.view = view; window.scrollTo(0, 0); if (view === 'passo' && mod && !reduz.matches) realcar(mod); };
+    if (document.startViewTransition && !reduz.matches && !document.hidden) {
+      const vt = document.startViewTransition(trocar);
+      vt.ready.catch(() => {}); // se a passagem for interrompida, a troca acontece sem animação
+      vt.finished.then(() => focar(view), () => focar(view));
+    } else {
+      trocar();
+      const passo = document.querySelector('.passo');
+      passo.classList.remove('sem-vt'); void passo.offsetWidth;
+      if (view === 'passo' && !reduz.matches) passo.classList.add('sem-vt');
+      focar(view);
+    }
+    if (historico) history.pushState({ view }, '', (params.toString() ? '?' + params : location.pathname) + (view === 'passo' ? '#modalidades' : ''));
+  }
+  function focar(view) {
+    const alvo = view === 'passo' ? document.getElementById('passoTitulo') : document.querySelector('[data-ir="passo"]');
+    if (alvo) { alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); }
+  }
+  addEventListener('popstate', () => ir(location.hash === '#modalidades' ? 'passo' : 'inicio', { historico: false }));
+  if (location.hash === '#modalidades') document.body.dataset.view = 'passo';
+
+  document.addEventListener('click', (e) => {
+    const outra = e.target.closest('[data-outra]');
+    if (outra) { mostrarDetalhe(outra.dataset.outra, true); return; }
+    const m = e.target.closest('.fmt [data-mod]');
+    if (m) { abrirDetalhe(m.dataset.mod); return; }
+    const a = e.target.closest('[data-avisar]');
+    if (a) { avisar(a.dataset.avisar); return; }
+    const goto = e.target.closest('[data-ir]');
+    if (goto) {
+      const d = goto.closest('dialog');
+      const mod = d === dlg ? dlg.dataset.mod : d === dlg2 ? ORDEM[atual] : null;
+      if (d) d.close();
+      ir(goto.dataset.ir, { mod });
+      return;
+    }
+    const sel = e.target.closest('.seletor [data-modelo]');
+    if (sel) { modelo(sel.dataset.modelo); return; }
+    const fechar = e.target.closest('[data-fechar]');
+    if (fechar) { fechar.closest('dialog').close(); return; }
+    if (e.target === dlg) { dlg.close(); return; }
+    if (dlg2.open && !e.target.closest('.dc-slide, .dc-nav')) dlg2.close();
+  });
+})();
+</script>
+</body>
+</html>
