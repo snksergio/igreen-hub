@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposta · Planos Licença Connect e Connect + Aqua</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:NexaBold;src:url(assets/NexaBold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{
+  --primary:#16a34a; --primary-600:#15803d; --primary-700:#166534; --primary-50:#f0fdf4; --primary-100:#dcfce7; --primary-200:#bbf7d0;
+  --ink:#18181b; --ink-2:#3f3f46; --muted:#71717a; --line:#e4e4e7; --soft:#fafafa;
+  --night:#030903; --neon:#a3e635; --neon-2:#bef264;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.45,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- barra da proposta ---------- */
+.proto{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#111;color:#e4e4e7;font-size:12px;z-index:50;overflow-x:auto;scrollbar-width:none}
+.proto::-webkit-scrollbar{display:none}
+.proto b{color:#fff;font-weight:700;white-space:nowrap}
+.tabs{display:flex;background:#27272a;border-radius:10px;padding:3px;flex:none}
+.tab{padding:7px 12px;border-radius:8px;color:#a1a1aa;font-weight:600;white-space:nowrap;min-height:32px}
+.tab[aria-selected=true]{background:#fff;color:#111}
+.proto .ghost{padding:7px 10px;border:1px solid #3f3f46;border-radius:8px;white-space:nowrap;min-height:32px;flex:none;display:inline-flex;align-items:center}
+
+/* ---------- página (réplica do cadastro) ---------- */
+.page{flex:1;min-height:0;position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.bl1{top:-15%;left:-10%;width:700px;height:700px;background:linear-gradient(to bottom right,rgba(52,211,153,.25),rgba(94,234,212,.08))}
+.bl2{bottom:-10%;right:-10%;width:600px;height:600px;background:linear-gradient(to top left,rgba(34,197,94,.2),rgba(110,231,183,.1))}
+.logo{flex:none;height:44px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.logo img{height:30px}
+.shell{position:relative;z-index:1;flex:1;min-height:0;width:100%;max-width:580px;display:flex;flex-direction:column}
+.card{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;overflow:clip}
+@media (min-width:768px){
+  .shell{padding:0 24px 24px}
+  .card{border-radius:24px;box-shadow:0 8px 60px -12px rgba(0,0,0,.08),0 4px 16px -4px rgba(0,0,0,.04);border:1px solid #f1f1f1}
+  .logo{height:64px}
+}
+.head{flex:none;padding:20px 20px 14px;box-shadow:0 4px 12px rgba(0,0,0,.04);position:relative;z-index:2;background:#fff}
+@media (min-width:768px){.head{padding:28px 40px 16px}}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.bars i{height:6px;border-radius:99px;background:#e5e7eb}
+.bars i.on{background:var(--primary)}
+.bars i.cur{background:linear-gradient(90deg,var(--primary),#4ade80)}
+.head-row{display:flex;align-items:center;gap:10px;margin-top:16px}
+.step{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--primary)}
+.count{margin-left:auto;font-size:12px;color:var(--muted)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:24px 20px 32px}
+@media (min-width:768px){.scroll{padding:32px 40px}}
+h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-.8px}
+@media (min-width:768px){h1{font-size:32px}}
+.who{margin-top:24px;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid #f0f0f0;background:var(--soft);border-radius:14px}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--primary-100);display:grid;place-items:center;color:var(--primary)}
+.who b{display:block;font-size:14px;font-weight:700}
+.who span{font-size:14px;color:var(--ink-2)}
+
+/* ---------- planos: base comum ---------- */
+.list{display:grid;gap:28px;margin-top:28px}
+.pl{position:relative;border-radius:20px;background:#fff;border:1.5px solid #dcdce0;box-shadow:0 12px 28px -16px rgba(16,24,40,.28),0 2px 6px -2px rgba(16,24,40,.06);transition:border-color .2s,box-shadow .3s var(--ease),transform .3s var(--ease),opacity .2s;cursor:pointer;animation:rise .45s var(--ease) both}
+.pl+.pl{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pl:focus-visible{outline:3px solid #86efac;outline-offset:3px}
+.pl.sel{border-color:var(--primary);border-width:2px;box-shadow:0 0 0 4px var(--primary-100),0 22px 40px -20px rgba(16,24,40,.28)}
+.ok{position:absolute;top:-12px;right:-10px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;box-shadow:0 0 0 4px #fff,0 6px 14px -4px rgba(0,0,0,.25);display:grid;place-items:center;transform:scale(0) rotate(-30deg);transition:transform .35s var(--spring);z-index:6}
+.ok svg{display:block}
+.pl.sel .ok{transform:scale(1) rotate(0)}
+.bd{padding:20px}
+.pl h3{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.6px;color:var(--ink)}
+.old{display:block;font-size:14px;color:#71717a;text-decoration:line-through;margin-top:12px}
+.price{display:flex;align-items:baseline;gap:4px;font-family:NexaBold,Montserrat,sans-serif;font-weight:700;color:var(--primary);letter-spacing:-1px;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.old+.price{margin-top:4px}
+.price small{font-size:20px;letter-spacing:-.4px}
+.price strong{font-size:40px}
+.inst{display:block;font-size:14px;color:var(--ink-2);margin-top:8px}
+.meta{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink-2);font-weight:600}
+.nw{white-space:nowrap}
+.pl hr{border:0;border-top:1px solid #f0f0f2;margin:16px 0}
+.inc{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.inc b{color:var(--ink);font-weight:700}
+.plus{list-style:none;display:grid;gap:10px;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.plus{gap:12px}
+.plus li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;font-size:14px;line-height:1.4;color:var(--ink);font-weight:500}
+.plus i{width:36px;height:36px;border-radius:10px;background:var(--primary-50);border:1px solid var(--primary-100);color:var(--primary-600);display:grid;place-items:center}
+.plus i svg{display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.chip svg{flex:none}
+
+/* botão do card: primário até escolher; depois o escolhido fica forte e o outro vira secundário */
+.pick{margin-top:20px;width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;background:var(--primary);color:#fff;box-shadow:0 8px 18px -10px rgba(16,24,40,.28);transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+.pick:hover{background:var(--primary-600)}
+.pick:active{transform:scale(.98)}
+.pick .ck{display:none}
+.pl.sel .pick{background:var(--primary-700);box-shadow:0 10px 22px -10px rgba(16,24,40,.3)}
+.pl.sel .pick .ck{display:block}
+.has-sel .pl:not(.sel) .pick{background:#fff;color:var(--primary-700);border:1.5px solid #d4d4d8;box-shadow:none}
+.has-sel .pl:not(.sel) .pick:hover{border-color:var(--primary);background:var(--primary-50)}
+.has-sel .pl:not(.sel){box-shadow:0 6px 16px -12px rgba(16,24,40,.25)}
+
+/* imagem do kit: sai por cima e é cortada embaixo */
+.packwrap{position:absolute;right:0;bottom:0;pointer-events:none;z-index:2}
+.packwrap img{position:absolute;left:0;filter:drop-shadow(0 14px 16px rgba(0,0,0,.3))}
+/* P1 e P3: a imagem some aos poucos embaixo, para o título branco ler por cima */
+.v1 .aq .packwrap img,.v3 .aq .packwrap img{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 84%);mask-image:linear-gradient(180deg,#000 48%,transparent 84%)}
+
+/* ---------- P1 · Escuro: o card do Aqua inteiro em fundo escuro ---------- */
+.v1 .aq{background:var(--night);border-color:#1f2a22;color:#fff}
+.v1 .aq .top{position:relative;height:124px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,rgba(3,9,3,0) 30%,var(--night) 100%),var(--night) url(assets/aqua-lines.webp) center/cover}
+.v1 .aq .top .txt{position:absolute;left:20px;right:20px;bottom:10px;z-index:3}
+.top h3,.v2 .aq h3,.v4 .aq h3{font-size:22px}
+.v1 .aq .packwrap{top:-40px;bottom:0;width:150px;right:2px}
+.v1 .aq .packwrap img{width:146px;top:0}
+.v1 .aq .chip{background:var(--neon);color:#0b0f0c}
+.v1 .aq h3{color:#fff;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.v1 .aq .bd{padding-top:8px}
+.v1 .aq .old{color:#a1a1aa;margin-top:4px}
+.v1 .aq .pick{box-shadow:none}
+.v1 .aq .price{color:#4ade80}
+.v1 .aq .inst{color:#e4e4e7}
+.v1 .aq .meta{color:#a1a1aa}.v1 .aq .meta b{color:#e4e4e7}
+.v1 .aq hr{border-color:rgba(255,255,255,.1)}
+.v1 .aq .inc{color:#d4d4d8}.v1 .aq .inc b{color:#fff}
+.v1 .aq .plus{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.v1 .aq .plus li{color:#fff}
+.v1 .aq .plus i{background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.25);color:var(--neon)}
+.v1 .aq.sel{border-color:var(--primary)}
+.v1 .aq.sel .pick{background:var(--primary)}
+.v1.has-sel .aq:not(.sel) .pick{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.v1.has-sel .aq:not(.sel) .pick:hover{background:rgba(255,255,255,.06);border-color:#fff}
+
+/* ---------- P2 · Verde que some: o fundo do card inteiro desaparece para baixo ---------- */
+.v2 .aq{border-color:#4ade80;background:
+  radial-gradient(circle at 12% 6%,rgba(74,222,128,.42) 0,rgba(74,222,128,0) 46%),
+  radial-gradient(circle at 92% 30%,rgba(187,247,208,.85) 0,rgba(187,247,208,0) 40%),
+  radial-gradient(circle at 38% 52%,rgba(220,252,231,.9) 0,rgba(220,252,231,0) 42%),
+  linear-gradient(180deg,#effdf4 0%,#fff 70%)}
+.v2 .aq.sel{border-color:var(--primary-600);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary),0 22px 40px -20px rgba(16,24,40,.3)}
+.v2 .aq hr{border-top-color:rgba(22,101,52,.16)}
+.v2 .aq .plus{border-color:#bbf7d0}
+.v2 .aq .price strong{font-size:36px}
+.v2 .aq .packwrap{top:88px;width:140px;right:-18px;bottom:auto}
+.v2 .aq .packwrap img{width:140px;top:0;filter:drop-shadow(0 14px 14px rgba(16,24,40,.22))}
+.v2 .aq .bd{position:relative;z-index:3}
+.v2 .aq .head2{max-width:none}
+.v2 .aq .meta{max-width:calc(100% - 124px)}
+.v2 .aq .chip{background:var(--primary);color:#fff;box-shadow:0 6px 14px -8px rgba(16,24,40,.28)}
+.v2 .aq h3{margin-top:12px}
+.v2 .aq .plus{background:#fff}
+
+/* ---------- P3 · Grafite: cabeçalho escuro, corpo branco ---------- */
+.v3 .aq .top{position:relative;height:118px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#0b0f0c 0%,rgba(11,15,12,.65) 55%,rgba(11,15,12,.2) 100%),#0b0f0c url(assets/aqua-lines.webp) center/cover}
+.v3 .aq .top .txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:3}
+.v3 .aq h3{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.v3 .aq .packwrap{top:-44px;bottom:0;width:156px;right:2px}
+.v3 .aq .packwrap img{width:152px;top:0}
+.v3 .aq .chip{background:var(--neon);color:#0b0f0c}
+.v3 .aq h3{color:#fff;margin-top:10px}
+.v3 .aq .old{margin-top:0}
+.v3 .aq .meta{padding-top:10px;margin-top:10px;border-top:1px dashed var(--line)}
+.v3 .aq .plus{background:#fff}
+
+/* ---------- P4 · Faixa: uma faixa verde da promoção abraça o card do Aqua ---------- */
+.v4 .aq{border:0;padding:0;background:linear-gradient(135deg,#15803d,#16a34a 60%,#22c55e);box-shadow:0 18px 36px -18px rgba(16,24,40,.28)}
+.v4 .aq .rib{position:relative;height:56px;display:flex;align-items:center;padding:0 20px;color:#fff;font-size:14px;font-weight:700;gap:8px}
+.v4 .aq .rib .chip{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 10px}
+.v4 .aq .packwrap{top:-50px;height:146px;width:150px;right:8px;bottom:auto}
+.v4 .aq .packwrap img{width:146px;top:0}
+.v4 .aq .inner{position:relative;margin:0 4px 4px;background:#fff;border-radius:16px;z-index:3}
+.v4 .aq .inner .head2{max-width:calc(100% - 120px)}
+.v4 .aq.sel{box-shadow:0 0 0 4px var(--primary-100),0 22px 40px -20px rgba(16,24,40,.28)}
+.v4 .aq .plus{background:#fff;border:1.5px dashed #86efac;padding:2px 16px;gap:0}
+.v4 .aq .plus li{grid-template-columns:24px 1fr;gap:12px;padding:12px 0;font-weight:600}
+.v4 .aq .plus li+li{border-top:1px dashed var(--line)}
+.v4 .aq .plus i{width:24px;height:24px;border-radius:50%;background:var(--primary);border:0;color:#fff;box-shadow:0 0 0 4px var(--primary-50)}
+
+/* ---------- rodapé ---------- */
+.foot{flex:none;padding:14px 20px 18px;box-shadow:0 -4px 12px rgba(0,0,0,.06);background:#fff;position:relative;z-index:2}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:384px;margin:0 auto;max-height:0;opacity:0;overflow:hidden;transition:max-height .3s var(--ease),opacity .25s,margin .3s}
+.sum.show{max-height:40px;opacity:1;margin-bottom:12px}
+.sum span{font-size:12px;color:var(--muted)}
+.sum span b{color:var(--ink);font-weight:700}
+.sum strong{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cta{width:100%;max-width:384px;display:flex;margin:0 auto;align-items:center;justify-content:center;height:52px;border-radius:12px;background:var(--primary);color:#fff;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.cta:disabled{background:#e4e4e7;color:#71717a;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="proto" role="region" aria-label="Controles da proposta">
+  <b>Proposta</b>
+  <div class="tabs" role="tablist" aria-label="Propostas">
+    <button class="tab" role="tab" data-v="1" aria-selected="true">P1 · Escuro</button>
+    <button class="tab" role="tab" data-v="2" aria-selected="false">P2 · Verde</button>
+    <button class="tab" role="tab" data-v="3" aria-selected="false">P3 · Grafite</button>
+    <button class="tab" role="tab" data-v="4" aria-selected="false">P4 · Faixa</button>
+  </div>
+  <button class="ghost" id="reset">↻ Limpar escolha</button>
+</div>
+
+<div class="page">
+  <i class="blob bl1"></i><i class="blob bl2"></i>
+  <div class="logo"><img src="assets/logobrand.png" alt="iGreen Energy"></div>
+  <div class="shell">
+    <div class="card">
+      <div class="head">
+        <div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i><i></i></div>
+        <div class="head-row"><span class="step">Planos</span><span class="count">4/7</span></div>
+      </div>
+      <main class="scroll" id="scroll"></main>
+      <div class="foot">
+        <div class="sum" id="sum" aria-live="polite"><span>Plano escolhido · <b id="sumName"></b></span><strong id="sumVal"></strong></div>
+        <button class="cta" id="cta" disabled>Continuar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ico=(d,s=16,w=2.4)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CHECK=s=>ico('<path d="M20 6 9 17l-5-5"/>',s,3.2);
+const PLUS=ico('<path d="M12 5v14M5 12h14"/>',12,3.2);
+const TAG=ico('<path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6z"/><circle cx="7.5" cy="7.5" r="1.5"/>',14,2.4);
+const USER=ico('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',18,2);
+
+/* as informações são só as do wireframe, nada além */
+const INC='<b>Incluso:</b> Conexão Green, Telecom/Mobile, Seguros, Livre, Placas, Solar e Club.';
+const PLANS={
+  connect:{name:'Licença Connect',val:'R$ 1.997,00',int:'1.997',dec:',00',inst:'ou 12x de R$ 194,30',cta:'Quero este plano'},
+  aqua:{name:'Licença Connect + Aqua',val:'R$ 2.997,00',old:'R$ 3.500,00',int:'2.997',dec:',00',inst:'12x de R$ 297,00',cta:'Quero esta promoção'}
+};
+const EXTRAS=[
+  [ico('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',18,2),'Kit com 10 unidades'],
+  [ico('<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/>',18,2),'Liberação de Ganhos Aqua na sua rede (GP/GI/RO/EQ)'],
+  [ico('<path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5M10 20v-4h4v4"/>',18,2),'Loja liberada para comprar mais unidades']
+];
+const state={v:'1',sel:null};
+
+const price=p=>`${p.old?`<s class="old">${p.old}</s>`:''}<div class="price"><small>R$</small><strong>${p.int}${p.dec}</strong></div>
+  <span class="inst">${p.inst}</span>
+  <span class="meta">Válido por 1 ano · <span class="nw">Renovação <b>R$ 1.997,00/ano</b></span></span>`;
+const pick=(id)=>`<button class="pick" type="button" data-pick="${id}"><span class="ck">${CHECK(18)}</span><span class="lb">${PLANS[id].cta}</span></button>`;
+const ok=`<span class="ok" aria-hidden="true">${CHECK(18)}</span>`;
+const plusList=v=>`<ul class="plus">${EXTRAS.map(([ic,t])=>`<li><i>${v==='4'?PLUS:ic}</i><span>${t}</span></li>`).join('')}</ul>`;
+const pack=`<span class="packwrap"><img src="assets/aqua-pack3.webp" alt="Caixa e peça do iGreen Aqua"></span>`;
+const chip=`<span class="chip">${TAG}Promoção</span>`;
+
+function connectCard(){
+  const p=PLANS.connect;
+  return `<article class="pl cn" data-plan="connect" tabindex="0" aria-label="${p.name}, ${p.val}">${ok}
+    <div class="bd"><h3>${p.name}</h3>${price(p)}<hr><p class="inc">${INC}</p>${pick('connect')}</div></article>`;
+}
+function aquaCard(v){
+  const p=PLANS.aqua, body=`${price(p)}<hr><p class="inc">${INC}</p>${plusList(v)}${pick('aqua')}`;
+  const open=`<article class="pl aq" data-plan="aqua" tabindex="0" aria-label="${p.name}, promoção, de ${p.old} por ${p.val}">${ok}`;
+  if(v==='1'||v==='3') return `${open}
+    <div class="top">${pack}<div class="txt">${chip}<h3>${p.name}</h3></div></div>
+    <div class="bd">${body}</div></article>`;
+  if(v==='2') return `${open}${pack}
+    <div class="bd"><div class="head2">${chip}<h3>${p.name}</h3></div>${body}</div></article>`;
+  return `${open}
+    <div class="rib">${chip}</div>${pack}
+    <div class="inner"><div class="bd"><div class="head2"><h3>${p.name}</h3></div>${body}</div></div></article>`;
+}
+
+function render(){
+  const order=state.v==='2'?[connectCard(),aquaCard('2')]:[aquaCard(state.v),connectCard()];
+  $('#scroll').innerHTML=`
+    <h1>Escolha o plano ideal para você</h1>
+    <div class="who"><span class="av">${USER}</span><div><b>Você está se cadastrando com:</b><span>Maria Clara Barbosa</span></div></div>
+    <div class="list v${state.v}" id="list">${order.join('')}</div>`;
+  paint(false);
+  $('#list').addEventListener('click',e=>{const c=e.target.closest('.pl');if(c)choose(c.dataset.plan)});
+  $('#list').addEventListener('keydown',e=>{const c=e.target.closest('.pl');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(c.dataset.plan)}});
+}
+function choose(id){
+  const was=state.sel; state.sel=id; paint(true);
+  if(was!==id) toast(id==='aqua'?'Promoção com Aqua escolhida':'Licença Connect escolhida');
+}
+function paint(anim){
+  const list=$('#list'); list.classList.toggle('has-sel',!!state.sel);
+  list.querySelectorAll('.pl').forEach(c=>{
+    const on=c.dataset.plan===state.sel;
+    c.classList.toggle('sel',on); c.setAttribute('aria-pressed',on);
+    c.querySelector('.pick .lb').textContent=on?'Plano selecionado':PLANS[c.dataset.plan].cta;
+  });
+  const p=PLANS[state.sel];
+  $('#sum').classList.toggle('show',!!p);
+  if(p){$('#sumName').textContent=p.name;$('#sumVal').textContent=p.val}
+  $('#cta').disabled=!p;
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  state.v=t.dataset.v; render(); $('#scroll').scrollTop=0;
+}));
+$('#reset').addEventListener('click',()=>{state.sel=null;render()});
+$('#cta').addEventListener('click',()=>toast('Seguiria para os dados de pagamento'));
+render();
+</script>
+</body>
+</html>
