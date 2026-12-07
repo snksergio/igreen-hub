@@ -96,13 +96,14 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .chip svg{flex:none}
 
 /* botão do card: verde-claro convidando ao toque; o escolhido fica no verde do Continuar */
-.pick{margin-top:20px;width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;background:var(--primary-50);color:var(--primary);border:1.5px solid var(--primary-200);transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
-.pick:hover{background:var(--primary-100);border-color:#86efac}
+.pick{margin-top:20px;width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;line-height:1;background:linear-gradient(180deg,#f3fdf6,var(--primary-50));color:var(--primary);border:1.5px solid var(--primary-200);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.06);transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
+.pick:hover{background:var(--primary-100);border-color:#86efac;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px -6px rgba(16,24,40,.18)}
 .pick:active{transform:scale(.98)}
-.pick .ck{display:none}
-.pl.sel .pick{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
+.pick .ck{display:none;line-height:0}
+.pick .ck svg{display:block}
+.pl.sel .pick{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px -10px rgba(16,24,40,.35)}
 .pl.sel .pick:hover{background:var(--primary-600)}
-.pl.sel .pick .ck{display:block}
+.pl.sel .pick .ck{display:inline-flex}
 .has-sel .pl:not(.sel){box-shadow:0 6px 16px -12px rgba(16,24,40,.25)}
 
 /* imagem do kit: sai por cima e é cortada embaixo */
@@ -111,25 +112,30 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 
 
 /* ---------- P1 · Escuro: o card do Aqua inteiro em fundo escuro; as linhas somem cedo no preto ---------- */
-.v1 .aq{border-color:#1f2a22;color:#fff;background:linear-gradient(180deg,rgba(3,9,3,0) 0,rgba(3,9,3,.75) 64px,var(--night) 124px),url(assets/aqua-lines.webp) center top/100% auto no-repeat,var(--night)}
+.v1 .aq{border-color:#1f2a22;color:#fff;background:linear-gradient(180deg,rgba(3,9,3,0) 0,rgba(3,9,3,.2) 60px,rgba(3,9,3,.5) 120px,rgba(3,9,3,.8) 180px,var(--night) 244px),url(assets/aqua-lines.webp) center top/auto 260px no-repeat,var(--night)}
 .top h3,.v1 .aq h3,.v2 .aq h3,.v4 .aq h3{font-size:22px}
 .v1 .aq .packwrap{top:-22px;width:132px;right:4px;bottom:auto}
 .v1 .aq .packwrap img{width:132px;top:0}
 .v1 .aq .bd{position:relative;z-index:3}
 .v1 .aq .head2{max-width:calc(100% - 128px)}
-.v1 .aq .chip{background:var(--neon);color:#0b0f0c}
+/* P1: selo, preço e ícones no mesmo verde-lima do tubo da ilustração */
+.v1 .aq{--lime:#7cf544}
+.v1 .aq .chip{background:var(--lime);color:#0b0f0c}
 .v1 .aq h3{color:#fff;margin-top:10px}
 .v1 .aq .old{color:#a1a1aa}
-.v1 .aq .pick{box-shadow:none}
-.v1 .aq .price{color:#4ade80}
+.v1 .aq .pick{background:linear-gradient(180deg,rgba(150,250,100,.92),rgba(110,226,58,.86));color:#0b0f0c;border:1px solid rgba(200,255,170,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -14px rgba(0,0,0,.6)}
+.v1 .aq .pick:hover{background:linear-gradient(180deg,#a2fb74,var(--lime))}
+.v1 .aq.sel .pick{background:linear-gradient(180deg,#a2fb74,var(--lime));color:#0b0f0c;border-color:#c8ffaa}
+.v1 .aq.sel{border-color:var(--lime)}
+.v1 .aq .ok{background:var(--lime);color:#0b0f0c}
+.v1 .aq .price{color:var(--lime)}
 .v1 .aq .inst{color:#e4e4e7}
 .v1 .aq .meta{color:#a1a1aa}.v1 .aq .meta b{color:#e4e4e7}
 .v1 .aq hr{border-color:rgba(255,255,255,.1)}
 .v1 .aq .inc{color:#d4d4d8}.v1 .aq .inc b{color:#fff}
 .v1 .aq .plus{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
 .v1 .aq .plus li{color:#fff}
-.v1 .aq .plus i{background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.25);color:var(--neon)}
-.v1 .aq.sel{border-color:var(--primary)}
+.v1 .aq .plus i{background:rgba(124,245,68,.1);border-color:rgba(124,245,68,.28);color:var(--lime)}
 
 /* ---------- P2 · Verde: branco predominante com duas manchas verdes bem suaves; o kit no canto ---------- */
 .v2 .aq{border-color:#86efac;background:
@@ -139,20 +145,25 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .v2 .aq.sel{border-color:var(--primary)}
 .v2 .aq hr{border-top-color:#eef2ef}
 .v2 .aq .price strong{font-size:36px}
-.v2 .aq .packwrap{top:14px;width:120px;right:4px;bottom:auto}
-.v2 .aq .packwrap img{width:120px;top:0;filter:drop-shadow(0 12px 12px rgba(16,24,40,.2))}
+.v2 .aq{--pk:126px}
+@media (min-width:440px){.v2 .aq{--pk:164px}}
+.v2 .aq .packwrap{top:6px;width:var(--pk);right:-14px;bottom:auto}
+.v2 .aq .packwrap img{width:var(--pk);top:0;filter:drop-shadow(0 12px 12px rgba(16,24,40,.2))}
 .v2 .aq .bd{position:relative;z-index:3}
-.v2 .aq .head2{max-width:calc(100% - 132px)}
+.v2 .aq .head2{max-width:calc(100% - var(--pk) + 26px)}
 .v2 .aq .chip{background:var(--primary);color:#fff}
 .v2 .aq h3{margin-top:12px}
 .v2 .aq .plus{background:#fff}
 
 /* ---------- P3 · Grafite: cabeçalho escuro, corpo branco ---------- */
-.v3 .aq .top{position:relative;height:118px;display:flex;align-items:center;padding:0 20px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#0b0f0c 0%,rgba(11,15,12,.65) 55%,rgba(11,15,12,.2) 100%),#0b0f0c url(assets/aqua-lines.webp) center/cover}
-.v3 .aq .top .txt{position:relative;max-width:calc(100% - 128px);z-index:3}
+.v3 .aq .top{position:relative;min-height:128px;display:flex;align-items:center;padding:16px 20px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,rgba(3,9,3,.9) 0%,rgba(3,9,3,.55) 46%,rgba(3,9,3,0) 100%),var(--night) url(assets/aqua-lines.webp) center/cover}
+.v3 .aq .top .txt{position:relative;max-width:calc(100% - var(--pk) + 24px);z-index:3}
+.v3 .aq .top .sub{font-size:14px;color:#bbf7d0;margin-top:6px;line-height:1.35}
 .v3 .aq h3{text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.v3 .aq .packwrap{top:-30px;bottom:0;width:136px;right:4px;clip-path:inset(-80px -80px 0 -80px)}
-.v3 .aq .packwrap img{width:132px;top:0}
+.v3 .aq{--pk:150px}
+@media (min-width:440px){.v3 .aq{--pk:162px}}
+.v3 .aq .packwrap{top:-18px;bottom:0;width:var(--pk);right:0;clip-path:inset(-80px -80px 0 -80px)}
+.v3 .aq .packwrap img{width:var(--pk);top:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 .v3 .aq .chip{background:var(--neon);color:#0b0f0c}
 .v3 .aq h3{color:#fff;margin-top:10px}
 .v3 .aq .old{margin-top:0}
@@ -171,7 +182,7 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .v4 .aq .plus{background:#f4f4f5;border:1px solid var(--line);padding:2px 16px;gap:0}
 .v4 .aq .plus li{grid-template-columns:24px 1fr;gap:12px;padding:12px 0;font-weight:600}
 .v4 .aq .plus li+li{border-top:1px solid #e4e4e7}
-.v4 .aq .plus i{width:24px;height:24px;border-radius:50%;background:var(--primary);border:0;color:#fff;box-shadow:0 0 0 4px var(--primary-50)}
+.v4 .aq .plus i{width:24px;height:24px;border-radius:50%;background:var(--primary);border:0;color:#fff;box-shadow:0 0 0 4px #fff}
 
 /* ---------- rodapé ---------- */
 .foot{flex:none;padding:14px 20px 18px;box-shadow:0 -4px 12px rgba(0,0,0,.06);background:#fff;position:relative;z-index:2}
@@ -244,8 +255,8 @@ const state={v:'1',sel:null};
 const price=p=>`${p.old?`<s class="old">${p.old}</s>`:''}<div class="price"><small>R$</small><strong>${p.int}${p.dec}</strong></div>
   <span class="inst">${p.inst}</span>
   <span class="meta">Válido por 1 ano · <span class="nw">Renovação <b>R$ 1.997,00/ano</b></span></span>`;
-const pick=(id)=>`<button class="pick" type="button" data-pick="${id}"><span class="ck">${CHECK(18)}</span><span class="lb">${PLANS[id].cta}</span></button>`;
-const ok=`<span class="ok" aria-hidden="true">${CHECK(18)}</span>`;
+const pick=(id)=>`<button class="pick" type="button" data-pick="${id}"><span class="ck">${ico('<path d="M20 6 9 17l-5-5"/>',18,4)}</span><span class="lb">${PLANS[id].cta}</span></button>`;
+const ok=`<span class="ok" aria-hidden="true">${ico('<path d="M20 6 9 17l-5-5"/>',18,3.8)}</span>`;
 const plusList=v=>`<ul class="plus">${EXTRAS.map(([ic,t])=>`<li><i>${v==='4'?PLUS:ic}</i><span>${t}</span></li>`).join('')}</ul>`;
 const pack=`<span class="packwrap"><img src="assets/aqua-pack3.webp" alt="Caixa e peça do iGreen Aqua"></span>`;
 const chip=`<span class="chip">${TAG}Promoção</span>`;
@@ -259,7 +270,7 @@ function aquaCard(v){
   const p=PLANS.aqua, body=`${price(p)}<hr><p class="inc">${INC}</p>${plusList(v)}${pick('aqua')}`;
   const open=`<article class="pl aq" data-plan="aqua" tabindex="0" aria-label="${p.name}, promoção, de ${p.old} por ${p.val}">${ok}`;
   if(v==='3') return `${open}
-    <div class="top">${pack}<div class="txt">${chip}<h3>${p.name}</h3></div></div>
+    <div class="top">${pack}<div class="txt">${chip}<h3>${p.name}</h3><p class="sub">Com kit de 10 unidades</p></div></div>
     <div class="bd">${body}</div></article>`;
   if(v==='1'||v==='2') return `${open}${pack}
     <div class="bd"><div class="head2">${chip}<h3>${p.name}</h3></div>${body}</div></article>`;
