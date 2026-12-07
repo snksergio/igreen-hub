@@ -95,34 +95,31 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
 .chip svg{flex:none}
 
-/* botão do card: primário até escolher; depois o escolhido fica forte e o outro vira secundário */
-.pick{margin-top:20px;width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;background:var(--primary);color:#fff;box-shadow:0 8px 18px -10px rgba(16,24,40,.28);transition:background .2s,color .2s,box-shadow .2s,transform .15s}
-.pick:hover{background:var(--primary-600)}
+/* botão do card: verde-claro convidando ao toque; o escolhido fica no verde do Continuar */
+.pick{margin-top:20px;width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;background:var(--primary-50);color:var(--primary);border:1.5px solid var(--primary-200);transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
+.pick:hover{background:var(--primary-100);border-color:#86efac}
 .pick:active{transform:scale(.98)}
 .pick .ck{display:none}
-.pl.sel .pick{background:var(--primary-700);box-shadow:0 10px 22px -10px rgba(16,24,40,.3)}
+.pl.sel .pick{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
+.pl.sel .pick:hover{background:var(--primary-600)}
 .pl.sel .pick .ck{display:block}
-.has-sel .pl:not(.sel) .pick{background:#fff;color:var(--primary-700);border:1.5px solid #d4d4d8;box-shadow:none}
-.has-sel .pl:not(.sel) .pick:hover{border-color:var(--primary);background:var(--primary-50)}
 .has-sel .pl:not(.sel){box-shadow:0 6px 16px -12px rgba(16,24,40,.25)}
 
 /* imagem do kit: sai por cima e é cortada embaixo */
 .packwrap{position:absolute;right:0;bottom:0;pointer-events:none;z-index:2}
 .packwrap img{position:absolute;left:0;filter:drop-shadow(0 14px 16px rgba(0,0,0,.3))}
-/* P1 e P3: a imagem some aos poucos embaixo, para o título branco ler por cima */
-.v1 .aq .packwrap img,.v3 .aq .packwrap img{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 84%);mask-image:linear-gradient(180deg,#000 48%,transparent 84%)}
 
-/* ---------- P1 · Escuro: o card do Aqua inteiro em fundo escuro ---------- */
-.v1 .aq{background:var(--night);border-color:#1f2a22;color:#fff}
-.v1 .aq .top{position:relative;height:124px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,rgba(3,9,3,0) 30%,var(--night) 100%),var(--night) url(assets/aqua-lines.webp) center/cover}
-.v1 .aq .top .txt{position:absolute;left:20px;right:20px;bottom:10px;z-index:3}
-.top h3,.v2 .aq h3,.v4 .aq h3{font-size:22px}
-.v1 .aq .packwrap{top:-40px;bottom:0;width:150px;right:2px}
-.v1 .aq .packwrap img{width:146px;top:0}
+
+/* ---------- P1 · Escuro: o card do Aqua inteiro em fundo escuro; as linhas somem cedo no preto ---------- */
+.v1 .aq{border-color:#1f2a22;color:#fff;background:linear-gradient(180deg,rgba(3,9,3,0) 0,rgba(3,9,3,.75) 64px,var(--night) 124px),url(assets/aqua-lines.webp) center top/100% auto no-repeat,var(--night)}
+.top h3,.v1 .aq h3,.v2 .aq h3,.v4 .aq h3{font-size:22px}
+.v1 .aq .packwrap{top:-22px;width:132px;right:4px;bottom:auto}
+.v1 .aq .packwrap img{width:132px;top:0}
+.v1 .aq .bd{position:relative;z-index:3}
+.v1 .aq .head2{max-width:calc(100% - 128px)}
 .v1 .aq .chip{background:var(--neon);color:#0b0f0c}
-.v1 .aq h3{color:#fff;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.v1 .aq .bd{padding-top:8px}
-.v1 .aq .old{color:#a1a1aa;margin-top:4px}
+.v1 .aq h3{color:#fff;margin-top:10px}
+.v1 .aq .old{color:#a1a1aa}
 .v1 .aq .pick{box-shadow:none}
 .v1 .aq .price{color:#4ade80}
 .v1 .aq .inst{color:#e4e4e7}
@@ -133,35 +130,29 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .v1 .aq .plus li{color:#fff}
 .v1 .aq .plus i{background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.25);color:var(--neon)}
 .v1 .aq.sel{border-color:var(--primary)}
-.v1 .aq.sel .pick{background:var(--primary)}
-.v1.has-sel .aq:not(.sel) .pick{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-.v1.has-sel .aq:not(.sel) .pick:hover{background:rgba(255,255,255,.06);border-color:#fff}
 
-/* ---------- P2 · Verde que some: o fundo do card inteiro desaparece para baixo ---------- */
-.v2 .aq{border-color:#4ade80;background:
-  radial-gradient(circle at 12% 6%,rgba(74,222,128,.42) 0,rgba(74,222,128,0) 46%),
-  radial-gradient(circle at 92% 30%,rgba(187,247,208,.85) 0,rgba(187,247,208,0) 40%),
-  radial-gradient(circle at 38% 52%,rgba(220,252,231,.9) 0,rgba(220,252,231,0) 42%),
-  linear-gradient(180deg,#effdf4 0%,#fff 70%)}
-.v2 .aq.sel{border-color:var(--primary-600);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary),0 22px 40px -20px rgba(16,24,40,.3)}
-.v2 .aq hr{border-top-color:rgba(22,101,52,.16)}
-.v2 .aq .plus{border-color:#bbf7d0}
+/* ---------- P2 · Verde: branco predominante com duas manchas verdes bem suaves; o kit no canto ---------- */
+.v2 .aq{border-color:#86efac;background:
+  radial-gradient(circle at 8% 0%,rgba(134,239,172,.26) 0,rgba(134,239,172,0) 44%),
+  radial-gradient(circle at 96% 16%,rgba(220,252,231,.75) 0,rgba(220,252,231,0) 38%),
+  #fff}
+.v2 .aq.sel{border-color:var(--primary)}
+.v2 .aq hr{border-top-color:#eef2ef}
 .v2 .aq .price strong{font-size:36px}
-.v2 .aq .packwrap{top:88px;width:140px;right:-18px;bottom:auto}
-.v2 .aq .packwrap img{width:140px;top:0;filter:drop-shadow(0 14px 14px rgba(16,24,40,.22))}
+.v2 .aq .packwrap{top:14px;width:120px;right:4px;bottom:auto}
+.v2 .aq .packwrap img{width:120px;top:0;filter:drop-shadow(0 12px 12px rgba(16,24,40,.2))}
 .v2 .aq .bd{position:relative;z-index:3}
-.v2 .aq .head2{max-width:none}
-.v2 .aq .meta{max-width:calc(100% - 124px)}
-.v2 .aq .chip{background:var(--primary);color:#fff;box-shadow:0 6px 14px -8px rgba(16,24,40,.28)}
+.v2 .aq .head2{max-width:calc(100% - 132px)}
+.v2 .aq .chip{background:var(--primary);color:#fff}
 .v2 .aq h3{margin-top:12px}
 .v2 .aq .plus{background:#fff}
 
 /* ---------- P3 · Grafite: cabeçalho escuro, corpo branco ---------- */
-.v3 .aq .top{position:relative;height:118px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#0b0f0c 0%,rgba(11,15,12,.65) 55%,rgba(11,15,12,.2) 100%),#0b0f0c url(assets/aqua-lines.webp) center/cover}
-.v3 .aq .top .txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:3}
+.v3 .aq .top{position:relative;height:118px;display:flex;align-items:center;padding:0 20px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#0b0f0c 0%,rgba(11,15,12,.65) 55%,rgba(11,15,12,.2) 100%),#0b0f0c url(assets/aqua-lines.webp) center/cover}
+.v3 .aq .top .txt{position:relative;max-width:calc(100% - 128px);z-index:3}
 .v3 .aq h3{text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.v3 .aq .packwrap{top:-44px;bottom:0;width:156px;right:2px}
-.v3 .aq .packwrap img{width:152px;top:0}
+.v3 .aq .packwrap{top:-30px;bottom:0;width:136px;right:4px;clip-path:inset(-80px -80px 0 -80px)}
+.v3 .aq .packwrap img{width:132px;top:0}
 .v3 .aq .chip{background:var(--neon);color:#0b0f0c}
 .v3 .aq h3{color:#fff;margin-top:10px}
 .v3 .aq .old{margin-top:0}
@@ -177,9 +168,9 @@ h1{font-family:NexaBold,Montserrat,sans-serif;font-weight:700;font-size:24px;lin
 .v4 .aq .inner{position:relative;margin:0 4px 4px;background:#fff;border-radius:16px;z-index:3}
 .v4 .aq .inner .head2{max-width:calc(100% - 120px)}
 .v4 .aq.sel{box-shadow:0 0 0 4px var(--primary-100),0 22px 40px -20px rgba(16,24,40,.28)}
-.v4 .aq .plus{background:#fff;border:1.5px dashed #86efac;padding:2px 16px;gap:0}
+.v4 .aq .plus{background:#f4f4f5;border:1px solid var(--line);padding:2px 16px;gap:0}
 .v4 .aq .plus li{grid-template-columns:24px 1fr;gap:12px;padding:12px 0;font-weight:600}
-.v4 .aq .plus li+li{border-top:1px dashed var(--line)}
+.v4 .aq .plus li+li{border-top:1px solid #e4e4e7}
 .v4 .aq .plus i{width:24px;height:24px;border-radius:50%;background:var(--primary);border:0;color:#fff;box-shadow:0 0 0 4px var(--primary-50)}
 
 /* ---------- rodapé ---------- */
@@ -267,10 +258,10 @@ function connectCard(){
 function aquaCard(v){
   const p=PLANS.aqua, body=`${price(p)}<hr><p class="inc">${INC}</p>${plusList(v)}${pick('aqua')}`;
   const open=`<article class="pl aq" data-plan="aqua" tabindex="0" aria-label="${p.name}, promoção, de ${p.old} por ${p.val}">${ok}`;
-  if(v==='1'||v==='3') return `${open}
+  if(v==='3') return `${open}
     <div class="top">${pack}<div class="txt">${chip}<h3>${p.name}</h3></div></div>
     <div class="bd">${body}</div></article>`;
-  if(v==='2') return `${open}${pack}
+  if(v==='1'||v==='2') return `${open}${pack}
     <div class="bd"><div class="head2">${chip}<h3>${p.name}</h3></div>${body}</div></article>`;
   return `${open}
     <div class="rib">${chip}</div>${pack}
