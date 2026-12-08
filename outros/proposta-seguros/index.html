@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iGreen Seguros</title>
 <meta name="theme-color" content="#000805">
+<!-- Tema: o escuro é o padrão; ?tema=claro liga o claro antes da primeira pintura -->
+<script>if (new URLSearchParams(location.search).get('tema') === 'claro') document.documentElement.dataset.tema = 'claro';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
@@ -80,6 +82,10 @@
      na logo da BP o B vai de 100 a 261 (de 361). As margens negativas deixam a caixa da BP com a altura da iGreen,
      e os traços de cima e o "seguradora" passam para fora dela. */
   .marca .marca__bp img { height: calc(var(--lh) * 1.3934); margin: calc(var(--lh) * -.3574) 0 calc(var(--lh) * -.036); }
+  /* As duas logos só diferem na palavra de baixo (Outfit, como contorno, no lugar do "energy."). Para o "igreen"
+     não piscar nem deslizar, a nova entra já inteira por baixo e a antiga se apaga por cima. */
+  .marca .marca__logo > img { transform: none; transition: none; }
+  .marca .marca__logo > .sai { z-index: 1; transform: none; transition: opacity .24s ease; }
 
   /* Foto do desktop: 100% da altura, 3:2. A cena começa em ~54% do quadro e fica na posição mais à
      esquerda entre "começar 40px depois da coluna" e "encostar na borda direita". */
@@ -236,8 +242,8 @@
   .lado--b .lado__item b { margin-top: 8px; }
   .lado--b .lado__item small { min-height: calc(1.45em * 2); color: var(--text-desc); }
 
-  /* Carrossel nos próprios cards. Clicar no card leva o destaque para ele (foto e textos) e para a troca
-     automática; só o "Ver detalhes" abre o modal. O card que não está na vez continua com cara de clicável:
+  /* Carrossel nos próprios cards. Clicar no card leva o destaque para ele (foto e textos) e o tempo recomeça
+     dali (pausado enquanto o mouse está em cima); só o "Ver detalhes" abre o modal. O card que não está na vez continua com cara de clicável:
      nada de apagar. O tempo do destaque é a variável --p (0 a 1), animada no card da vez. */
   @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
   .lado--b .lado__item { isolation: isolate; }
@@ -291,7 +297,7 @@
   .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child { width: 26px; background: rgba(255, 255, 255, .14); }
   .lado__pontos > i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--primary-glow); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 3px); }
   /* Os pontos ficam fora do card, então o tempo deles anda numa animação própria, ligada ao card da vez.
-     Com a troca parada (a pessoa clicou num card), o da vez fica cheio. */
+     Com a troca parada (reduzir movimento), o da vez fica cheio. */
   .app:not([data-parado]) .lado--b:has(.lado__item:first-child.is-vez) .lado__pontos > i:first-child,
   .app:not([data-parado]) .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child {
     animation-name: vez; animation-duration: var(--dur); animation-timing-function: linear; animation-fill-mode: forwards;
@@ -361,7 +367,8 @@
   .voltar svg { width: 16px; height: 16px; }
   .voltar:hover { color: #fff; border-color: rgba(255, 255, 255, .25); }
   .voltar:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .passo__top .marca img { height: 24px; }
+  /* Sem a palavra de baixo, o peso da logo fica no alto da caixa: 3px para baixo alinham o "igreen" com o Voltar */
+  .passo__top .marca img { height: 24px; transform: translateY(3px); }
 
   /* Comparação: uma tabela de verdade. As linhas vão de ponta a ponta, atravessando os dois
      cards; a linha sob o mouse acende e o card sob o mouse também. Cada card tem o seu CTA. */
@@ -644,6 +651,24 @@
   /* Escondido por padrão: só aparece abrindo com ?modal= (ex.: ?modal=atual) */
   body:not([data-comparar]) .seletor,
   body[data-view="passo"] .seletor { display: none; }
+  /* Chave de tema (sempre visível): a bolinha desliza para o sol (claro) ou para a lua (escuro). No escuro ela é vidro: branco
+     translúcido com brilho na borda de cima, e a lua acesa em bege. */
+  .tema { position: fixed; top: 12px; right: 12px; z-index: 31; display: flex; padding: 3px; border-radius: 999px; background: rgba(4, 12, 8, .72); border: 1px solid rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); isolation: isolate; }
+  .tema::before {
+    content: ""; position: absolute; z-index: -1; top: 3px; left: 3px; width: 30px; height: 26px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px -6px rgba(0, 0, 0, .7);
+    transition: transform .35s var(--ease);
+  }
+  .tema:has([data-tema-v="escuro"][aria-pressed="true"])::before { transform: translateX(30px); }
+  .tema button { width: 30px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, .5); cursor: pointer; transition: color .25s; }
+  .tema button svg { width: 15px; height: 15px; }
+  .tema button:hover { color: rgba(255, 255, 255, .85); }
+  .tema button[aria-pressed="true"] { color: #efe6d2; }
+  .tema button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  /* No celular, a logo ocupa o centro do topo da comparação: lá o seletor sai (troca-se na boas-vindas) */
+  @media (max-width: 600px) { body[data-view="passo"] .tema { display: none; } }
+  .seletor { top: 48px; } /* o seletor de modelos (?modal=) fica abaixo da chave de tema */
 
   /* O título do passo recebe o foco ao trocar de tela (para o leitor de tela), mas não é clicável: sem anel */
   #passoTitulo:focus, .passo:focus { outline: none; }
@@ -799,6 +824,8 @@
 </style>
 <!-- Camada de celular: ajustes só abaixo de 1024 px, carregados por último -->
 <link rel="stylesheet" href="mobile.css">
+<!-- Tema claro: só vale com data-tema="claro" na raiz -->
+<link rel="stylesheet" href="claro.css">
 </head>
 <body data-view="inicio" data-formato="lado2">
 
@@ -820,6 +847,8 @@
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-traco" viewBox="0 0 24 24"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z"/></symbol>
 </svg>
 
 <main class="app">
@@ -836,7 +865,11 @@
   <section class="inicio" aria-labelledby="titulo">
     <div class="inicio__col">
       <div class="marca reveal" style="--i:0">
-        <img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28">
+        <!-- A palavra embaixo da iGreen acompanha o destaque: "seguros." no seguro auto, "proteção." na proteção veicular -->
+        <div class="troca marca__logo">
+          <img class="is-ativo" data-s="0" src="img/igreen-logo-seguros-white.svg" alt="iGreen Seguros" width="88" height="28">
+          <img data-s="1" src="img/igreen-logo-protecao-white.svg" alt="iGreen Proteção" width="88" height="28" aria-hidden="true">
+        </div>
         <!-- A BP Seguradora só aparece junto do seguro auto, nunca da proteção veicular -->
         <div class="troca marca__par">
           <span class="marca__bp is-ativo" data-s="0"><img src="img/bp-seguradora-branco.png" alt="BP Seguradora" width="84" height="39"></span>
@@ -929,7 +962,7 @@
   <section class="passo" aria-labelledby="passoTitulo" tabindex="-1">
     <div class="passo__top">
       <button class="voltar" type="button" data-ir="inicio"><svg aria-hidden="true"><use href="#i-volta"/></svg>Voltar</button>
-      <div class="marca"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="75" height="24"></div>
+      <div class="marca"><img src="img/igreen-logo-white.svg" alt="iGreen" width="75" height="24"></div>
     </div>
 
     <div class="passo__corpo">
@@ -983,7 +1016,7 @@
       <div class="tab__linha" role="row" style="grid-row: 5">
         <span class="tab__rot" role="rowheader">Desconto no cartão ou Pix</span>
         <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Com desconto</div>
-        <div class="tab__cel nao" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-traco"/></svg>Sem desconto</div>
+        <div class="tab__cel" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Com desconto</div>
       </div>
       <div class="tab__linha" role="row" style="grid-row: 6">
         <span class="tab__rot" role="rowheader">Cobertura</span>
@@ -1012,6 +1045,12 @@
   <span>Modal</span>
   <button type="button" data-modelo="carrossel">Carrossel</button>
   <button type="button" data-modelo="atual">Anterior</button>
+</div>
+
+<!-- Seletor de tema: chave com sol (claro) e lua (escuro); a bolinha bege desliza para o lado escolhido -->
+<div class="tema" role="group" aria-label="Tema da página">
+  <button type="button" data-tema-v="claro" aria-label="Tema claro" title="Tema claro"><svg aria-hidden="true"><use href="#i-sol"/></svg></button>
+  <button type="button" data-tema-v="escuro" aria-label="Tema escuro" title="Tema escuro"><svg aria-hidden="true"><use href="#i-lua"/></svg></button>
 </div>
 
 <!-- Detalhe das modalidades -->
@@ -1063,7 +1102,7 @@
       ilu: 'img/ilustra-protecao.webp', ver: 'Ver a proteção veicular', outra: 'seguro',
       itens: [
         ['#i-pessoas', 'Quem garante', 'Uma associação, com os associados'],
-        ['#i-cartao', 'Como você paga', 'Taxa de adesão e mensalidade'],
+        ['#i-cartao', 'Como você paga', 'Adesão e mensalidade, com desconto no cartão ou Pix'],
         ['#i-camadas', 'Planos', ['Completa', 'Furto e Roubo']],
         ['#i-estrela', 'Destaque', 'Guincho e carro reserva, no plano Completa'],
       ],
@@ -1087,6 +1126,7 @@
     conteudo.innerHTML = `<span class="d-ilu"><img src="${m.ilu}" alt="" width="288" height="288"></span>${corpo(m, 'dTitulo')}`;
     outraBtn.innerHTML = `<img src="${o.ilu}" alt="">${o.ver}`;
     outraBtn.dataset.outra = m.outra;
+    tematizar(dlg);
     if (trocar) {
       conteudo.classList.remove('troca'); void conteudo.offsetWidth; conteudo.classList.add('troca');
       dlg.scrollTop = 0;
@@ -1183,6 +1223,40 @@
   }
   modelo(params.get('modal'));
 
+  // Tema: o escuro é o padrão; o claro abre por ?tema=claro (o atributo já vem do <head>, antes da pintura).
+  // Cada foto, ilustração e logo tem a versão do claro com outro nome: aqui o script troca os arquivos.
+  // A chave de tema fica sempre no canto; a escolha vai para o endereço (?tema=), para o link abrir igual.
+  const raiz = document.documentElement;
+  const PARES = [
+    ['img/igreen-logo-white.svg', 'img/igreen-logo-verde.svg'],
+    ['img/igreen-logo-seguros-white.svg', 'img/igreen-logo-seguros-verde.svg'],
+    ['img/igreen-logo-protecao-white.svg', 'img/igreen-logo-protecao-verde.svg'],
+    ['img/bp-seguradora-branco.png', 'img/bp-seguradora-cor.png'],
+    ['img/hero-seguro-final', 'img/hero-seguro-claro'],
+    ['img/hero-protecao-final', 'img/hero-protecao-claro'],
+    ['img/ilustra-seguro.webp', 'img/ilustra-seguro-claro.webp'],
+    ['img/ilustra-protecao.webp', 'img/ilustra-protecao-claro.webp'],
+  ];
+  function tematizar(onde = document) {
+    const claro = raiz.dataset.tema === 'claro';
+    onde.querySelectorAll('img').forEach((im) => ['src', 'srcset'].forEach((a) => {
+      const v = im.getAttribute(a);
+      if (!v) return;
+      const n = PARES.reduce((s, [escuro, cl]) => claro ? s.split(escuro).join(cl) : s.split(cl).join(escuro), v);
+      if (n !== v) im.setAttribute(a, n);
+    }));
+  }
+  const corTema = document.querySelector('meta[name="theme-color"]');
+  function tema(v, gravar = true) {
+    v = v === 'claro' ? 'claro' : 'escuro';
+    if (v === 'claro') raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
+    tematizar();
+    corTema.content = v === 'claro' ? '#f3f2f0' : '#000805';
+    document.querySelectorAll('.tema [data-tema-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.temaV === v));
+    if (gravar) { params.set('tema', v); history.replaceState(history.state, '', '?' + params + location.hash); }
+  }
+  tema(params.get('tema'), false);
+
   // Troca de tela. Onde o navegador permite, a tela nova entra inteira de uma vez.
   const reduz = matchMedia('(prefers-reduced-motion: reduce)');
   function ir(view, { historico = true, mod = null } = {}) {
@@ -1213,8 +1287,9 @@
   // em --dur (a animação "vez" leva a variável --p de 0 a 1); quando termina, passa para o próximo destaque.
   // Pausar é pausar essa animação (e a aproximação da foto), então o tempo continua de onde parou.
   // Motivos de pausa: o mouse ou o foco de teclado no texto e nos cards, um modal aberto, outra tela e a aba
-  // do navegador escondida. Clicar num card para a troca de vez (data-parado): a pessoa escolheu o que ver.
-  // Com "reduzir movimento" no aparelho, a troca já começa parada.
+  // do navegador escondida. Clicar num card leva a vez para ele e o tempo recomeça do zero: fica pausado
+  // enquanto o mouse está ali e volta a contar quando ele sai. Com "reduzir movimento" no aparelho, a troca
+  // já começa parada (data-parado).
   const app = document.querySelector('.app');
   const hBloco = document.querySelector('.lado--b');
   const hAbas = ORDEM.map((k) => hBloco.querySelector(`.lado__ver[data-mod="${k}"]`).closest('.lado__item'));
@@ -1226,12 +1301,14 @@
   function pausar(motivo, sim) { if (sim) pausas.add(motivo); else pausas.delete(motivo); app.toggleAttribute('data-pausado', pausas.size > 0); }
   const parar = () => app.setAttribute('data-parado', '');
   const reiniciar = (el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+  const hPontos = [...hBloco.querySelectorAll('.lado__pontos > i')];
   function hMostrar(i) {
     i = (i + hAbas.length) % hAbas.length;
     const antes = hAtual;
     hAtual = i;
     hAbas.forEach((a, k) => { a.classList.toggle('is-vez', k === i); a.querySelector('.lado__sel').setAttribute('aria-pressed', String(k === i)); });
     reiniciar(hAbas[i]);
+    if (hPontos[i]) reiniciar(hPontos[i]); // clicar no card que já está na vez recomeça os pontos junto com o traço
     if (antes === i) return;
     fotos.forEach((f, k) => {
       clearTimeout(f._t);
@@ -1251,7 +1328,7 @@
   hBloco.addEventListener('animationend', (e) => {
     if (e.animationName === 'vez' && e.target === hAbas[hAtual] && !app.hasAttribute('data-parado')) hMostrar(hAtual + 1);
   });
-  hAbas.forEach((a, k) => a.querySelector('.lado__sel').addEventListener('click', () => { parar(); hMostrar(k); }));
+  hAbas.forEach((a, k) => a.querySelector('.lado__sel').addEventListener('click', () => hMostrar(k)));
   coluna.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') pausar('mouse', true); });
   coluna.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pausar('mouse', false); });
   coluna.addEventListener('focusin', (e) => pausar('foco', e.target.matches(':focus-visible')));
@@ -1269,7 +1346,7 @@
     const outra = e.target.closest('[data-outra]');
     if (outra) { mostrarDetalhe(outra.dataset.outra, true); return; }
     const m = e.target.closest('.fmt [data-mod]');
-    if (m) { parar(); hMostrar(ORDEM.indexOf(m.dataset.mod)); abrirDetalhe(m.dataset.mod); return; }
+    if (m) { hMostrar(ORDEM.indexOf(m.dataset.mod)); abrirDetalhe(m.dataset.mod); return; }
     const a = e.target.closest('[data-avisar]');
     if (a) { avisar(a.dataset.avisar); return; }
     const goto = e.target.closest('[data-ir]');
@@ -1282,6 +1359,8 @@
     }
     const sel = e.target.closest('.seletor [data-modelo]');
     if (sel) { modelo(sel.dataset.modelo); return; }
+    const tm = e.target.closest('.tema [data-tema-v]');
+    if (tm) { tema(tm.dataset.temaV); return; }
     const fechar = e.target.closest('[data-fechar]');
     if (fechar) { fechar.closest('dialog').close(); return; }
     if (e.target === dlg) { dlg.close(); return; }

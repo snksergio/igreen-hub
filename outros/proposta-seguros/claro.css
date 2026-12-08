@@ -1,0 +1,157 @@
+/* Tema claro da proposta de Seguros.
+   O escuro continua sendo o padrão: tudo aqui só vale com data-tema="claro" na raiz, que a página liga
+   abrindo com ?tema=claro. Cores do site claro da iGreen (Conexão Green): fundo #F3F2F0, cards brancos
+   com borda neutra e sombra longa, texto quase preto, cinzas azulados e o mesmo verde da marca.
+   Fotos, ilustrações e logos têm versão própria para o claro; o script troca os arquivos. */
+
+:root[data-tema="claro"] {
+  --bg: #f3f2f0;
+  --text: oklch(0.1776 0 0);
+  --text-desc: oklch(0.522 0.024 248.29);    /* neutral-700 */
+  --text-muted: oklch(0.522 0.024 248.29);
+  --text-subtle: oklch(0.522 0.024 248.29);
+  --line: oklch(0.9368 0.0029 264.54);       /* neutral-200 */
+  --primary-glow: oklch(0.4636 0.1147 154.94); /* brand-800: o verde de texto pequeno e de ícone sobre o claro (contraste 4,5+) */
+  --primary-hover: oklch(0.5558 0.1403 153.97);
+  --brand-50: oklch(0.9735 0.0213 158.6);
+  --neutral-50: oklch(0.9846 0.0017 247.84);
+  --neutral-100: oklch(0.967 0.0029 264.54);
+  --neutral-300: oklch(0.8549 0.0078 241.68);
+  --sombra-card: 0 1px 2px rgba(17, 17, 17, .04), 0 24px 48px -28px rgba(17, 17, 17, .18);
+  color-scheme: light;
+}
+
+/* Enquanto o script não troca os arquivos, as versões do escuro não aparecem */
+:root[data-tema="claro"] img:is([src$="white.svg"], [src$="branco.png"], [src*="-final"], [src$="ilustra-seguro.webp"], [src$="ilustra-protecao.webp"]) { visibility: hidden; }
+
+/* ================= Boas-vindas ================= */
+:root[data-tema="claro"] .app::before { background: radial-gradient(70% 70% at 78% 45%, rgba(0, 168, 89, .07), transparent 70%); }
+:root[data-tema="claro"] .marca__bp::before { background: rgba(17, 17, 17, .16); }
+
+:root[data-tema="claro"] .pill { background: color-mix(in oklab, var(--primary) 5%, transparent); }
+:root[data-tema="claro"] .pill__tag { color: #fff; }
+:root[data-tema="claro"] .pill__text { color: var(--primary-glow); }
+
+:root[data-tema="claro"] .vidro {
+  border-color: var(--line);
+  background: #fff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--sombra-card);
+}
+:root[data-tema="claro"] .lista__card button:hover { background: rgba(17, 17, 17, .03); }
+:root[data-tema="claro"] .lado--b .fmt__titulo { color: var(--text); }
+
+/* A ilustração não precisa do brilho verde por trás: no branco ele vira mancha */
+:root[data-tema="claro"] .lado__ilu::before { opacity: 0; }
+:root[data-tema="claro"] .lado__item:hover .lado__ilu::before,
+:root[data-tema="claro"] .lado--b .lado__item.is-vez .lado__ilu::before { opacity: .22; }
+
+:root[data-tema="claro"] .lado--b .lado__ver { color: var(--text-muted); }
+:root[data-tema="claro"] .lado--b .lado__ver:hover { color: var(--primary-glow); }
+:root[data-tema="claro"] .lado__prog i { background: var(--primary); }
+
+/* No claro o seletor inverte, como um seletor segmentado: o card dos dois é um trilho cinza um tom abaixo da
+   página, com sombra própria para descolar do fundo, e a vez é o bloco branco que desliza por cima dele.
+   Sem o desfoque do escuro o card deixa de ser uma camada própria; o isolation devolve isso, senão o bloco
+   (z-index -1) fica por baixo do fundo do trilho. */
+:root[data-tema="claro"] .lado--b .lado__card { isolation: isolate; }
+:root[data-tema="claro"] .lado--b .lado__card.vidro {
+  background: #ebeae6;
+  border-color: rgba(17, 17, 17, .06);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, .05), 0 22px 40px -26px rgba(17, 17, 17, .3), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+:root[data-tema="claro"] .lado--b .lado__card::after {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 17, 17, .08), 0 10px 22px -12px rgba(17, 17, 17, .3);
+}
+/* Descrição e "Ver detalhes" um tom mais escuros: 5,7:1 no trilho e 6,8:1 no branco */
+:root[data-tema="claro"] .lado--b .lado__item small,
+:root[data-tema="claro"] .lado--b .lado__ver { color: oklch(0.47 0.024 250); }
+:root[data-tema="claro"] .lado__pontos > i { background: rgba(17, 17, 17, .14); }
+:root[data-tema="claro"] .lado--b:has(.lado__item:first-child.is-vez) .lado__pontos > i:first-child,
+:root[data-tema="claro"] .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child { background: rgba(17, 17, 17, .08); }
+:root[data-tema="claro"] .lado__pontos > i::after { background: var(--primary); }
+
+:root[data-tema="claro"] .cta:focus-visible { outline-color: var(--text); }
+
+/* ================= Comparação ================= */
+/* A foto do fundo fica só como um sopro de cor: no claro, borrada e forte, ela vira mancha entre os cards */
+:root[data-tema="claro"] body[data-view="passo"] .cena img { filter: blur(24px) saturate(.85); }
+:root[data-tema="claro"] body[data-view="passo"] .cena img:not([data-gl]) { opacity: .16; }
+
+:root[data-tema="claro"] .voltar { border-color: var(--line); background: rgba(255, 255, 255, .85); color: var(--text-muted); }
+:root[data-tema="claro"] .voltar:hover { color: var(--text); border-color: var(--neutral-300); }
+
+:root[data-tema="claro"] .tab__painel {
+  border-color: var(--line);
+  background: #fff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--sombra-card);
+}
+:root[data-tema="claro"] .tab:has([data-col="seguro"]:hover) .tab__painel[data-col="seguro"],
+:root[data-tema="claro"] .tab:has([data-col="protecao"]:hover) .tab__painel[data-col="protecao"],
+:root[data-tema="claro"] .tab:has([data-col="seguro"]:focus-within) .tab__painel[data-col="seguro"],
+:root[data-tema="claro"] .tab:has([data-col="protecao"]:focus-within) .tab__painel[data-col="protecao"] {
+  border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+  background: linear-gradient(170deg, color-mix(in oklab, var(--primary) 8%, transparent), transparent 34%), #fff;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent), 0 30px 60px -36px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+:root[data-tema="claro"] .tab__linha:not(.tab__linha--topo)::before { background: rgba(17, 17, 17, .035); }
+:root[data-tema="claro"] .tab__linha:hover .tab__rot { color: var(--text); }
+:root[data-tema="claro"] .tab__chips span { background: var(--neutral-100); border-color: var(--line); }
+:root[data-tema="claro"] .tab__ilu::before { opacity: 0; }
+:root[data-tema="claro"] .tab:has([data-col="seguro"]:hover) [data-col="seguro"] .tab__ilu::before,
+:root[data-tema="claro"] .tab:has([data-col="protecao"]:hover) [data-col="protecao"] .tab__ilu::before { opacity: .22; }
+:root[data-tema="claro"] .tab__ilu img { filter: drop-shadow(0 12px 14px rgba(20, 60, 35, .16)); }
+:root[data-tema="claro"] .sim:hover { color: var(--text); background: rgba(17, 17, 17, .04); }
+
+/* ================= Detalhe (modal) ================= */
+:root[data-tema="claro"] dialog {
+  border-color: var(--line);
+  background: radial-gradient(90% 46% at 18% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 70%), #fff;
+  box-shadow: 0 40px 80px -30px rgba(17, 17, 17, .35);
+}
+:root[data-tema="claro"] dialog::backdrop { background: rgba(17, 17, 17, .38); }
+:root[data-tema="claro"] .x { border-color: var(--line); background: #fff; color: var(--text-muted); }
+:root[data-tema="claro"] .x:hover { background: var(--neutral-100); color: var(--text); }
+:root[data-tema="claro"] .d-ilu::before, :root[data-tema="claro"] .dc-ilu::before { opacity: .2; }
+:root[data-tema="claro"] .d-tipo { background: var(--brand-50); border-color: color-mix(in oklab, var(--primary) 22%, transparent); }
+/* O quadro dos itens num cinza bem leve: o selo verde dos ícones combina e os chips dos planos se destacam */
+:root[data-tema="claro"] .d-fatos { background: #fcfcfb; }
+:root[data-tema="claro"] .d-fato__ico { background: var(--brand-50); }
+:root[data-tema="claro"] .d-planos span { background: var(--neutral-100); border-color: oklch(0.9 0.005 250); }
+:root[data-tema="claro"] .d-outra:hover { background: rgba(17, 17, 17, .04); color: var(--text); }
+
+:root[data-tema="claro"] .dc-card {
+  border-color: var(--line);
+  background: radial-gradient(90% 40% at 22% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%), #fff;
+  box-shadow: 0 40px 80px -30px rgba(17, 17, 17, .32);
+}
+:root[data-tema="claro"] .dc-ilu img { filter: drop-shadow(0 16px 18px rgba(20, 60, 35, .18)); }
+:root[data-tema="claro"] .dc-abas { background: rgba(255, 255, 255, .92); border-color: var(--line); }
+:root[data-tema="claro"] .dc-aba__barra { background: rgba(17, 17, 17, .1); }
+:root[data-tema="claro"] .dc-aba__barra::after { background: var(--primary); }
+:root[data-tema="claro"] .dc-aba[aria-current="true"] { background: var(--neutral-100); }
+:root[data-tema="claro"] .dc-aba[aria-current="true"] .dc-aba__nome { color: var(--text); }
+:root[data-tema="claro"] .dc-aba:not([aria-current="true"]):hover { background: rgba(17, 17, 17, .03); }
+:root[data-tema="claro"] .dc-aba:not([aria-current="true"]):hover .dc-aba__nome { color: var(--text); }
+:root[data-tema="claro"] .dc-seta { border-color: var(--line); background: #fff; color: var(--text); }
+:root[data-tema="claro"] .dc-seta:hover:not(:disabled) { color: #fff; }
+
+/* ================= Seletores de comparação e aviso ================= */
+:root[data-tema="claro"] .seletor { background: rgba(255, 255, 255, .9); border-color: var(--line); color: var(--text-muted); box-shadow: 0 6px 16px -10px rgba(17, 17, 17, .3); }
+:root[data-tema="claro"] .seletor button { color: var(--text-muted); }
+:root[data-tema="claro"] .seletor button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+/* Chave de tema no claro: trilho bege, bolinha branca e o sol em âmbar */
+:root[data-tema="claro"] .tema { background: #e7e1d5; border-color: rgba(17, 17, 17, .07); box-shadow: inset 0 1px 2px rgba(17, 17, 17, .08), 0 6px 16px -10px rgba(17, 17, 17, .3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-tema="claro"] .tema::before { background: #fff; box-shadow: 0 1px 2px rgba(17, 17, 17, .12), 0 4px 10px -4px rgba(17, 17, 17, .25); }
+:root[data-tema="claro"] .tema button { color: oklch(0.47 0.024 250); }
+:root[data-tema="claro"] .tema button:hover { color: var(--text); }
+:root[data-tema="claro"] .tema button[aria-pressed="true"] { color: #b45309; }
+:root[data-tema="claro"] .toast { background: var(--text); border-color: transparent; color: #fff; }
+
+/* ================= Celular ================= */
+@media (max-width: 719px) {
+  :root[data-tema="claro"] .tab__rot { background: #fff; }
+}

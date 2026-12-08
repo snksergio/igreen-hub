@@ -73,6 +73,8 @@
   .tab__ilu { top: -32px; width: 76px; height: 76px; }
   .tab__bp { top: 14px; height: 18px; }
   .tab__linha--topo .tab__cel { padding-top: 46px; }
+  /* No modal, os ícones dos itens saem: o texto ganha largura e o botão continua acima da dobra */
+  .dc-card .d-fato__ico { display: none; }
 }
 
 /* ---------- Área de toque ----------
