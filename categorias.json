@@ -5,6 +5,7 @@
     { "id": "app-licenciado", "nome": "App do Licenciado" },
     { "id": "mob", "nome": "Mob" },
     { "id": "green-telecom", "nome": "Green Telecom" },
+    { "id": "seguros", "nome": "Seguros" },
     { "id": "institucional", "nome": "Institucional e eventos" },
     { "id": "backoffice", "nome": "Backoffice" },
     { "id": "design-system", "nome": "Design System" },

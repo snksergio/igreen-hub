@@ -4,3 +4,6 @@
 #
 #   /<categoria>/<slug-antigo>    /<categoria>/<slug-novo>/         301
 #   /<categoria>/<slug-antigo>/*  /<categoria>/<slug-novo>/:splat   301
+
+/outros/proposta-seguros    /seguros/proposta-seguros/         301
+/outros/proposta-seguros/*  /seguros/proposta-seguros/:splat   301
