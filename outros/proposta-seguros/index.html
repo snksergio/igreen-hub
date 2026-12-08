@@ -68,7 +68,18 @@
     pointer-events: none;
   }
   .inicio__col { width: var(--col-w); max-width: 100%; pointer-events: auto; }
-  .marca img { height: 28px; width: auto; }
+  .marca img { height: var(--lh); width: auto; }
+  /* No destaque do seguro auto, a logo da BP Seguradora aparece ao lado da iGreen, depois de um traço.
+     Na proteção veicular ela some e o espaço dela se fecha devagar (no celular, a iGreen volta ao centro). */
+  .marca { --lh: 28px; display: flex; align-items: center; }
+  .marca__par { overflow-x: clip; max-width: 120px; transition: max-width .6s var(--ease) .1s; }
+  .marca__par:has(> [data-s="1"].is-ativo) { max-width: 0; }
+  .marca__bp { display: flex; align-items: center; gap: 14px; padding-left: 14px; }
+  .marca__bp::before { content: ""; flex: none; width: 1px; height: 24px; background: rgba(255, 255, 255, .24); }
+  /* O B e o P têm a altura e a linha de base do "green" da iGreen. No SVG da iGreen o n vai de 0,8 a 18,2 (de 28);
+     na logo da BP o B vai de 100 a 261 (de 361). As margens negativas deixam a caixa da BP com a altura da iGreen,
+     e os traços de cima e o "seguradora" passam para fora dela. */
+  .marca .marca__bp img { height: calc(var(--lh) * 1.3934); margin: calc(var(--lh) * -.3574) 0 calc(var(--lh) * -.036); }
 
   /* Foto do desktop: 100% da altura, 3:2. A cena começa em ~54% do quadro e fica na posição mais à
      esquerda entre "começar 40px depois da coluna" e "encostar na borda direita". */
@@ -227,8 +238,7 @@
 
   /* Carrossel nos próprios cards. Clicar no card leva o destaque para ele (foto e textos) e para a troca
      automática; só o "Ver detalhes" abre o modal. O card que não está na vez continua com cara de clicável:
-     nada de apagar. O tempo do destaque é a variável --p (0 a 1), animada no card da vez; cada variação
-     de progresso (body[data-prog]) desenha --p do seu jeito. */
+     nada de apagar. O tempo do destaque é a variável --p (0 a 1), animada no card da vez. */
   @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
   .lado--b .lado__item { isolation: isolate; }
   .lado--b .lado__item:first-child { --r: 22px 0 0 22px; }
@@ -257,50 +267,38 @@
   .lado--b .lado__ver:hover svg { transform: translateX(3px); }
   .lado--b .lado__ver:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 
-  /* Variações do progresso */
-  .lado__item > .lado__prog { position: absolute; pointer-events: none; }
-  .lado__prog i { position: absolute; display: none; }
-  /* Linha: traço fino no topo de cada card, como nos stories. Fica recuado das bordas, alinhado ao conteúdo,
-     para não cortar o canto arredondado. O preenchimento clareia na ponta e só a ponta tem um brilho discreto. */
-  body[data-prog="linha"] .lado__item > .lado__prog {
-    top: 0; left: 18px; right: 18px; height: 2px; border-radius: 0 0 2px 2px;
-    background: rgba(255, 255, 255, .07);
+  /* Progresso: o card da vez ganha uma superfície um pouco mais clara, que desliza de um lado para o outro
+     como num seletor, e o tempo é o traço da base dessa superfície, que vai se enchendo. No fim da linha do
+     título, dois pontos repetem a vez: o da vez vira uma cápsula que se enche no mesmo tempo. */
+  .lado--b .lado__item > .lado__prog { position: absolute; bottom: 6px; height: 2px; border-radius: 2px; overflow: hidden; pointer-events: none; }
+  .lado--b .lado__item:first-child > .lado__prog { left: 26px; right: 22px; }
+  .lado--b .lado__item:last-child > .lado__prog { left: 22px; right: 26px; }
+  .lado__prog i { position: absolute; inset: 0; background: var(--primary-glow); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+  .lado--b .lado__card::before { opacity: 0; }
+  .lado--b .lado__card::after {
+    content: ""; position: absolute; z-index: -1; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px);
+    border-radius: 17px; background: rgba(255, 255, 255, .06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 24px -16px rgba(0, 0, 0, .8);
+    transition: transform .55s var(--ease); pointer-events: none;
   }
-  body[data-prog="linha"] .lado__prog i {
-    display: block; inset: 0; border-radius: inherit;
-    background: linear-gradient(90deg, color-mix(in oklab, var(--primary-glow) 30%, transparent), var(--primary-glow));
-    transform: scaleX(var(--p)); transform-origin: left;
+  .lado--b .lado__card:has(.lado__item:last-child.is-vez)::after { transform: translateX(calc(100% + 6px)); }
+  .lado--b .lado__item::before { display: none; }
+
+  .lado--b .fmt__titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+  .lado__pontos { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; }
+  .lado__pontos > i { position: relative; width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .24); transition: width .45s var(--ease), background-color .3s; }
+  .lado--b:has(.lado__item:first-child.is-vez) .lado__pontos > i:first-child,
+  .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child { width: 26px; background: rgba(255, 255, 255, .14); }
+  .lado__pontos > i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--primary-glow); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 3px); }
+  /* Os pontos ficam fora do card, então o tempo deles anda numa animação própria, ligada ao card da vez.
+     Com a troca parada (a pessoa clicou num card), o da vez fica cheio. */
+  .app:not([data-parado]) .lado--b:has(.lado__item:first-child.is-vez) .lado__pontos > i:first-child,
+  .app:not([data-parado]) .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child {
+    animation-name: vez; animation-duration: var(--dur); animation-timing-function: linear; animation-fill-mode: forwards;
   }
-  body[data-prog="linha"] .lado__prog::after {
-    content: ""; position: absolute; top: -3px; left: calc(var(--p) * 100%);
-    width: 28px; height: 8px; margin-left: -22px; border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-glow) 55%, transparent), transparent);
-    opacity: 0; transition: opacity .3s;
-  }
-  body[data-prog="linha"] .lado__item.is-vez > .lado__prog::after { opacity: 1; }
-  body[data-prog="linha"] .app[data-parado] .lado__prog::after { opacity: 0; }
-  /* Borda: o contorno do card da vez vai se fechando, a partir do topo */
-  body[data-prog="borda"] .lado__item > .lado__prog {
-    inset: 0; padding: 2px; border-radius: var(--r);
-    background: conic-gradient(var(--primary-glow) calc(var(--p) * 1turn), transparent 0);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  /* Fundo: um verde suave enche o card da esquerda para a direita, com uma linha de luz na frente */
-  body[data-prog="fundo"] .lado__item > .lado__prog {
-    inset: 0; z-index: -1;
-    background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 4%, transparent), color-mix(in oklab, var(--primary) 20%, transparent));
-    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
-  }
-  body[data-prog="fundo"] .lado__prog i { display: block; top: 0; bottom: 0; left: calc(var(--p) * 100% - 1px); width: 1px; background: var(--primary-glow); box-shadow: 0 0 10px var(--primary-glow); opacity: calc(var(--p) * 30); }
-  body[data-prog="fundo"] .app[data-parado] .lado__prog i { opacity: 0; }
-  /* Anel: um contador redondo no canto do card */
-  body[data-prog="anel"] .lado__item > .lado__prog {
-    top: 16px; right: 16px; width: 22px; height: 22px; border-radius: 50%;
-    background: conic-gradient(var(--primary-glow) calc(var(--p) * 1turn), rgba(255, 255, 255, .14) 0);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-  }
+  .app[data-pausado] .lado__pontos > i { animation-play-state: paused; }
+  .app[data-parado] .lado--b:has(.lado__item:first-child.is-vez) .lado__pontos > i:first-child,
+  .app[data-parado] .lado--b:has(.lado__item:last-child.is-vez) .lado__pontos > i:last-child { --p: 1; }
 
   .cta-wrap { margin-top: 28px; }
   .cta {
@@ -445,6 +443,8 @@
   .tab:has([data-col="seguro"]:hover) [data-col="seguro"] .tab__ilu::before,
   .tab:has([data-col="protecao"]:hover) [data-col="protecao"] .tab__ilu::before { opacity: 1; }
   .tab__linha--topo .d-tipo { margin-top: 0; }
+  /* A seguradora do seguro auto, no canto do card dele */
+  .tab__bp { position: absolute; top: 28px; right: 28px; height: 36px; width: auto; }
   .tab__linha--topo h3 { margin-top: 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
   .tab__linha--topo p { margin-top: 6px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--text-desc); }
 
@@ -642,10 +642,8 @@
   .seletor button[aria-pressed="true"] { background: color-mix(in oklab, var(--primary) 45%, transparent); color: #fff; }
   .seletor button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
   /* Escondido por padrão: só aparece abrindo com ?modal= (ex.: ?modal=atual) */
-  body:not([data-comparar]) .seletor:not(.seletor--prog),
+  body:not([data-comparar]) .seletor,
   body[data-view="passo"] .seletor { display: none; }
-  /* Seletor das variações do progresso (provisório, para escolher) */
-  .seletor.seletor--prog { top: auto; bottom: 12px; left: 12px; right: auto; }
 
   /* O título do passo recebe o foco ao trocar de tela (para o leitor de tela), mas não é clicável: sem anel */
   #passoTitulo:focus, .passo:focus { outline: none; }
@@ -684,8 +682,9 @@
     .cena img { object-position: 74% 18%; }
     .inicio { min-height: 0; display: block; padding: 0 20px 24px; margin-top: -88px; }
     .inicio__col { margin: 0 auto; width: auto; max-width: 440px; text-align: center; }
-    .marca { display: flex; justify-content: center; }
-    .marca img { height: 26px; }
+    .marca { --lh: 26px; display: flex; justify-content: center; }
+    .marca__bp { gap: 12px; padding-left: 12px; }
+    .marca__bp::before { height: 22px; }
     .pill { margin-top: 18px; }
     .troca--pill { margin-top: 18px; justify-items: center; }
     h1 { font-size: clamp(31px, 8.6vw, 42px); margin-top: 16px; }
@@ -697,7 +696,11 @@
     .lista__card button { padding: 14px; gap: 12px; }
     .lado__ilu { width: 80px; height: 80px; margin: -4px 0 0 -6px; }
     .lado--b .lado__item { padding: 16px 12px; }
-    body[data-prog="linha"] .lado__item > .lado__prog { left: 12px; right: 12px; }
+    .lado--b .lado__card::after { top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7.5px); border-radius: 16px; }
+    .lado--b .lado__card:has(.lado__item:last-child.is-vez)::after { transform: translateX(calc(100% + 5px)); }
+    .lado--b .lado__item:first-child > .lado__prog { left: 20px; right: 16px; bottom: 5px; }
+    .lado--b .lado__item:last-child > .lado__prog { left: 16px; right: 20px; bottom: 5px; }
+    .lado__pontos { margin-right: 5px; }
     .lado--b .lado__item small { font-size: 12.5px; }
     .mtxt small { white-space: normal; }
     .cta-wrap {
@@ -719,9 +722,6 @@
     .dc-ilu { width: 136px; height: 136px; top: -60px; left: 8px; }
     .dc-slide:not(.is-ativo) .dc-card { transform: none; }
     .seletor { top: 10px; right: 10px; }
-    .seletor.seletor--prog { top: 10px; bottom: auto; left: 10px; right: auto; padding-left: 3px; }
-    .seletor--prog button { padding: 0 8px; }
-    .seletor--prog > span { display: none; }
     .d-titulo { font-size: 24px; }
 
     body[data-view="passo"] .foto { position: absolute; height: 260px; }
@@ -731,6 +731,7 @@
     .tab__rot { padding: 16px 10px; font-size: 13px; }
     .tab__cel { padding: 16px 18px; font-size: 14px; }
     .tab__linha--topo .tab__cel { padding: 62px 18px 14px; }
+    .tab__bp { top: 24px; right: 18px; }
   }
   /* Celular: os dois cards seguem lado a lado; cada rótulo vira uma etiqueta sobre a linha
      que ele nomeia, atravessando os dois cards */
@@ -753,6 +754,7 @@
     .tab__chips { gap: 4px; }
     .tab__chips span { padding: 3px 8px; font-size: 12px; }
     .tab__linha--topo .tab__cel { padding: 50px 10px 8px; }
+    .tab__bp { top: 16px; right: 8px; height: 24px; }
     .tab__ilu { top: -42px; left: 4px; width: 92px; height: 92px; }
     .tab__linha--topo .d-tipo { font-size: 11px; padding: 3px 8px; }
     .tab__linha--topo h3 { margin-top: 8px; font-size: 17px; }
@@ -789,12 +791,14 @@
     .dc-trilho { scroll-behavior: auto; }
     .tab__painel, .tab__ilu img, .tab__linha::before, .tab__painel.chegou { transition: none; animation: none; }
     .dc-card, .dc-aba, .dc-aba__barra::after, .dc-aba__nome, .dc-aba__nome img { transition: none; }
-    .lado__item, .lado__item::before, .lado__item .tok, .lado__ilu img, .lado__ilu::before { transition: none; }
+    .lado__item, .lado__item::before, .lado__item .tok, .lado__ilu img, .lado__ilu::before, .lado__card::after, .lado__pontos > i, .marca__par { transition: none; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     .toast, .cena img, .troca > * { transition: none !important; }
     .cena img.is-ativa, .cena img.is-saindo { animation: none; }
   }
 </style>
+<!-- Camada de celular: ajustes só abaixo de 1024 px, carregados por último -->
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body data-view="inicio" data-formato="lado2">
 
@@ -831,7 +835,14 @@
   <!-- ===== Tela 1 · boas-vindas ===== -->
   <section class="inicio" aria-labelledby="titulo">
     <div class="inicio__col">
-      <div class="marca reveal" style="--i:0"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28"></div>
+      <div class="marca reveal" style="--i:0">
+        <img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28">
+        <!-- A BP Seguradora só aparece junto do seguro auto, nunca da proteção veicular -->
+        <div class="troca marca__par">
+          <span class="marca__bp is-ativo" data-s="0"><img src="img/bp-seguradora-branco.png" alt="BP Seguradora" width="84" height="39"></span>
+          <span data-s="1" aria-hidden="true"></span>
+        </div>
+      </div>
 
       <div class="troca troca--pill reveal" style="--i:1">
         <div class="pill is-ativo" data-s="0">
@@ -885,7 +896,7 @@
 
         <!-- 3 · Lado a lado 2: título em branco, descrições do mesmo tamanho e ilustração 3D -->
         <div class="lado lado--b" data-f="lado2">
-          <p class="fmt__titulo">Modalidades para cada tipo de motorista</p>
+          <p class="fmt__titulo">Modalidades para cada tipo de motorista<span class="lado__pontos" aria-hidden="true"><i></i><i></i></span></p>
           <div class="lado__card vidro">
           <div class="lado__item is-vez">
             <button class="lado__sel" type="button" aria-pressed="true"><span class="sr-only">Destacar Seguro auto</span></button>
@@ -934,6 +945,7 @@
         <span class="tab__rot" role="columnheader"><span class="sr-only">Comparação</span></span>
         <div class="tab__cel" data-col="seguro" role="columnheader">
           <span class="tab__ilu"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+          <img class="tab__bp" src="img/bp-seguradora-branco.png" alt="BP Seguradora" width="77" height="36" loading="lazy" decoding="async">
           <span class="d-tipo">Com seguradora</span>
           <h3>Seguro auto</h3>
           <p>Apólice no seu nome, com a BP Seguradora</p>
@@ -1000,15 +1012,6 @@
   <span>Modal</span>
   <button type="button" data-modelo="carrossel">Carrossel</button>
   <button type="button" data-modelo="atual">Anterior</button>
-</div>
-
-<!-- Variações do progresso dos cards, só para escolher (provisório) -->
-<div class="seletor seletor--prog" role="group" aria-label="Variação do progresso dos cards">
-  <span>Progresso</span>
-  <button type="button" data-prog="linha">Linha</button>
-  <button type="button" data-prog="borda">Borda</button>
-  <button type="button" data-prog="fundo">Fundo</button>
-  <button type="button" data-prog="anel">Anel</button>
 </div>
 
 <!-- Detalhe das modalidades -->
@@ -1262,16 +1265,6 @@
   if (document.hidden) pausar('oculto', true);
   olharTela();
 
-  // Variação do progresso dos cards (provisório, para escolher). Abre direto por ?progresso=borda, fundo ou anel.
-  function progresso(v) {
-    v = ['borda', 'fundo', 'anel'].includes(v) ? v : 'linha';
-    document.body.dataset.prog = v;
-    document.querySelectorAll('.seletor [data-prog]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prog === v)));
-    if (v === 'linha') params.delete('progresso'); else params.set('progresso', v);
-    history.replaceState(history.state, '', (params.toString() ? '?' + params : location.pathname) + location.hash);
-  }
-  progresso(params.get('progresso'));
-
   document.addEventListener('click', (e) => {
     const outra = e.target.closest('[data-outra]');
     if (outra) { mostrarDetalhe(outra.dataset.outra, true); return; }
@@ -1287,8 +1280,6 @@
       ir(goto.dataset.ir, { mod });
       return;
     }
-    const pv = e.target.closest('.seletor [data-prog]');
-    if (pv) { progresso(pv.dataset.prog); return; }
     const sel = e.target.closest('.seletor [data-modelo]');
     if (sel) { modelo(sel.dataset.modelo); return; }
     const fechar = e.target.closest('[data-fechar]');

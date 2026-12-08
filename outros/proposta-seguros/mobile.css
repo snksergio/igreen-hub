@@ -1,0 +1,87 @@
+/* Camada de celular da proposta de Seguros.
+   Carregada depois do <style> da página e só vale abaixo de 1024 px (ou em tela de toque),
+   então o desktop não muda. Para desligar, basta tirar o <link> do index.html. */
+
+/* ---------- Toque: sem o flash cinza e sem a espera do duplo toque ---------- */
+@media (pointer: coarse) and (max-width: 1023px) {
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+/* ---------- Boas-vindas ----------
+   No celular, o que decide (foto, título, as duas modalidades e o botão) cabe na primeira tela,
+   sem o botão fixo cobrir os cards. A foto não muda: o texto só sobe até onde ela já sumiu. */
+@media (max-width: 600px) {
+  .inicio { margin-top: -100px; }
+  .troca--pill { margin-top: 14px; }
+  h1 { margin-top: 12px; font-size: clamp(27px, 7.9vw, 34px); }
+  .desc { margin-top: 10px; font-size: 14px; line-height: 1.55; }
+  .fmt { margin-top: 18px; }
+  .fmt > .lado--b > .fmt__titulo { margin-bottom: 10px; text-align: left; }
+  .lado--b .lado__item { padding: 14px 12px; }
+  .lado__ilu { width: 68px; height: 68px; margin: -2px 0 0 -4px; }
+  .lado--b .lado__item b { margin-top: 6px; }
+  .lado--b .lado__item small { margin-bottom: 8px; }
+  .cta-wrap { margin-top: 12px; padding-top: 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .inicio .cta { height: 54px; }
+  .alt { margin-top: 10px; }
+}
+/* "Modalidades para cada tipo de motorista" numa linha só, ao lado dos pontos (no 320 ela quebra, alinhada à esquerda) */
+@media (max-width: 400px) {
+  .fmt > .lado--b > .fmt__titulo { font-size: 13px; letter-spacing: -0.01em; }
+}
+/* Selo do destaque com 12 px a partir de 360 (no 320, o da proteção veicular só cabe com 11) */
+@media (min-width: 360px) and (max-width: 400px) {
+  .pill { font-size: 12px; }
+}
+
+/* ---------- Detalhe das modalidades (carrossel) ----------
+   Mais compacto, para o "Começar cotação" e as abas aparecerem sem rolar nos celulares mais baixos */
+@media (max-width: 560px) {
+  #detalhe2 .dc-trilho { padding-top: 52px; }
+  .dc-ilu { width: 112px; height: 112px; top: -48px; left: 6px; }
+  .dc-card { padding: 68px 18px 16px; }
+  .dc-card .d-titulo { font-size: 23px; }
+  .dc-card .d-sub { font-size: 14px; }
+  .dc-card .d-fatos { margin-top: 14px; margin-bottom: 14px; }
+  .dc-card .d-fato { gap: 12px; padding: 11px 14px; }
+  .dc-card .d-fato__ico { width: 30px; height: 30px; border-radius: 9px; }
+  .dc-card .d-fato__ico svg { width: 16px; height: 16px; }
+  .dc-card .d-fato__v { margin-top: 2px; font-size: 14.5px; }
+  #detalhe2 .dc-card .cta { height: 52px; }
+  .dc-nav { padding: 8px 0 calc(10px + env(safe-area-inset-bottom)); }
+}
+/* Celular baixo (SE, 320, navegador com as barras abertas): mais um degrau, para o botão não cair abaixo da tela */
+@media (max-width: 560px) and (max-height: 760px) {
+  #detalhe2 .dc-trilho { padding-top: 44px; }
+  .dc-ilu { width: 96px; height: 96px; top: -40px; }
+  .dc-card { padding-top: 56px; }
+  .dc-card .d-fatos { margin-top: 12px; margin-bottom: 12px; }
+  .dc-card .d-fato { padding: 9px 12px; }
+  #detalhe2 .dc-card .cta { height: 50px; }
+  .dc-nav { padding-top: 6px; }
+}
+
+/* ---------- Comparação ---------- */
+@media (max-width: 719px) {
+  /* "Simular pela placa, sem CPF" quebra em duas linhas parecidas, sem o "CPF" sozinho */
+  .sim { text-wrap: balance; }
+}
+/* Celular estreito (320): o botão cabe numa linha e a logo da BP não encosta na ilustração */
+@media (max-width: 374px) {
+  .tab__acao .cta { gap: 0; padding: 0 6px; font-size: 13.5px; white-space: nowrap; }
+  .tab__acao .cta svg { display: none; }
+  .tab__ilu { top: -32px; width: 76px; height: 76px; }
+  .tab__bp { top: 14px; height: 18px; }
+  .tab__linha--topo .tab__cel { padding-top: 46px; }
+}
+
+/* ---------- Área de toque ----------
+   Camadas invisíveis levam os controles pequenos a 44 px de altura sem mudar o desenho nem o layout */
+@media (pointer: coarse) and (max-width: 760px) {
+  .lado--b .lado__ver::after { content: ""; position: absolute; inset: -6px -4px; }
+  .alt .link { position: relative; }
+  .alt .link::after { content: ""; position: absolute; inset: -10px -6px -18px; }
+  .x::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+  .voltar { position: relative; }
+  .voltar::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; }
+}
