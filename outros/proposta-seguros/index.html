@@ -14,13 +14,13 @@
   :root {
     --bg: #000805;
     --primary: oklch(0.6413 0.1653 152.96);
-    --primary-hover: oklch(0.70 0.17 152.96);
+    --primary-hover: oklch(0.58 0.155 152.96); /* escurece no hover: o branco do texto ganha contraste */
     --primary-glow: oklch(0.80 0.19 152);
     --primary-deep: oklch(0.42 0.11 155);
     --text: #fff;
     --text-desc: rgba(196, 226, 212, .55);
     --text-muted: rgba(255, 255, 255, .55);
-    --text-subtle: rgba(255, 255, 255, .4);
+    --text-subtle: rgba(255, 255, 255, .5); /* 5:1 sobre o fundo */
     --line: rgba(255, 255, 255, .08);
     --radius: 14px;
     --ease: cubic-bezier(.22, 1, .36, 1);
@@ -43,7 +43,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* ================= Estrutura ================= */
-  .app { position: relative; min-height: 100svh; overflow: clip; }
+  .app { position: relative; min-height: 100svh; overflow: clip; --dur: 9s; /* tempo de cada destaque: ~3 palavras por segundo */ }
   .app::before {
     content: ""; position: absolute; inset: 0; z-index: 0;
     background: radial-gradient(70% 70% at 78% 45%, rgba(18, 140, 80, .16), transparent 70%);
@@ -51,7 +51,12 @@
   }
   .foto { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
   .cena { position: absolute; inset: 0; }
-  .cena img { width: 100%; height: 100%; object-fit: cover; transition: filter .6s var(--ease); }
+  /* Uma foto por destaque, empilhadas. A da vez aparece e se aproxima devagar durante o tempo dela */
+  .cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: filter .6s var(--ease), opacity 1s var(--ease); }
+  .cena img.is-ativa { opacity: 1; }
+  .cena img.is-ativa, .cena img.is-saindo { animation: aproxima var(--dur) linear both; }
+  @keyframes aproxima { from { transform: scale(1); } to { transform: scale(1.045); } }
+  .app[data-pausado] .cena img { animation-play-state: paused; }
   .inicio, .passo { position: relative; z-index: 2; }
   body[data-view="passo"] .inicio, body[data-view="inicio"] .passo { display: none; }
 
@@ -107,13 +112,25 @@
   h1 em { font-style: normal; color: var(--primary); }
   .label {
     display: block;
-    font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    font-size: 12px; font-weight: 700; line-height: 1.3;
     letter-spacing: .04em; text-transform: uppercase;
     color: var(--text-muted);
   }
 
   /* Descrição em 3 linhas fixas no desktop, a primeira a mais longa */
   .desc { margin-top: 22px; font-size: 15.5px; line-height: 1.6; font-weight: 500; color: var(--text-desc); white-space: nowrap; }
+
+  /* ---------- Destaques: seguro auto e proteção veicular se alternam ----------
+     Selo, título e descrição de cada destaque ficam empilhados no mesmo lugar: a altura é a do
+     maior e nada pula na troca. O que sai sobe e some; o que entra sobe de baixo, logo depois. */
+  .troca { display: grid; }
+  .troca > * { grid-area: 1 / 1; }
+  .troca > :not(.is-ativo) { opacity: 0; visibility: hidden; transform: translateY(10px); }
+  .troca > .is-ativo { transition: opacity .55s var(--ease) .2s, transform .7s var(--ease) .2s; }
+  .troca > .sai { visibility: visible; opacity: 0; transform: translateY(-8px); transition: opacity .22s ease-in, transform .22s ease-in; }
+  .troca--pill { margin-top: 30px; justify-items: start; }
+  .troca--pill .pill { margin-top: 0; }
+
 
   /* ---------- Bloco das modalidades: formatos para comparar ---------- */
   .fmt { margin-top: clamp(20px, 3.4vh, 32px); }
@@ -190,8 +207,8 @@
   .lado__item small { margin-top: 4px; font-size: 13px; line-height: 1.45; font-weight: 500; color: var(--text-muted); text-wrap: balance; }
   .lado__ver { margin-top: auto; padding-top: 14px; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--text-subtle); transition: color .2s; }
   .lado__ver svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
-  .lado__item:hover .lado__ver { color: var(--primary-glow); }
-  .lado__item:hover .lado__ver svg { transform: translateX(3px); }
+  .lado:not(.lado--b) .lado__item:hover .lado__ver { color: var(--primary-glow); }
+  .lado:not(.lado--b) .lado__item:hover .lado__ver svg { transform: translateX(3px); }
 
   /* 3 · Lado a lado 2: título em branco, as duas descrições com duas linhas e
      uma ilustração 3D no lugar do ícone */
@@ -207,7 +224,83 @@
   .lado__item:hover .lado__ilu::before { opacity: 1; }
   .lado--b .lado__item b { margin-top: 8px; }
   .lado--b .lado__item small { min-height: calc(1.45em * 2); color: var(--text-desc); }
-  .lado--b .lado__ver { padding-top: 22px; }
+
+  /* Carrossel nos próprios cards. Clicar no card leva o destaque para ele (foto e textos) e para a troca
+     automática; só o "Ver detalhes" abre o modal. O card que não está na vez continua com cara de clicável:
+     nada de apagar. O tempo do destaque é a variável --p (0 a 1), animada no card da vez; cada variação
+     de progresso (body[data-prog]) desenha --p do seu jeito. */
+  @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+  .lado--b .lado__item { isolation: isolate; }
+  .lado--b .lado__item:first-child { --r: 22px 0 0 22px; }
+  .lado--b .lado__item:last-child { --r: 0 22px 22px 0; }
+  .lado--b .lado__card:hover .lado__item:not(:hover) { opacity: 1; }
+  .lado--b .lado__item.is-vez { animation: vez var(--dur) linear forwards; }
+  @keyframes vez { from { --p: 0; } to { --p: 1; } }
+  .app[data-pausado] .lado--b .lado__item.is-vez { animation-play-state: paused; }
+  .app[data-parado] .lado--b .lado__item.is-vez { animation: none; --p: 1; }
+  .lado--b .lado__item.is-vez::before { opacity: 1; }
+  .lado--b .lado__item.is-vez .lado__ilu::before { opacity: 1; }
+  .lado--b .lado__item.is-vez .lado__ilu img { transform: translateY(-3px) rotate(-3deg) scale(1.05); }
+
+  /* O card inteiro é um botão (por baixo do conteúdo); o "Ver detalhes" fica por cima dele */
+  .lado__item > .lado__sel { position: absolute; inset: 0; z-index: 1; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+  .lado__sel:focus-visible { outline: none; }
+  .lado--b .lado__item:has(> .lado__sel:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .lado--b .lado__item small { margin-bottom: 12px; }
+  .lado--b .lado__ver {
+    z-index: 2; align-self: flex-start;
+    margin: auto -8px -10px; padding: 10px 8px;
+    border: 0; border-radius: 8px; background: none; cursor: pointer;
+    font-family: inherit; color: rgba(255, 255, 255, .7);
+  }
+  .lado--b .lado__ver:hover { color: var(--primary-glow); }
+  .lado--b .lado__ver:hover svg { transform: translateX(3px); }
+  .lado--b .lado__ver:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+  /* Variações do progresso */
+  .lado__item > .lado__prog { position: absolute; pointer-events: none; }
+  .lado__prog i { position: absolute; display: none; }
+  /* Linha: traço fino no topo de cada card, como nos stories. Fica recuado das bordas, alinhado ao conteúdo,
+     para não cortar o canto arredondado. O preenchimento clareia na ponta e só a ponta tem um brilho discreto. */
+  body[data-prog="linha"] .lado__item > .lado__prog {
+    top: 0; left: 18px; right: 18px; height: 2px; border-radius: 0 0 2px 2px;
+    background: rgba(255, 255, 255, .07);
+  }
+  body[data-prog="linha"] .lado__prog i {
+    display: block; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--primary-glow) 30%, transparent), var(--primary-glow));
+    transform: scaleX(var(--p)); transform-origin: left;
+  }
+  body[data-prog="linha"] .lado__prog::after {
+    content: ""; position: absolute; top: -3px; left: calc(var(--p) * 100%);
+    width: 28px; height: 8px; margin-left: -22px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-glow) 55%, transparent), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  body[data-prog="linha"] .lado__item.is-vez > .lado__prog::after { opacity: 1; }
+  body[data-prog="linha"] .app[data-parado] .lado__prog::after { opacity: 0; }
+  /* Borda: o contorno do card da vez vai se fechando, a partir do topo */
+  body[data-prog="borda"] .lado__item > .lado__prog {
+    inset: 0; padding: 2px; border-radius: var(--r);
+    background: conic-gradient(var(--primary-glow) calc(var(--p) * 1turn), transparent 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  /* Fundo: um verde suave enche o card da esquerda para a direita, com uma linha de luz na frente */
+  body[data-prog="fundo"] .lado__item > .lado__prog {
+    inset: 0; z-index: -1;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 4%, transparent), color-mix(in oklab, var(--primary) 20%, transparent));
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+  body[data-prog="fundo"] .lado__prog i { display: block; top: 0; bottom: 0; left: calc(var(--p) * 100% - 1px); width: 1px; background: var(--primary-glow); box-shadow: 0 0 10px var(--primary-glow); opacity: calc(var(--p) * 30); }
+  body[data-prog="fundo"] .app[data-parado] .lado__prog i { opacity: 0; }
+  /* Anel: um contador redondo no canto do card */
+  body[data-prog="anel"] .lado__item > .lado__prog {
+    top: 16px; right: 16px; width: 22px; height: 22px; border-radius: 50%;
+    background: conic-gradient(var(--primary-glow) calc(var(--p) * 1turn), rgba(255, 255, 255, .14) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  }
 
   .cta-wrap { margin-top: 28px; }
   .cta {
@@ -237,6 +330,9 @@
 
   /* ================= Tela 2 · passo 1, escolher a modalidade ================= */
   body[data-view="passo"] .cena img { filter: blur(12px) brightness(.28) saturate(1); }
+  /* A comparação mostra as duas modalidades: o embaixador do seguro não fica no fundo dela */
+  body[data-view="passo"] .cena img[data-gl] { opacity: 0; }
+  body[data-view="passo"] .cena img:not([data-gl]) { opacity: 1; }
   .passo {
     --pad: clamp(20px, 5vw, 72px);
     min-height: 100svh;
@@ -365,7 +461,7 @@
   .sim:hover { color: #fff; background: rgba(255, 255, 255, .04); }
   .sim:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-  .passo__nota { margin-top: 22px; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, .32); }
+  .passo__nota { margin-top: 22px; text-align: center; font-size: 12px; color: var(--text-subtle); }
 
   /* ================= Detalhe (modal) =================
      Ilustração e nome no topo, depois o que a pessoa precisa saber, uma informação por linha
@@ -546,8 +642,10 @@
   .seletor button[aria-pressed="true"] { background: color-mix(in oklab, var(--primary) 45%, transparent); color: #fff; }
   .seletor button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
   /* Escondido por padrão: só aparece abrindo com ?modal= (ex.: ?modal=atual) */
-  body:not([data-comparar]) .seletor,
+  body:not([data-comparar]) .seletor:not(.seletor--prog),
   body[data-view="passo"] .seletor { display: none; }
+  /* Seletor das variações do progresso (provisório, para escolher) */
+  .seletor.seletor--prog { top: auto; bottom: 12px; left: 12px; right: auto; }
 
   /* O título do passo recebe o foco ao trocar de tela (para o leitor de tela), mas não é clicável: sem anel */
   #passoTitulo:focus, .passo:focus { outline: none; }
@@ -583,12 +681,13 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 94%);
               mask-image: linear-gradient(to bottom, #000 50%, transparent 94%);
     }
-    .cena img { object-position: 74% 52%; }
+    .cena img { object-position: 74% 18%; }
     .inicio { min-height: 0; display: block; padding: 0 20px 24px; margin-top: -88px; }
     .inicio__col { margin: 0 auto; width: auto; max-width: 440px; text-align: center; }
     .marca { display: flex; justify-content: center; }
     .marca img { height: 26px; }
     .pill { margin-top: 18px; }
+    .troca--pill { margin-top: 18px; justify-items: center; }
     h1 { font-size: clamp(31px, 8.6vw, 42px); margin-top: 16px; }
     .desc { margin-inline: auto; margin-top: 14px; font-size: 14.5px; max-width: 360px; white-space: normal; text-wrap: pretty; }
     .desc br { display: none; }
@@ -598,6 +697,7 @@
     .lista__card button { padding: 14px; gap: 12px; }
     .lado__ilu { width: 80px; height: 80px; margin: -4px 0 0 -6px; }
     .lado--b .lado__item { padding: 16px 12px; }
+    body[data-prog="linha"] .lado__item > .lado__prog { left: 12px; right: 12px; }
     .lado--b .lado__item small { font-size: 12.5px; }
     .mtxt small { white-space: normal; }
     .cta-wrap {
@@ -619,6 +719,9 @@
     .dc-ilu { width: 136px; height: 136px; top: -60px; left: 8px; }
     .dc-slide:not(.is-ativo) .dc-card { transform: none; }
     .seletor { top: 10px; right: 10px; }
+    .seletor.seletor--prog { top: 10px; bottom: auto; left: 10px; right: auto; padding-left: 3px; }
+    .seletor--prog button { padding: 0 8px; }
+    .seletor--prog > span { display: none; }
     .d-titulo { font-size: 24px; }
 
     body[data-view="passo"] .foto { position: absolute; height: 260px; }
@@ -642,13 +745,13 @@
     .tab__rot {
       grid-column: 1 / -1; justify-self: center;
       margin-top: -11px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
-      background: #06100b; font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+      background: #06100b; font-size: 12px; font-weight: 600; color: var(--text-muted);
     }
     .tab__linha--topo .tab__rot { display: none; }
     .tab__cel { align-items: flex-start; gap: 7px; padding: 10px 12px 14px; font-size: 13px; }
     .tab__cel > svg { width: 16px; height: 16px; margin-top: 1px; }
     .tab__chips { gap: 4px; }
-    .tab__chips span { padding: 3px 8px; font-size: 11.5px; }
+    .tab__chips span { padding: 3px 8px; font-size: 12px; }
     .tab__linha--topo .tab__cel { padding: 50px 10px 8px; }
     .tab__ilu { top: -42px; left: 4px; width: 92px; height: 92px; }
     .tab__linha--topo .d-tipo { font-size: 11px; padding: 3px 8px; }
@@ -665,7 +768,13 @@
   @media (max-width: 600px) {
     .foto { height: clamp(290px, 86vw, 470px); }
     .cena { inset: 0 auto 0 0; width: 190%; transform: translateX(-46%); }
-    .cena img { object-position: 50% 55%; }
+    /* Celular: as duas fotos (mesmo enquadramento) ficam um pouco menores, presas no alto à direita,
+       e somem antes da marca da iGreen, para a logo da BP na camiseta não ficar embaixo dela */
+    .cena img {
+      object-position: 50% 0; transform-origin: 100% 0; scale: .82;
+      -webkit-mask-image: linear-gradient(#000 50%, transparent 86%);
+              mask-image: linear-gradient(#000 50%, transparent 86%);
+    }
     .inicio { margin-top: -82px; }
   }
   @media (max-width: 400px) {
@@ -682,7 +791,8 @@
     .dc-card, .dc-aba, .dc-aba__barra::after, .dc-aba__nome, .dc-aba__nome img { transition: none; }
     .lado__item, .lado__item::before, .lado__item .tok, .lado__ilu img, .lado__ilu::before { transition: none; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    .toast, .cena img { transition: none; }
+    .toast, .cena img, .troca > * { transition: none !important; }
+    .cena img.is-ativa, .cena img.is-saindo { animation: none; }
   }
 </style>
 </head>
@@ -711,7 +821,10 @@
 <main class="app">
   <div class="foto" aria-hidden="false">
     <div class="cena">
-      <img src="img/hero-seguros.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <!-- 1 · seguro auto: o embaixador da BP Seguradora. Ele só aparece junto do seguro auto, nunca da proteção veicular -->
+      <img class="is-ativa" src="img/hero-seguro-final-1536.webp" srcset="img/hero-seguro-final-1536.webp 1536w, img/hero-seguro-final.webp 3072w" sizes="(min-width: 1024px) 150vh, (max-width: 600px) 156vw, 105vw" data-gl alt="" width="1536" height="1024" fetchpriority="high">
+      <!-- 2 · proteção veicular -->
+      <img src="img/hero-protecao-final-1536.webp" srcset="img/hero-protecao-final-1536.webp 1536w, img/hero-protecao-final.webp 3072w" sizes="(min-width: 1024px) 150vh, (max-width: 600px) 156vw, 105vw" alt="" width="1536" height="1024">
     </div>
   </div>
 
@@ -720,14 +833,26 @@
     <div class="inicio__col">
       <div class="marca reveal" style="--i:0"><img src="img/igreen-logo-full-white.svg" alt="iGreen Energy" width="88" height="28"></div>
 
-      <div class="pill reveal" style="--i:1">
-        <span class="pill__tag"><svg aria-hidden="true"><use href="#i-raio"/></svg>Proteção automotiva</span>
-        <span class="pill__text">Seguro auto e proteção veicular</span>
+      <div class="troca troca--pill reveal" style="--i:1">
+        <div class="pill is-ativo" data-s="0">
+          <span class="pill__tag"><svg aria-hidden="true"><use href="#i-seguro"/></svg>Seguro auto</span>
+          <span class="pill__text">Com a BP Seguradora</span>
+        </div>
+        <div class="pill" data-s="1" aria-hidden="true">
+          <span class="pill__tag"><svg aria-hidden="true"><use href="#i-protecao"/></svg>Proteção veicular</span>
+          <span class="pill__text">Programa associativo</span>
+        </div>
       </div>
 
-      <h1 class="reveal" id="titulo" style="--i:2">Proteção inteligente<br> para quem <em>aproveita</em><br> cada caminho</h1>
+      <h1 class="troca reveal" id="titulo" style="--i:2">
+        <span class="is-ativo" data-s="0">Seguro auto<br> para quem <em>aproveita</em><br> cada caminho</span>
+        <span data-s="1" aria-hidden="true">Proteção veicular<br> para quem <em>aproveita</em><br> cada caminho</span>
+      </h1>
 
-      <p class="desc reveal" style="--i:3">A iGreen protege seu carro com seguro auto ou proteção<br> veicular, cotação 100% digital e pagamento<br> mensal que cabe no bolso.</p>
+      <div class="troca reveal" style="--i:3">
+        <p class="desc is-ativo" data-s="0">Apólice no seu nome com a BP Seguradora, assistência<br> 24h em todo o Brasil e cotação 100% digital,<br> sem análise de perfil.</p>
+        <p class="desc" data-s="1" aria-hidden="true">Proteção mútua entre associados, com guincho e carro<br> reserva no plano Completa e cotação 100% digital,<br> num processo descomplicado.</p>
+      </div>
 
       <div class="fmt reveal" style="--i:4">
         <!-- 1 · Lista: um card, divisor de ponta a ponta -->
@@ -762,18 +887,22 @@
         <div class="lado lado--b" data-f="lado2">
           <p class="fmt__titulo">Modalidades para cada tipo de motorista</p>
           <div class="lado__card vidro">
-          <button class="lado__item" type="button" data-mod="seguro" aria-haspopup="dialog">
+          <div class="lado__item is-vez">
+            <button class="lado__sel" type="button" aria-pressed="true"><span class="sr-only">Destacar Seguro auto</span></button>
             <span class="lado__ilu"><img src="img/ilustra-seguro.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
             <b>Seguro auto</b>
             <small>Com seguradora e assistência 24h</small>
-            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
-          </button>
-          <button class="lado__item" type="button" data-mod="protecao" aria-haspopup="dialog">
+            <button class="lado__ver" type="button" data-mod="seguro" aria-haspopup="dialog">Ver detalhes<span class="sr-only"> do Seguro auto</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <span class="lado__prog" aria-hidden="true"><i></i></span>
+          </div>
+          <div class="lado__item">
+            <button class="lado__sel" type="button" aria-pressed="false"><span class="sr-only">Destacar Proteção veicular</span></button>
             <span class="lado__ilu"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
             <b>Proteção veicular</b>
             <small>Programa associativo de proteção mútua</small>
-            <span class="lado__ver">Ver detalhes<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
-          </button>
+            <button class="lado__ver" type="button" data-mod="protecao" aria-haspopup="dialog">Ver detalhes<span class="sr-only"> da Proteção veicular</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <span class="lado__prog" aria-hidden="true"><i></i></span>
+          </div>
           </div>
         </div>
       </div>
@@ -871,6 +1000,15 @@
   <span>Modal</span>
   <button type="button" data-modelo="carrossel">Carrossel</button>
   <button type="button" data-modelo="atual">Anterior</button>
+</div>
+
+<!-- Variações do progresso dos cards, só para escolher (provisório) -->
+<div class="seletor seletor--prog" role="group" aria-label="Variação do progresso dos cards">
+  <span>Progresso</span>
+  <button type="button" data-prog="linha">Linha</button>
+  <button type="button" data-prog="borda">Borda</button>
+  <button type="button" data-prog="fundo">Fundo</button>
+  <button type="button" data-prog="anel">Anel</button>
 </div>
 
 <!-- Detalhe das modalidades -->
@@ -1067,11 +1205,78 @@
   addEventListener('popstate', () => ir(location.hash === '#modalidades' ? 'passo' : 'inicio', { historico: false }));
   if (location.hash === '#modalidades') document.body.dataset.view = 'passo';
 
+  // ---------- Destaques da tela inicial ----------
+  // O carrossel aparece nos próprios cards de modalidade: o card da vez acende e o progresso dele anda
+  // em --dur (a animação "vez" leva a variável --p de 0 a 1); quando termina, passa para o próximo destaque.
+  // Pausar é pausar essa animação (e a aproximação da foto), então o tempo continua de onde parou.
+  // Motivos de pausa: o mouse ou o foco de teclado no texto e nos cards, um modal aberto, outra tela e a aba
+  // do navegador escondida. Clicar num card para a troca de vez (data-parado): a pessoa escolheu o que ver.
+  // Com "reduzir movimento" no aparelho, a troca já começa parada.
+  const app = document.querySelector('.app');
+  const hBloco = document.querySelector('.lado--b');
+  const hAbas = ORDEM.map((k) => hBloco.querySelector(`.lado__ver[data-mod="${k}"]`).closest('.lado__item'));
+  const fotos = [...document.querySelectorAll('.cena img')];
+  const grupos = [...document.querySelectorAll('.inicio .troca')];
+  const coluna = document.querySelector('.inicio__col');
+  let hAtual = 0;
+  const pausas = new Set();
+  function pausar(motivo, sim) { if (sim) pausas.add(motivo); else pausas.delete(motivo); app.toggleAttribute('data-pausado', pausas.size > 0); }
+  const parar = () => app.setAttribute('data-parado', '');
+  const reiniciar = (el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+  function hMostrar(i) {
+    i = (i + hAbas.length) % hAbas.length;
+    const antes = hAtual;
+    hAtual = i;
+    hAbas.forEach((a, k) => { a.classList.toggle('is-vez', k === i); a.querySelector('.lado__sel').setAttribute('aria-pressed', String(k === i)); });
+    reiniciar(hAbas[i]);
+    if (antes === i) return;
+    fotos.forEach((f, k) => {
+      clearTimeout(f._t);
+      f.classList.remove('is-saindo');
+      if (k === antes) { f.classList.remove('is-ativa'); f.classList.add('is-saindo'); f._t = setTimeout(() => f.classList.remove('is-saindo'), 1100); }
+      if (k === i) { f.classList.add('is-ativa'); reiniciar(f); }
+    });
+    grupos.forEach((g) => [...g.children].forEach((el) => {
+      const k = Number(el.dataset.s);
+      clearTimeout(el._t);
+      el.classList.remove('sai');
+      if (k === antes) { el.classList.remove('is-ativo'); el.classList.add('sai'); el._t = setTimeout(() => el.classList.remove('sai'), 260); }
+      el.classList.toggle('is-ativo', k === i);
+      el.setAttribute('aria-hidden', String(k !== i));
+    }));
+  }
+  hBloco.addEventListener('animationend', (e) => {
+    if (e.animationName === 'vez' && e.target === hAbas[hAtual] && !app.hasAttribute('data-parado')) hMostrar(hAtual + 1);
+  });
+  hAbas.forEach((a, k) => a.querySelector('.lado__sel').addEventListener('click', () => { parar(); hMostrar(k); }));
+  coluna.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') pausar('mouse', true); });
+  coluna.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pausar('mouse', false); });
+  coluna.addEventListener('focusin', (e) => pausar('foco', e.target.matches(':focus-visible')));
+  coluna.addEventListener('focusout', (e) => { if (!coluna.contains(e.relatedTarget)) pausar('foco', false); });
+  const olharModais = () => pausar('modal', dlg.open || dlg2.open);
+  [dlg, dlg2].forEach((d) => new MutationObserver(olharModais).observe(d, { attributes: true, attributeFilter: ['open'] }));
+  const olharTela = () => pausar('tela', document.body.dataset.view !== 'inicio');
+  new MutationObserver(olharTela).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  document.addEventListener('visibilitychange', () => pausar('oculto', document.hidden));
+  if (reduz.matches) parar();
+  if (document.hidden) pausar('oculto', true);
+  olharTela();
+
+  // Variação do progresso dos cards (provisório, para escolher). Abre direto por ?progresso=borda, fundo ou anel.
+  function progresso(v) {
+    v = ['borda', 'fundo', 'anel'].includes(v) ? v : 'linha';
+    document.body.dataset.prog = v;
+    document.querySelectorAll('.seletor [data-prog]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prog === v)));
+    if (v === 'linha') params.delete('progresso'); else params.set('progresso', v);
+    history.replaceState(history.state, '', (params.toString() ? '?' + params : location.pathname) + location.hash);
+  }
+  progresso(params.get('progresso'));
+
   document.addEventListener('click', (e) => {
     const outra = e.target.closest('[data-outra]');
     if (outra) { mostrarDetalhe(outra.dataset.outra, true); return; }
     const m = e.target.closest('.fmt [data-mod]');
-    if (m) { abrirDetalhe(m.dataset.mod); return; }
+    if (m) { parar(); hMostrar(ORDEM.indexOf(m.dataset.mod)); abrirDetalhe(m.dataset.mod); return; }
     const a = e.target.closest('[data-avisar]');
     if (a) { avisar(a.dataset.avisar); return; }
     const goto = e.target.closest('[data-ir]');
@@ -1082,6 +1287,8 @@
       ir(goto.dataset.ir, { mod });
       return;
     }
+    const pv = e.target.closest('.seletor [data-prog]');
+    if (pv) { progresso(pv.dataset.prog); return; }
     const sel = e.target.closest('.seletor [data-modelo]');
     if (sel) { modelo(sel.dataset.modelo); return; }
     const fechar = e.target.closest('[data-fechar]');
