@@ -1,0 +1,10 @@
+{
+  "nome": "Cadastro nativo · Telecom",
+  "descricao": "Proposta do cadastro da Linha iGreen dentro do app: plano, número e portabilidade, chip ou eSIM, pagamento, biometria e o SMS da Anatel, pelo formulário, pelo licenciado e por chat com a Sol.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-09",
+  "paginas": [
+    { "nome": "Cadastro da Linha iGreen · fluxos e propostas", "arquivo": "index.html" }
+  ],
+  "tags": ["linha", "chip", "esim", "portabilidade", "plano", "biometria", "licenciado", "chat", "sms", "pagamento"]
+}
