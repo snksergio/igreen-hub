@@ -2856,6 +2856,61 @@ html.f20-navoff .fnav{opacity:0;pointer-events:none;transform:translateX(-50%) t
   .gd-v img{object-position:50% 22%}
 }
 
+/* ===== v0.10 · ajustes do celular: só mexe abaixo de 1100/900/620 px; o desktop fica igual ===== */
+
+/* faixas que rolam de lado: sem barra aparente, com a borda direita sumindo para indicar que tem mais */
+@media (max-width:900px){
+  #b19 .tk-nav nav,#b15 .o15-tabs{scrollbar-width:none}
+  #b19 .tk-nav nav::-webkit-scrollbar,#b15 .o15-tabs::-webkit-scrollbar{display:none}
+  #b19 .tk-nav nav{-webkit-mask:linear-gradient(90deg,var(--preto) 82%,transparent);mask:linear-gradient(90deg,var(--preto) 82%,transparent)}
+}
+
+/* 06 aplicações: três fotos, o "Como aplicar", depois as outras três */
+@media (max-width:1100px){
+  #b06 .o6-a,#b06 .o6-b,#b06 .o6-c{order:0}
+  #b06 .o6-r{order:1}
+  #b06 .o6-d,#b06 .o6-f,#b06 .o6-g{order:2}
+}
+
+/* 07 cor: verde e neon ocupam a linha toda; grafite e cinza lado a lado */
+@media (max-width:620px){
+  #b07 .palette .sw:nth-child(-n+2){grid-column:1/-1;min-height:0}
+  #b07 .palette .sw{min-height:0}
+}
+
+/* 08 escalas: grade que quebra linha, sem rolagem lateral; o tom principal fica marcado pelo anel */
+@media (max-width:900px){
+  #b08 .sc .row{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;padding-top:6px;gap:6px}
+  #b08 .st.key::before,#b08 .st.key::after{display:none}
+  #b08 .st.key{transform:none}
+}
+@media (max-width:620px){
+  #b08 .sc .row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #b08 .st{height:76px}
+}
+
+/* 10 tipografia: a coluna da fonte não gruda no topo e os exemplos cabem na largura */
+@media (max-width:900px){
+  #b10 .ty .spec-l{position:static}
+}
+@media (max-width:620px){
+  #b10 .tl .tr{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
+  #b10 .widths span{font-size:34px}
+  #b10 .glyphs{font-size:20px}
+}
+
+/* 20 tokens: cor com 4 por linha e o código inteiro; tema com a amostra ao lado do nome */
+@media (max-width:620px){
+  #b19 .sws{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #b19 .rw .vl{word-break:normal;overflow-wrap:anywhere}
+  #tk-tema .rw{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"pv nm" "pv vl" "us us";gap:4px 14px;align-items:start;padding:14px 4px}
+  #tk-tema .rw .pv{grid-area:pv;height:auto}
+  #tk-tema .rw .pv .dual{height:52px}
+  #tk-tema .rw .nm{grid-area:nm;padding-top:2px}
+  #tk-tema .rw .vl{grid-area:vl}
+  #tk-tema .rw .us{grid-area:us;margin-top:6px}
+}
+
 </style>
 </head>
 <body>
@@ -4209,7 +4264,7 @@ const STY = Object.fromEntries(TOK.type.groups.flatMap(g => g.styles.map(s => [s
 $('#typeList').innerHTML = ['display-lg', 'numeral', 'headline', 'title-lg', 'body-lg', 'label-md', 'overline'].filter(n => STY[n]).map((n, i) => {
   const s = STY[n], px = parseFloat(s.fontSize), fam = n.startsWith('mono') || n === 'overline' ? 'var(--mono)' : 'var(--sans)';
   const extra = n === 'overline' ? ';text-transform:uppercase' : '';
-  return `<div class="tr" data-r style="--d:${i * .04}s"><div class="meta"><b>${n}</b><small>${px}px / ${s.lineHeight} · ${s.fontWeight}<br>${s.letterSpacing}</small></div><div class="smp-t" style="font-family:${fam};font-size:${Math.min(px, 76)}px;line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing}${extra}">${s.sample}</div></div>`;
+  return `<div class="tr" data-r style="--d:${i * .04}s"><div class="meta"><b>${n}</b><small>${px}px / ${s.lineHeight} · ${s.fontWeight}<br>${s.letterSpacing}</small></div><div class="smp-t" style="font-family:${fam};font-size:min(${Math.min(px, 76)}px,11.5vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing}${extra}">${s.sample}</div></div>`;
 }).join('');
 
 /* ---------- tokens (prancha 19) ---------- */
