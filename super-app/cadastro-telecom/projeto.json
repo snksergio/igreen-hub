@@ -4,7 +4,21 @@
   "tipo": "proposta",
   "atualizado": "2026-12-09",
   "paginas": [
-    { "nome": "Cadastro da Linha iGreen · fluxos e propostas", "arquivo": "index.html" }
+    {
+      "nome": "Cadastro da Linha iGreen · fluxos e propostas",
+      "arquivo": "index.html"
+    }
   ],
-  "tags": ["linha", "chip", "esim", "portabilidade", "plano", "biometria", "licenciado", "chat", "sms", "pagamento"]
+  "tags": [
+    "linha",
+    "chip",
+    "esim",
+    "portabilidade",
+    "plano",
+    "biometria",
+    "licenciado",
+    "chat",
+    "sms",
+    "pagamento"
+  ]
 }
