@@ -473,6 +473,8 @@
   .sim:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
   .passo__nota { margin-top: 22px; text-align: center; font-size: 12px; color: var(--text-subtle); }
+  /* Só existem no celular (mobile.css): as abas da proposta "Abas", os CTAs do fim e o seletor das propostas */
+  .cmp-nav, .tab__fim, .tab__linha--acao { display: none; }
 
   /* ================= Detalhe (modal) =================
      Ilustração e nome no topo, depois o que a pessoa precisa saber, uma informação por linha
@@ -969,10 +971,23 @@
       <div class="marca"><img src="img/igreen-logo-white.svg" alt="iGreen" width="75" height="24"></div>
     </div>
 
-    <div class="passo__corpo">
+    <div class="passo__corpo" data-vista="cards" data-foco="seguro">
       <div class="passo__head">
         <h2 id="passoTitulo">Como você quer <em>proteger</em> seu carro?</h2>
         <p>As duas cuidam do seu carro. Compare quem garante, os planos e como você paga.</p>
+      </div>
+
+      <!-- Celular: barra que flutua no topo ao rolar. As abas levam até o card de cada modalidade (os cards ficam
+           um embaixo do outro); o botão ao lado, só com ícone, troca para a tabela lado a lado e de volta -->
+      <div class="cmp-nav">
+        <nav class="cmp-abas" aria-label="Ir para a modalidade">
+          <button type="button" data-nav="seguro" aria-pressed="true"><span>Seguro auto</span></button>
+          <button type="button" data-nav="protecao" aria-pressed="false"><span>Proteção veicular</span></button>
+        </nav>
+        <button class="cmp-vista" type="button" aria-label="Ver lado a lado">
+          <svg class="cmp-vista__lado" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="15" rx="2"/><rect x="13.5" y="4.5" width="7" height="15" rx="2"/></svg>
+          <svg class="cmp-vista__lista" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="7" rx="2"/><rect x="4.5" y="13.5" width="15" height="7" rx="2"/></svg>
+        </button>
       </div>
 
       <div class="tab" role="table" aria-label="Seguro auto e proteção veicular, lado a lado">
@@ -1038,6 +1053,28 @@
         <div class="tab__cel" data-col="seguro" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Sem análise de perfil</div>
         <div class="tab__cel" data-col="protecao" role="cell"><svg aria-hidden="true"><use href="#i-ok"/></svg>Processo descomplicado</div>
       </div>
+      <!-- Celular, nos cards: a cotação fica no fim de cada card, depois de ler (no desktop ela fica no topo) -->
+      <div class="tab__linha tab__linha--acao" role="row">
+        <span class="tab__rot" role="rowheader"><span class="sr-only">Cotar</span></span>
+        <div class="tab__cel" data-col="seguro" role="cell">
+          <div class="tab__acao">
+            <button class="cta" type="button" data-avisar="Na tela real, seguiria para a proposta com CPF de seguro auto (passo 1 de 4)."><span>Cotar seguro<span class="cta-ext"> auto</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <button class="sim" type="button" data-avisar="Na tela real, seguiria para a simulação rápida de seguro auto pela placa."><svg aria-hidden="true"><use href="#i-placa"/></svg>Simular pela placa, sem CPF</button>
+          </div>
+        </div>
+        <div class="tab__cel" data-col="protecao" role="cell">
+          <div class="tab__acao">
+            <button class="cta" type="button" data-avisar="Na tela real, seguiria para a proposta com CPF de proteção veicular (passo 1 de 4)."><span>Cotar proteção<span class="cta-ext"> veicular</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <button class="sim" type="button" data-avisar="Na tela real, seguiria para a simulação rápida de proteção veicular pela placa."><svg aria-hidden="true"><use href="#i-placa"/></svg>Simular pela placa, sem CPF</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Celular: depois de ler a comparação, a decisão fica à mão, sem voltar ao topo -->
+      <div class="tab__fim">
+        <button class="cta" type="button" data-col="seguro" data-avisar="Na tela real, seguiria para a proposta com CPF de seguro auto (passo 1 de 4)."><span>Cotar seguro<span class="fim-ext"> auto</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <button class="cta" type="button" data-col="protecao" data-avisar="Na tela real, seguiria para a proposta com CPF de proteção veicular (passo 1 de 4)."><span>Cotar proteção<span class="fim-ext"> veicular</span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
       </div>
 
       <p class="passo__nota">Seguro auto operado por BP Seguradora S.A. · Código Susep 01546 · CNPJ 50.180.527/0001-13</p>
@@ -1210,6 +1247,64 @@
     painel.classList.remove('chegou'); void painel.offsetWidth; painel.classList.add('chegou');
   }
 
+  // Comparação no celular: os dois cards ficam um embaixo do outro e a barra flutua no topo. Tocar numa aba
+  // rola até o card dela; ao rolar, a aba e o card em foco (verde com brilho, como no toque) acompanham o card
+  // que está na tela. O botão de vista troca para a tabela lado a lado e de volta para os cards.
+  const corpoPasso = document.querySelector('.passo__corpo');
+  const navBotoes = [...document.querySelectorAll('.cmp-abas [data-nav]')];
+  const btnVista = document.querySelector('.cmp-vista');
+  const celular = matchMedia('(max-width: 719px)');
+  let travaEspia = 0;
+  function marcarNav(v) {
+    navBotoes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.nav === v));
+    if (v === 'seguro' || v === 'protecao') corpoPasso.dataset.foco = v;
+  }
+  function vista(v) {
+    corpoPasso.dataset.vista = v;
+    btnVista.setAttribute('aria-label', v === 'tabela' ? 'Ver um card embaixo do outro' : 'Ver lado a lado');
+  }
+  function navegar(v, imediato = false) {
+    if (v === 'tabela') {
+      vista('tabela');
+      marcarNav(null);
+      const tab = document.querySelector('.tab');
+      if (tab.getBoundingClientRect().top < 0) tab.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const vinhaDaTabela = corpoPasso.dataset.vista !== 'cards';
+    vista('cards');
+    marcarNav(v);
+    travaEspia = Date.now() + 900;   // a rolagem suave passa pelo outro card: a barra não pisca no caminho
+    document.querySelector(`.tab__painel[data-col="${v}"]`).scrollIntoView({ block: 'start', behavior: imediato || vinhaDaTabela || reduz.matches ? 'instant' : 'smooth' });
+  }
+  // O botão de vista: da tabela de volta aos cards, no card que estava em foco; se o topo da tabela ainda está
+  // na tela, só troca, sem rolar
+  function trocarVista() {
+    if (corpoPasso.dataset.vista !== 'tabela') { navegar('tabela'); return; }
+    if (document.querySelector('.tab').getBoundingClientRect().top > 0) { vista('cards'); marcarNav(corpoPasso.dataset.foco || 'seguro'); espiar(); return; }
+    navegar(corpoPasso.dataset.foco || 'seguro');
+  }
+  function espiar() {
+    if (!celular.matches || document.body.dataset.view !== 'passo') return;
+    const nav = document.querySelector('.cmp-nav').getBoundingClientRect();
+    corpoPasso.classList.toggle('nav-presa', scrollY > 0 && nav.top <= 10.5);
+    if (corpoPasso.dataset.vista !== 'cards' || Date.now() < travaEspia) return;
+    const prot = document.querySelector('.tab__painel[data-col="protecao"]').getBoundingClientRect();
+    marcarNav(prot.top <= nav.bottom + 140 ? 'protecao' : 'seguro');
+  }
+  addEventListener('scroll', () => requestAnimationFrame(espiar), { passive: true });
+  // nos cards cada resposta leva o nome do critério em cima (a coluna dos rótulos some no celular), e o texto
+  // solto da célula ganha um <span>, para ficar ao lado do ✓ quando quebra em duas linhas
+  document.querySelectorAll('.tab__linha:not(.tab__linha--topo, .tab__linha--acao)').forEach((l) => {
+    const r = l.querySelector('.tab__rot').textContent.trim();
+    l.querySelectorAll('.tab__cel').forEach((c) => {
+      c.dataset.rot = r;
+      [...c.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).forEach((n) => {
+        const t = document.createElement('span'); t.className = 'tab__txt'; n.replaceWith(t); t.append(n);
+      });
+    });
+  });
+
   // Formato do bloco das modalidades: o escolhido é o Lado a lado 2. Os outros seguem
   // abrindo por ?formato=lista ou ?formato=lado, para comparar.
   const params = new URLSearchParams(location.search);
@@ -1266,7 +1361,7 @@
   const reduz = matchMedia('(prefers-reduced-motion: reduce)');
   function ir(view, { historico = true, mod = null } = {}) {
     if (document.body.dataset.view === view) return;
-    const trocar = () => { document.body.dataset.view = view; window.scrollTo(0, 0); if (view === 'passo' && mod && !reduz.matches) realcar(mod); };
+    const trocar = () => { document.body.dataset.view = view; window.scrollTo(0, 0); if (view === 'passo' && mod) { if (mod === 'protecao' && celular.matches && corpoPasso.dataset.vista === 'cards') navegar(mod, true); if (!reduz.matches) realcar(mod); } };
     if (document.startViewTransition && !reduz.matches && !document.hidden) {
       const vt = document.startViewTransition(trocar);
       vt.ready.catch(() => {}); // se a passagem for interrompida, a troca acontece sem animação
@@ -1364,6 +1459,9 @@
     }
     const sel = e.target.closest('.seletor [data-modelo]');
     if (sel) { modelo(sel.dataset.modelo); return; }
+    if (e.target.closest('.cmp-vista')) { trocarVista(); return; }
+    const nv = e.target.closest('.cmp-abas [data-nav]');
+    if (nv) { navegar(nv.dataset.nav); return; }
     const tm = e.target.closest('.tema [data-tema-v]');
     if (tm) { tema(tm.dataset.temaV); return; }
     const fechar = e.target.closest('[data-fechar]');

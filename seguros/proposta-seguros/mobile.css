@@ -77,6 +77,164 @@
   .dc-card .d-fato__ico { display: none; }
 }
 
+/* ---------- Comparação no celular ----------
+   Lado a lado, cada coluna fica com uns 150 px e o texto aperta. No celular a comparação abre em cards,
+   um embaixo do outro, cada um com a largura toda, e uma barra flutua no topo ao rolar:
+   - as abas "Seguro auto" e "Proteção veicular" rolam até o card de cada um; ao rolar, a aba e o card em foco
+     (verde com brilho, o mesmo do toque) acompanham o card que está na tela;
+   - o botão ao lado, só com ícone (colunas / lista), troca para a tabela lado a lado e de volta.
+   A vista fica em .passo__corpo[data-vista="cards" | "tabela"] e o card em foco em [data-foco]. */
+@media (max-width: 719px) {
+  /* ----- Barra flutuante: abas + botão de vista ----- */
+  .cmp-nav { position: sticky; top: 10px; z-index: 6; display: flex; gap: 8px; margin-top: 22px; }
+  /* presa no topo, a barra ganha uma faixa da cor do fundo atrás dela: o conteúdo que sobe não aparece acima
+     nem no vão entre as abas e o botão (a classe vem do script) */
+  .cmp-nav::before {
+    content: ""; position: absolute; z-index: -1; left: -16px; right: -16px; top: -10px; bottom: -12px;
+    background: linear-gradient(var(--bg) 78%, transparent); opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .passo__corpo.nav-presa .cmp-nav::before { opacity: 1; }
+  .cmp-abas, .cmp-vista {
+    border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; background: rgba(4, 12, 8, .86);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .8);
+  }
+  .cmp-abas { flex: 1; min-width: 0; display: grid; grid-template-columns: auto auto; gap: 4px; padding: 4px; }
+  .cmp-abas button {
+    display: flex; align-items: center; justify-content: center; min-width: 0; height: 46px; padding: 0 8px;
+    border: 0; border-radius: 14px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.15;
+    color: var(--text-muted); cursor: pointer; transition: background-color .25s, color .25s;
+  }
+  .cmp-abas button span { text-wrap: balance; }
+  .cmp-abas button[aria-pressed="true"] { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .16); }
+  /* o botão de vista mostra para onde vai: colunas nos cards, lista na tabela */
+  .cmp-vista { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; color: #fff; cursor: pointer; transition: background-color .25s; }
+  .cmp-vista svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .cmp-vista__lista, .passo__corpo[data-vista="tabela"] .cmp-vista__lado { display: none; }
+  .passo__corpo[data-vista="tabela"] .cmp-vista__lista { display: block; }
+  .cmp-abas button:focus-visible, .cmp-vista:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  /* O verde com brilho do card fica com o card em foco (o da aba marcada). No toque, o :hover gruda no card
+     tocado e os dois acenderiam juntos: aqui o card volta ao normal e só o em foco acende. */
+  .passo__corpo[data-vista] .tab .tab__painel[data-col] {
+    border-color: rgba(255, 255, 255, .09);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)), rgba(4, 12, 8, .78);
+    box-shadow: 0 40px 80px -44px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .passo__corpo[data-vista] .tab [data-col] .tab__ilu img { transform: none; }
+  .passo__corpo[data-vista] .tab [data-col] .tab__ilu::before { opacity: .7; }
+  .passo__corpo[data-vista="cards"][data-foco="seguro"] .tab .tab__painel[data-col="seguro"],
+  .passo__corpo[data-vista="cards"][data-foco="protecao"] .tab .tab__painel[data-col="protecao"] {
+    border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+    background:
+      linear-gradient(170deg, color-mix(in oklab, var(--primary) 16%, transparent), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), rgba(4, 12, 8, .78);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent), 0 40px 80px -40px color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  .passo__corpo[data-vista="cards"][data-foco="seguro"] .tab [data-col="seguro"] .tab__ilu img,
+  .passo__corpo[data-vista="cards"][data-foco="protecao"] .tab [data-col="protecao"] .tab__ilu img { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+  .passo__corpo[data-vista="cards"][data-foco="seguro"] .tab [data-col="seguro"] .tab__ilu::before,
+  .passo__corpo[data-vista="cards"][data-foco="protecao"] .tab [data-col="protecao"] .tab__ilu::before { opacity: 1; }
+
+  /* ----- Cards, um embaixo do outro -----
+     As linhas da tabela somem como caixa (display: contents) e cada resposta vai para o card dela: as do
+     seguro nas linhas 1 a 9 da grade (1 o topo, 2 a 8 os critérios, 9 a cotação), as da proteção nas linhas
+     11 a 19; a 10 é o respiro entre os cards, onde entra a ilustração do segundo. */
+  .passo__corpo[data-vista="cards"] .tab {
+    grid-template-columns: 1fr; grid-template-rows: repeat(9, auto) 72px repeat(9, auto);
+    column-gap: 0; margin-top: 62px;
+  }
+  .passo__corpo[data-vista="cards"] .tab__linha { display: contents; }
+  .passo__corpo[data-vista="cards"] .tab__rot { display: none; }
+  .passo__corpo[data-vista="cards"] .tab__painel { grid-column: 1; scroll-margin-top: 128px; }
+  .passo__corpo[data-vista="cards"] .tab__painel[data-col="seguro"] { grid-row: 1 / 10; }
+  .passo__corpo[data-vista="cards"] .tab__painel[data-col="protecao"] { grid-row: 11 / 20; }
+  .passo__corpo[data-vista="cards"] .tab__cel { grid-column: 1; z-index: 1; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(1) > [data-col="seguro"] { grid-row: 1; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(2) > [data-col="seguro"] { grid-row: 2; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(3) > [data-col="seguro"] { grid-row: 3; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(4) > [data-col="seguro"] { grid-row: 4; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(5) > [data-col="seguro"] { grid-row: 5; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(6) > [data-col="seguro"] { grid-row: 6; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(7) > [data-col="seguro"] { grid-row: 7; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(8) > [data-col="seguro"] { grid-row: 8; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(9) > [data-col="seguro"] { grid-row: 9; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(1) > [data-col="protecao"] { grid-row: 11; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(2) > [data-col="protecao"] { grid-row: 12; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(3) > [data-col="protecao"] { grid-row: 13; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(4) > [data-col="protecao"] { grid-row: 14; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(5) > [data-col="protecao"] { grid-row: 15; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(6) > [data-col="protecao"] { grid-row: 16; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(7) > [data-col="protecao"] { grid-row: 17; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(8) > [data-col="protecao"] { grid-row: 18; }
+  .passo__corpo[data-vista="cards"] .tab > .tab__linha:nth-of-type(9) > [data-col="protecao"] { grid-row: 19; }
+  /* cabeçalho do card, com a largura toda; a cotação do topo sai (ela fica no fim do card) */
+  .passo__corpo[data-vista="cards"] .tab__linha--topo .tab__cel { padding: 64px 20px 18px; }
+  .passo__corpo[data-vista="cards"] .tab__linha--topo .tab__acao { display: none; }
+  .passo__corpo[data-vista="cards"] .tab__ilu { top: -50px; left: 12px; width: 112px; height: 112px; }
+  .passo__corpo[data-vista="cards"] .tab__bp, .passo__corpo[data-vista="cards"] .tab__ig { --t: 22px; --h: 30px; right: 20px; }
+  .passo__corpo[data-vista="cards"] .tab__linha--topo .d-tipo { padding: 4px 10px; font-size: 12px; }
+  .passo__corpo[data-vista="cards"] .tab__linha--topo h3 { margin-top: 10px; font-size: 23px; }
+  .passo__corpo[data-vista="cards"] .tab__linha--topo p { font-size: 14px; }
+  /* cada resposta com o nome do critério em cima (data-rot, posto pelo script) */
+  .passo__corpo[data-vista="cards"] .tab__linha:not(.tab__linha--topo, .tab__linha--acao) > .tab__cel {
+    flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 4px;
+    margin-inline: 20px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.4;
+  }
+  .passo__corpo[data-vista="cards"] .tab__linha:not(.tab__linha--topo, .tab__linha--acao) > .tab__cel::before {
+    content: attr(data-rot); flex: 0 0 100%; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--text-muted);
+  }
+  .passo__corpo[data-vista="cards"] .tab__txt { flex: 1 1 0; min-width: 0; }
+  .passo__corpo[data-vista="cards"] .tab__cel > svg { width: 18px; height: 18px; }
+  .passo__corpo[data-vista="cards"] .tab__chips span { padding: 4px 11px; font-size: 13px; }
+  /* cotação no fim do card, depois de ler */
+  .passo__corpo[data-vista="cards"] .tab__linha--acao > .tab__cel { display: block; margin-inline: 20px; padding: 18px 0 14px; border-top: 1px solid var(--line); }
+  .passo__corpo[data-vista="cards"] .tab__acao { margin-top: 0; gap: 4px; }
+  .passo__corpo[data-vista="cards"] .tab__acao .cta { height: 52px; font-size: 15.5px; }
+  .passo__corpo[data-vista="cards"] .cta-ext { display: inline; }
+  .passo__corpo[data-vista="cards"] .sim { min-height: 42px; font-size: 13px; }
+  .passo__corpo[data-vista="cards"] .sim svg { display: block; }
+
+  /* ----- Lado a lado: tabela padrão -----
+     Um card só, com um fio entre as colunas. No cabeçalho, cada modalidade centralizada: ilustração, logo,
+     selo e nome. Cada critério é uma faixa com a largura toda e as duas respostas vêm embaixo. A cotação
+     fica só no fim da tabela. */
+  .passo__corpo[data-vista="tabela"] .tab { column-gap: 0; margin-top: 14px; scroll-margin-top: 78px; }
+  .passo__corpo[data-vista="tabela"] .tab__painel[data-col="seguro"] { grid-column: 1 / -1; }
+  .passo__corpo[data-vista="tabela"] .tab__painel[data-col="protecao"] { display: none; }
+  .passo__corpo[data-vista="tabela"] .tab__linha { border-top: 0; }
+  .passo__corpo[data-vista="tabela"] .tab__cel[data-col="protecao"] { border-left: 1px solid var(--line); }
+  /* cabeçalho */
+  .passo__corpo[data-vista="tabela"] .tab__linha--topo .tab__cel { display: flex; flex-direction: column; align-items: center; padding: 18px 10px 16px; text-align: center; }
+  .passo__corpo[data-vista="tabela"] .tab__ilu { position: relative; top: auto; left: auto; width: 84px; height: 84px; margin-bottom: 10px; }
+  .passo__corpo[data-vista="tabela"] .tab__bp,
+  .passo__corpo[data-vista="tabela"] .tab__ig { position: static; display: block; }
+  /* mesma régua do canto do card: "igreen" com a altura e a linha de base do "BP" (caixa de 22 px) */
+  .passo__corpo[data-vista="tabela"] .tab__bp { height: 22px; margin-bottom: 10px; }
+  .passo__corpo[data-vista="tabela"] .tab__ig { height: 15.8px; margin: 5.65px 0 10.55px; }
+  .passo__corpo[data-vista="tabela"] .tab__linha--topo .d-tipo { font-size: 11px; }
+  .passo__corpo[data-vista="tabela"] .tab__linha--topo h3 { margin-top: 8px; font-size: 16.5px; }
+  .passo__corpo[data-vista="tabela"] .tab__linha--topo p,
+  .passo__corpo[data-vista="tabela"] .tab__acao,
+  .passo__corpo[data-vista="tabela"] .tab__cel > svg { display: none; }
+  /* critério: faixa com a largura toda, alinhada à esquerda */
+  .passo__corpo[data-vista="tabela"] .tab__rot {
+    grid-column: 1 / -1; justify-self: stretch; justify-content: flex-start;
+    margin: 0; padding: 9px 14px; border: 0; border-block: 1px solid var(--line); border-radius: 0;
+    background: rgba(255, 255, 255, .045); font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--text-muted);
+  }
+  .passo__corpo[data-vista="tabela"] .tab__linha:not(.tab__linha--topo) > .tab__cel { padding: 12px 14px 14px; font-size: 14px; line-height: 1.4; }
+  .passo__corpo[data-vista="tabela"] .tab__chips span { padding: 3px 9px; font-size: 12.5px; }
+  .passo__corpo[data-vista="tabela"] .tab__fim { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .tab__fim .cta { height: 52px; gap: 8px; padding: 0 10px; font-size: 14.5px; }
+  .tab__fim .cta svg { width: 16px; height: 16px; }
+  .fim-ext { display: none; }
+}
+/* Celular estreito: abas e botões do fim da tabela um pouco menores, para caber numa linha */
+@media (max-width: 374px) {
+  .cmp-abas button { padding: 0 6px; font-size: 13px; }
+  .tab__fim .cta { gap: 6px; padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
+}
+
 /* ---------- Área de toque ----------
    Camadas invisíveis levam os controles pequenos a 44 px de altura sem mudar o desenho nem o layout */
 @media (pointer: coarse) and (max-width: 760px) {
