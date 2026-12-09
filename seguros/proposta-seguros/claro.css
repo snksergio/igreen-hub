@@ -150,6 +150,8 @@
 :root[data-tema="claro"] .tema button:hover { color: var(--text); }
 :root[data-tema="claro"] .tema button[aria-pressed="true"] { color: #b45309; }
 :root[data-tema="claro"] .toast { background: var(--text); border-color: transparent; color: #fff; }
+/* Texto legal da BP sobre a foto: vidro claro, como o seletor de comparação */
+:root[data-tema="claro"] .susep > p { background: rgba(255, 255, 255, .86); border-color: var(--line); color: oklch(0.47 0.024 250); box-shadow: 0 6px 16px -10px rgba(17, 17, 17, .3); }
 
 /* ================= Celular ================= */
 @media (max-width: 719px) {

@@ -323,6 +323,36 @@
   .cta:active { transform: translateY(1px); }
   .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .alt { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  /* Texto legal da BP: selo de vidro preso a um canto da tela, legível sobre qualquer parte da foto.
+     Desktop: canto de baixo à direita (a foto ocupa a tela toda). Celular e tablet: canto de cima à esquerda,
+     do lado oposto ao seletor de tema; lá a foto rola junto com a página, e o selo só some quando ela sai
+     inteira da tela (data-fora, ligado pelo script). Não desliza: ao trocar para a proteção, se apaga junto
+     com a foto do Gusttavo (~1 s), não antes dela. */
+  .susep { position: fixed; z-index: 3; top: 12px; left: 12px; pointer-events: none; transition: opacity .3s ease; }
+  .susep[data-fora] { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+  .susep > p {
+    padding: 7px 11px; border-radius: 12px;
+    font-size: 10.5px; line-height: 1.45; font-weight: 500; color: rgba(255, 255, 255, .62);
+    background: rgba(4, 12, 8, .72); border: 1px solid rgba(255, 255, 255, .1);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .susep > p:empty { display: none; }
+  /* Área da foto que ainda aparece: no tablet a máscara apaga a foto de 50% a 94% da altura; no celular, a
+     própria imagem (82% da altura) some aos 86% dela, ~70% da altura da área */
+  .foto__visivel { position: absolute; inset: 0 0 auto; height: 100%; }
+  @media (max-width: 1023px) { .foto__visivel { height: 88%; } }
+  @media (max-width: 600px) { .foto__visivel { height: 66%; } }
+  .susep__l, .susep__cnpj { display: block; }
+  .susep__sep { display: none; }
+  .troca.susep > * { transform: none; }
+  .troca.susep > .sai { transition: opacity .9s ease; }
+  .troca.susep > :not(.is-ativo):not(.sai) { transition: opacity .9s ease, visibility 0s linear .9s; }
+  @media (min-width: 1024px) {
+    .susep { top: auto; left: auto; right: 12px; bottom: 12px; }
+    .susep > p { padding: 7px 12px; font-size: 11px; text-align: right; }
+    .susep__cnpj { display: inline; }
+    .susep__sep { display: inline; }
+  }
   .link {
     border: 0; background: none; padding: 0; cursor: pointer;
     font-weight: 600; color: var(--primary-glow);
@@ -859,6 +889,8 @@
 
 <main class="app">
   <div class="foto" aria-hidden="false">
+    <!-- Marca até onde a foto ainda aparece (abaixo disso a máscara já a apagou); o selo da Susep segue essa área -->
+    <i class="foto__visivel" aria-hidden="true"></i>
     <div class="cena">
       <!-- 1 · seguro auto: o embaixador da BP Seguradora. Ele só aparece junto do seguro auto, nunca da proteção veicular -->
       <img class="is-ativa" src="img/hero-seguro-final-1536.webp" srcset="img/hero-seguro-final-1536.webp 1536w, img/hero-seguro-final.webp 3072w" sizes="(min-width: 1024px) 150vh, (max-width: 600px) 156vw, 105vw" data-gl alt="" width="1536" height="1024" fetchpriority="high">
@@ -961,6 +993,13 @@
         <button class="cta" type="button" data-ir="passo">Começar cotação<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
         <p class="alt">Só quer ver o preço? <button class="link" type="button" data-avisar="Na tela real, seguiria para a simulação rápida pela placa.">Simule pela placa, sem CPF</button></p>
       </div>
+    </div>
+    <!-- Texto legal da BP Seguradora: aparece sempre que a foto do Gusttavo (seguro auto) está na tela, num selo
+         de vidro preso a um canto da tela. Fica fora da coluna e do .reveal, porque a animação de transform
+         dele prenderia o position: fixed. -->
+    <div class="troca susep">
+      <p class="is-ativo" data-s="0"><span class="susep__l">Operado por BP Seguradora S.A.</span> <span class="susep__l">Código Susep 01546<span class="susep__sep"> | </span><span class="susep__cnpj">CNPJ 50.180.527/0001-13</span></span></p>
+      <p data-s="1" aria-hidden="true"></p>
     </div>
   </section>
 
@@ -1438,6 +1477,10 @@
   const olharTela = () => pausar('tela', document.body.dataset.view !== 'inicio');
   new MutationObserver(olharTela).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
   document.addEventListener('visibilitychange', () => pausar('oculto', document.hidden));
+  // Texto legal da BP: no celular a foto rola com a página; o selo fica enquanto a parte dela que ainda
+  // aparece (antes da máscara apagar) está na tela
+  const susep = document.querySelector('.susep');
+  new IntersectionObserver(([e]) => susep.toggleAttribute('data-fora', !e.isIntersecting)).observe(document.querySelector('.foto__visivel'));
   if (reduz.matches) parar();
   if (document.hidden) pausar('oculto', true);
   olharTela();

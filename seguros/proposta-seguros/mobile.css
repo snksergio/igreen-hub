@@ -25,6 +25,11 @@
   .inicio .cta { height: 54px; }
   .alt { margin-top: 10px; }
 }
+/* Celular estreito: o selo da Susep um degrau menor, para não encostar no rosto do Gusttavo */
+@media (max-width: 374px) {
+  .susep { top: 10px; left: 10px; }
+  .susep > p { padding: 6px 9px; font-size: 9.5px; }
+}
 /* "Modalidades para cada tipo de motorista" numa linha só, ao lado dos pontos (no 320 ela quebra, alinhada à esquerda) */
 @media (max-width: 400px) {
   .fmt > .lado--b > .fmt__titulo { font-size: 13px; letter-spacing: -0.01em; }
