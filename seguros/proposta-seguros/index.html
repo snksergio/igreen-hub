@@ -450,8 +450,12 @@
   .tab:has([data-col="seguro"]:hover) [data-col="seguro"] .tab__ilu::before,
   .tab:has([data-col="protecao"]:hover) [data-col="protecao"] .tab__ilu::before { opacity: 1; }
   .tab__linha--topo .d-tipo { margin-top: 0; }
-  /* A seguradora do seguro auto, no canto do card dele */
-  .tab__bp { position: absolute; top: 28px; right: 28px; height: 36px; width: auto; }
+  /* No canto do card: a BP Seguradora no seguro auto e a iGreen proteção na proteção veicular. As duas partem
+     da mesma caixa (--t, --h, a da BP); a da iGreen é menor e desce um pouco para o "igreen" ter a altura e a
+     linha de base do B e do P (B de 100 a 261 de 361 na BP; n de 0,8 a 18,2 de 28 na iGreen). */
+  .tab__bp, .tab__ig { --t: 28px; --h: 36px; position: absolute; right: 28px; width: auto; }
+  .tab__bp { top: var(--t); height: var(--h); }
+  .tab__ig { top: calc(var(--t) + var(--h) * .257); height: calc(var(--h) * .7177); }
   .tab__linha--topo h3 { margin-top: 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
   .tab__linha--topo p { margin-top: 6px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--text-desc); }
 
@@ -756,7 +760,7 @@
     .tab__rot { padding: 16px 10px; font-size: 13px; }
     .tab__cel { padding: 16px 18px; font-size: 14px; }
     .tab__linha--topo .tab__cel { padding: 62px 18px 14px; }
-    .tab__bp { top: 24px; right: 18px; }
+    .tab__bp, .tab__ig { --t: 24px; right: 18px; }
   }
   /* Celular: os dois cards seguem lado a lado; cada rótulo vira uma etiqueta sobre a linha
      que ele nomeia, atravessando os dois cards */
@@ -779,7 +783,7 @@
     .tab__chips { gap: 4px; }
     .tab__chips span { padding: 3px 8px; font-size: 12px; }
     .tab__linha--topo .tab__cel { padding: 50px 10px 8px; }
-    .tab__bp { top: 16px; right: 8px; height: 24px; }
+    .tab__bp, .tab__ig { --t: 16px; --h: 24px; right: 8px; }
     .tab__ilu { top: -42px; left: 4px; width: 92px; height: 92px; }
     .tab__linha--topo .d-tipo { font-size: 11px; padding: 3px 8px; }
     .tab__linha--topo h3 { margin-top: 8px; font-size: 17px; }
@@ -989,6 +993,7 @@
         </div>
         <div class="tab__cel" data-col="protecao" role="columnheader">
           <span class="tab__ilu"><img src="img/ilustra-protecao.webp" alt="" width="288" height="288" loading="lazy" decoding="async"></span>
+          <img class="tab__ig" src="img/igreen-logo-protecao-white.svg" alt="iGreen Proteção" width="88" height="28" loading="lazy" decoding="async">
           <span class="d-tipo">Associativa</span>
           <h3>Proteção veicular</h3>
           <p>Programa associativo de proteção mútua</p>
