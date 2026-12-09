@@ -1,0 +1,44 @@
+{
+  "nome": "Style Guide da marca",
+  "descricao": "Guia de estilo da iGreen, versão 0.9: logo, cor, tipografia, fotografia, a Sol, vidro e luz, componentes, app, redes, sites e tokens. Proposta para validação.",
+  "tipo": "documentacao",
+  "atualizado": "2026-12-09",
+  "paginas": [
+    {
+      "nome": "Guia completo",
+      "arquivo": "index.html"
+    },
+    {
+      "nome": "Logo",
+      "arquivo": "index.html#b04"
+    },
+    {
+      "nome": "Cor",
+      "arquivo": "index.html#b07"
+    },
+    {
+      "nome": "Tipografia",
+      "arquivo": "index.html#b10"
+    },
+    {
+      "nome": "Componentes",
+      "arquivo": "index.html#b14"
+    },
+    {
+      "nome": "Tokens",
+      "arquivo": "index.html#b19"
+    }
+  ],
+  "tags": [
+    "marca",
+    "identidade visual",
+    "logo",
+    "cor",
+    "tipografia",
+    "fotografia",
+    "mascote",
+    "componente",
+    "token",
+    "rede social"
+  ]
+}
