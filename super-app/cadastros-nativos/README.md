@@ -4,7 +4,7 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 
 ## Cadastro do Green · `index.html`
 
-- **1 · Cadastro para contratar:** cada caso numa linha, da entrada ao contrato assinado: do zero, quem já é iGreen, sem a conta em mãos, conta em aberto, titular com 80 anos ou mais, empresa e outra conta. Depois, os bloqueios da leitura e sair no meio e voltar.
+- **1 · Cadastro para contratar:** cada caso numa linha, da entrada ao contrato assinado: do zero, quem já é iGreen, sem a conta em mãos, conta em aberto, titular com 80 anos ou mais, empresa e outra conta. No pagamento, o cartão mostra o ganho do automático e, tocado, abre a folha que explica como funciona. Depois, os bloqueios da leitura e sair no meio e voltar.
 - **2 · Cadastro por chat:** o mesmo cadastro, conversando com a Sol, e os casos que pedem um formulário.
 - **3 · Depois do cadastro:** da assinatura à primeira conta com desconto: o que fica para o cliente, o documento devolvido, a conexão com a distribuidora e as reprovações.
 
@@ -18,7 +18,7 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 
 ## Cadastro da Linha iGreen · `telecom.html`
 
-- **1 · Cadastro pelo formulário:** dois cenários do começo ao fim, cada um numa linha: quem já usa outro produto iGreen (número, endereço e cartão vêm prontos) e quem só tem a conta (CEP e cartão novo).
+- **1 · Cadastro pelo formulário:** dois cenários do começo ao fim, cada um numa linha: quem já usa outro produto iGreen (número, endereço e cartão vêm prontos) e quem só tem a conta (CEP e cartão novo). O pagamento é uma escolha (cartão no automático, Pix ou boleto), com a folha da renovação automática.
 - **2 · Cadastro pelo licenciado:** ele já vendeu o plano: cliente, plano, linha e chip. O cliente paga e ativa no app.
 - **3 · Cadastro por chat:** os mesmos dois cenários, conversando com a Sol, e os outros casos.
 - **4 · Depois do cadastro:** o acompanhamento até a linha funcionar: biometria, o SMS do 7678, a troca e o chip.
