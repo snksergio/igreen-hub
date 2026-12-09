@@ -1,0 +1,24 @@
+{
+  "nome": "Cadastro nativo · Green",
+  "descricao": "Proposta do cadastro da Conexão Green dentro do app: a câmera lê a conta de luz e o documento, um caso por linha, o chat com a Sol e o acompanhamento até a 1ª conta com desconto.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-09",
+  "paginas": [
+    {
+      "nome": "Cadastro do Green · fluxos e casos",
+      "arquivo": "index.html"
+    }
+  ],
+  "tags": [
+    "conta de luz",
+    "desconto",
+    "energia",
+    "câmera",
+    "documento",
+    "titularidade",
+    "assinatura",
+    "testemunha",
+    "chat",
+    "acompanhamento"
+  ]
+}
