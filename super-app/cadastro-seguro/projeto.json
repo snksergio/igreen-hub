@@ -1,0 +1,24 @@
+{
+  "nome": "Cadastro nativo · Seguro auto",
+  "descricao": "Proposta da contratação do seguro auto dentro do app: cotação rápida com os dados da conta, planos e adicionais, pagamento, chat com a Sol, acompanhamento e a vistoria quando a seguradora pedir.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-09",
+  "paginas": [
+    {
+      "nome": "Cadastro do Seguro auto · fluxos e casos",
+      "arquivo": "index.html"
+    }
+  ],
+  "tags": [
+    "seguro",
+    "carro",
+    "cotação",
+    "plano",
+    "adicional",
+    "franquia",
+    "pagamento",
+    "vistoria",
+    "chat",
+    "apólice"
+  ]
+}
