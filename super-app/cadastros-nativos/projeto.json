@@ -1,24 +1,36 @@
 {
-  "nome": "Cadastro nativo · Telecom",
-  "descricao": "Proposta do cadastro da Linha iGreen dentro do app: plano, número e portabilidade, chip ou eSIM, pagamento, biometria e o SMS da Anatel, pelo formulário, pelo licenciado e por chat com a Sol.",
+  "nome": "Cadastros nativos no app",
+  "descricao": "Proposta dos cadastros dentro do app para quatro produtos, cada um numa página: Green (conta de luz), Seguro auto, Linha iGreen e Eletroposto, pelo formulário e por chat com a Sol, até o acompanhamento.",
   "tipo": "proposta",
   "atualizado": "2026-12-09",
   "paginas": [
     {
-      "nome": "Cadastro da Linha iGreen · fluxos e propostas",
+      "nome": "Cadastro do Green",
       "arquivo": "index.html"
+    },
+    {
+      "nome": "Cadastro do Seguro auto",
+      "arquivo": "seguro.html"
+    },
+    {
+      "nome": "Cadastro da Linha iGreen",
+      "arquivo": "telecom.html"
+    },
+    {
+      "nome": "Cadastro do Eletroposto",
+      "arquivo": "eletroposto.html"
     }
   ],
   "tags": [
+    "cadastro",
+    "conta de luz",
+    "seguro",
     "linha",
-    "chip",
-    "esim",
-    "portabilidade",
-    "plano",
+    "recarga",
+    "câmera",
     "biometria",
-    "licenciado",
+    "pagamento",
     "chat",
-    "sms",
-    "pagamento"
+    "acompanhamento"
   ]
 }

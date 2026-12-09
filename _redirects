@@ -7,3 +7,13 @@
 
 /outros/proposta-seguros    /seguros/proposta-seguros/         301
 /outros/proposta-seguros/*  /seguros/proposta-seguros/:splat   301
+
+# Os cadastros nativos subiram como quatro projetos e no mesmo dia viraram um só, com uma página por produto:
+/super-app/cadastro-green          /super-app/cadastros-nativos/                   301
+/super-app/cadastro-green/*        /super-app/cadastros-nativos/                   301
+/super-app/cadastro-seguro         /super-app/cadastros-nativos/seguro.html        301
+/super-app/cadastro-seguro/*       /super-app/cadastros-nativos/seguro.html        301
+/super-app/cadastro-telecom        /super-app/cadastros-nativos/telecom.html       301
+/super-app/cadastro-telecom/*      /super-app/cadastros-nativos/telecom.html       301
+/super-app/cadastro-eletroposto    /super-app/cadastros-nativos/eletroposto.html   301
+/super-app/cadastro-eletroposto/*  /super-app/cadastros-nativos/eletroposto.html   301

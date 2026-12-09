@@ -1,8 +1,23 @@
-# Cadastro nativo · Telecom
+# Cadastros nativos no app
 
-Proposta do cadastro da Linha iGreen dentro do app, para validar com as áreas. Cada linha de telas começa por um quadro que explica o que ela mostra e o que olhar.
+Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada produto numa página, trocada pelo menu de cima, como as páginas do canvas. Em cada página, cada linha de telas começa por um quadro que explica o que ela mostra e o que olhar.
 
-As seções da página:
+## Cadastro do Green · `index.html`
+
+- **1 · Cadastro para contratar:** cada caso numa linha, da entrada ao contrato assinado: do zero, quem já é iGreen, sem a conta em mãos, conta em aberto, titular com 80 anos ou mais, empresa e outra conta. Depois, os bloqueios da leitura e sair no meio e voltar.
+- **2 · Cadastro por chat:** o mesmo cadastro, conversando com a Sol, e os casos que pedem um formulário.
+- **3 · Depois do cadastro:** da assinatura à primeira conta com desconto: o que fica para o cliente, o documento devolvido, a conexão com a distribuidora e as reprovações.
+
+## Cadastro do Seguro auto · `seguro.html`
+
+- **1 · Cadastro para contratar:** cada escolha numa linha, da entrada ao seguro contratado: com o pacote, adicionais um a um, só o Premium, outro carro pela placa e o zero km sem placa. Depois, as variações (outro endereço, WhatsApp, cobrir outra oferta, Pix, boleto, cartão recusado) e sair no meio e voltar.
+- **2 · Cadastro por chat:** o mesmo cadastro, conversando com a Sol, e os outros casos.
+- **3 · Depois do cadastro:** sem vistoria, da análise à apólice; desistir do seguro e a proposta recusada.
+- **4 · Vistoria, só se pedirem:** o documento lido pela câmera e as fotos guiadas, no formulário e no chat, e o pedido quando falta ou volta uma foto.
+- **5 · Propostas em aberto:** a Sol do seguro, com a chave ou com o volante.
+
+## Cadastro da Linha iGreen · `telecom.html`
+
 - **1 · Cadastro pelo formulário:** dois cenários do começo ao fim, cada um numa linha: quem já usa outro produto iGreen (número, endereço e cartão vêm prontos) e quem só tem a conta (CEP e cartão novo).
 - **2 · Cadastro pelo licenciado:** ele já vendeu o plano: cliente, plano, linha e chip. O cliente paga e ativa no app.
 - **3 · Cadastro por chat:** os mesmos dois cenários, conversando com a Sol, e os outros casos.
@@ -10,10 +25,17 @@ As seções da página:
 - **5 · Variações:** telemedicina ligada, outro número, número novo, chip em mãos, sem CEP, segunda linha, eSIM e os erros; no fim, sair no meio e voltar.
 - **6 · Propostas em aberto:** o cartão do plano, a ilustração da biometria e a apresentação do produto.
 
+## Cadastro do Eletroposto · `eletroposto.html`
+
+- **1 · Cadastro pelo formulário:** A, quem já é cliente iGreen e vai direto ao carro; B, conta nova, com o produto primeiro. Depois, os erros (a placa que não acha carro, a placa em outra conta, o cartão recusado) e sair no meio e voltar.
+- **2 · Cadastro por chat:** para quem já é cliente: a placa, o carro e o cartão, conversando com a Sol, e os outros casos.
+- **3 · Depois do cadastro:** não tem análise; a 1ª recarga libera os outros produtos.
+- **4 · Propostas em aberto:** a apresentação do produto (P1 ou P3) e o assistente do chat.
+
 Valores, nomes, CPFs e números de telefone são fictícios.
 
-Cópia da página "Telecom" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-09, sem os documentos de estudo do topo da página. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
+Cópia das páginas "Green · conta de luz", "Seguro auto", "Telecom", "Eletroposto" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-09, sem os documentos de estudo do topo de cada página. As outras páginas do canvas não entram aqui. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
 
 A página mostra as telas nas posições do canvas, em fundo escuro: arraste para mover, Ctrl + roda do mouse (ou Ctrl + e Ctrl −, ou pinça no celular) para zoom, dois cliques para focar uma tela, ← → para passar de tela em tela e "Ver tudo" para ver a página inteira. Um link com `#NomeDaTela` abre já focado nela.
 
-As imagens das telas estão em `assets/`.
+As imagens das telas estão em `assets/`, as mesmas para as quatro páginas.
