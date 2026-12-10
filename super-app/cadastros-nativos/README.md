@@ -4,7 +4,7 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 
 ## Cadastro do Green · `index.html`
 
-- **1 · Cadastro para contratar:** cada caso numa linha, da entrada ao contrato assinado: do zero, quem já é iGreen, sem a conta em mãos, conta em aberto, titular com 80 anos ou mais, empresa e outra conta. No pagamento, o cartão mostra o ganho do automático e, tocado, abre a folha que explica como funciona. Depois, os bloqueios da leitura e sair no meio e voltar.
+- **1 · Cadastro para contratar:** cada caso numa linha, da entrada ao contrato assinado: do zero, quem já é iGreen, sem a conta em mãos, conta em aberto, titular com 80 anos ou mais, empresa e outra conta. No pagamento, os cartões salvos e o item do pagamento automático com a Sol: tocado, abre a folha da oferta; sem cartão escolhido, a folha avisa que o automático é só no cartão e pede o cartão. Depois, os bloqueios da leitura e sair no meio e voltar.
 - **2 · Cadastro por chat:** o mesmo cadastro, conversando com a Sol, e os casos que pedem um formulário.
 - **3 · Depois do cadastro:** da assinatura à primeira conta com desconto: o que fica para o cliente, o documento devolvido, a conexão com a distribuidora e as reprovações.
 
