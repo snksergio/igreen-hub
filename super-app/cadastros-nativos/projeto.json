@@ -19,6 +19,10 @@
     {
       "nome": "Cadastro do Eletroposto",
       "arquivo": "eletroposto.html"
+    },
+    {
+      "nome": "Pagamento automático",
+      "arquivo": "pagamento-automatico.html"
     }
   ],
   "tags": [

@@ -18,7 +18,7 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 
 ## Cadastro da Linha iGreen · `telecom.html`
 
-- **1 · Cadastro pelo formulário:** dois cenários do começo ao fim, cada um numa linha: quem já usa outro produto iGreen (número, endereço e cartão vêm prontos) e quem só tem a conta (CEP e cartão novo). O pagamento é uma escolha (cartão no automático, Pix ou boleto), com a folha da renovação automática.
+- **1 · Cadastro pelo formulário:** dois cenários do começo ao fim, cada um numa linha: quem já usa outro produto iGreen (número, endereço e cartão vêm prontos) e quem só tem a conta (CEP e cartão novo). No pagamento, os cartões salvos e o item do pagamento automático com a Sol: tocado, abre a folha da oferta; sem cartão escolhido, a folha avisa que o automático é só no cartão e pede o cartão.
 - **2 · Cadastro pelo licenciado:** ele já vendeu o plano: cliente, plano, linha e chip. O cliente paga e ativa no app.
 - **3 · Cadastro por chat:** os mesmos dois cenários, conversando com a Sol, e os outros casos.
 - **4 · Depois do cadastro:** o acompanhamento até a linha funcionar: biometria, o SMS do 7678, a troca e o chip.
@@ -32,9 +32,15 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 - **3 · Depois do cadastro:** não tem análise; a 1ª recarga libera os outros produtos.
 - **4 · Propostas em aberto:** a apresentação do produto (P1 ou P3) e o assistente do chat.
 
+## Pagamento automático · `pagamento-automatico.html`
+
+- **1 · Com o cartão escolhido:** o item do pagamento automático na tela de pagamento, desligado; ao continuar sem ligar, a folha da oferta aparece mais uma vez; ligado, segue para o confira com o aviso.
+- **2 · Tocar no item:** a chave nunca liga sozinha, sempre abre a folha da oferta; ligado, o item fica aceso.
+- **3 · Nenhum cartão escolhido:** tocar no item abre a folha que avisa que o automático é só no cartão e pede o cartão; ao ligar, volta com o cartão escolhido e o item aceso.
+
 Valores, nomes, CPFs e números de telefone são fictícios.
 
-Cópia das páginas "Green · conta de luz", "Seguro auto", "Telecom", "Eletroposto" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-09, sem os documentos de estudo do topo de cada página. As outras páginas do canvas não entram aqui. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
+Cópia das páginas "Green · conta de luz", "Seguro auto", "Telecom", "Eletroposto" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-09, sem os documentos de estudo do topo de cada página. A página "Pagamento automático" traz só as telas aprovadas da página "Recorrência · propostas" do canvas, em linhas com título. As outras páginas do canvas não entram aqui. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
 
 A página mostra as telas nas posições do canvas, em fundo escuro: arraste para mover, Ctrl + roda do mouse (ou Ctrl + e Ctrl −, ou pinça no celular) para zoom, dois cliques para focar uma tela, ← → para passar de tela em tela e "Ver tudo" para ver a página inteira. Um link com `#NomeDaTela` abre já focado nela.
 
