@@ -1,0 +1,10 @@
+{
+  "nome": "Tema Santos no app",
+  "descricao": "Proposta de tema do Santos nas telas-chave do app: boas-vindas e login, home e Produtos, Eletroposto, conta de luz e o checkout da Linha iGreen, no preto e ouro do clube com a marca iGreen.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-11",
+  "paginas": [
+    { "nome": "Telas-chave no tema Santos", "arquivo": "index.html" }
+  ],
+  "tags": ["santos", "futebol", "tema", "parceria", "login", "home", "eletroposto", "conta de luz", "checkout", "linha"]
+}
