@@ -1,0 +1,10 @@
+{
+  "nome": "iGreen Club: pontos, sorteios e planos",
+  "descricao": "O Club dentro do app: Green Points, números da sorte, sorteios, trocas, missões, descontos em parceiros e os planos Club+, Premium e Grátis, com o checkout para mudar de plano.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-11",
+  "paginas": [
+    { "nome": "Telas do Club: pontos, sorteios e planos", "arquivo": "index.html" }
+  ],
+  "tags": ["clube de vantagens", "sorteio", "número da sorte", "pontos", "troca de pontos", "missão", "cupom", "assinatura", "plano premium", "checkout"]
+}
