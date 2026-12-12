@@ -1,12 +1,16 @@
 {
   "nome": "Login do Super App",
-  "descricao": "O fluxo completo de login: biometria, boas-vindas, CPF, primeiro acesso, cadastro do Eletroposto, aparelho novo e ajuda de segurança.",
+  "descricao": "O fluxo completo de login: biometria, boas-vindas, CPF, primeiro acesso, cadastro do Eletroposto, aparelho novo e ajuda de segurança. E propostas para o CPF que ainda não tem cadastro.",
   "tipo": "prototipo",
-  "atualizado": "2026-11-10",
+  "atualizado": "2026-12-12",
   "paginas": [
     {
       "nome": "Fluxo completo",
       "arquivo": "index.html"
+    },
+    {
+      "nome": "CPF sem cadastro · propostas",
+      "arquivo": "cpf-sem-cadastro.html"
     }
   ],
   "acervo": {
@@ -41,6 +45,11 @@
     "primeiro acesso",
     "segurança",
     "aparelho novo",
-    "eletroposto"
+    "eletroposto",
+    "cpf sem cadastro",
+    "não cliente",
+    "cadastro",
+    "carrossel",
+    "stories"
   ]
 }
