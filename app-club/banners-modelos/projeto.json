@@ -1,0 +1,10 @@
+{
+  "nome": "Banners do carrossel: modelos",
+  "descricao": "Os modelos de banner do carrossel do app, por assunto: eletroposto, conta de luz, seguro, telecom, motos, Club, cashback, iFood e Uber, indicação e datas.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-13",
+  "paginas": [
+    { "nome": "Modelos por assunto", "arquivo": "index.html" }
+  ],
+  "tags": ["banner", "carrossel", "home", "promoção", "eletroposto", "conta de luz", "seguro auto", "telecom", "cashback", "ilustração 3d"]
+}
