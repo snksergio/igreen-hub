@@ -1,10 +1,10 @@
 {
   "nome": "Checkout padrão dos produtos",
-  "descricao": "O checkout padrão de qualquer produto do app, do pagamento ao pedido: cartão, Pix e boleto, espera e recusa, cartões salvos, cobrança automática e Pix Automático. O tracejado marca o que cada produto preenche.",
+  "descricao": "O checkout padrão de qualquer produto do app: cartão, Pix e boleto, o automático ligado ou oferecido, a fatura avulsa, espera e recusa, cartões salvos e Pix Automático. O tracejado marca o que cada produto preenche.",
   "tipo": "proposta",
   "atualizado": "2026-12-14",
   "paginas": [
     { "nome": "Checkout padrão", "arquivo": "index.html" }
   ],
-  "tags": ["checkout", "pagamento", "cartão", "pix", "boleto", "cobrança automática", "pix automático", "recusa", "fatura", "pedido"]
+  "tags": ["checkout", "pagamento", "cartão", "pix", "boleto", "cobrança automática", "recorrência", "oferta", "pix automático", "recusa", "fatura", "pedido"]
 }
