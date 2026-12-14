@@ -1,0 +1,10 @@
+{
+  "nome": "Acompanhamento do contrato de energia",
+  "descricao": "Tela de Energia do app acompanhando o contrato do Conexão Green: status com datas, assinatura, testemunha, pendências de documento e de dados, novo contrato e atendimento pelo WhatsApp com o consultor ou o suporte.",
+  "tipo": "tarefa",
+  "atualizado": "2026-12-14",
+  "paginas": [
+    { "nome": "Acompanhamento do contrato", "arquivo": "index.html" }
+  ],
+  "tags": ["energia", "Conexão Green", "contrato", "status", "assinatura", "testemunha", "pendência", "documento", "novo contrato", "atendimento", "WhatsApp", "consultor"]
+}
