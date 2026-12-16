@@ -1,0 +1,33 @@
+{
+  "nome": "iGreen Pay · conta, Pix e cartão",
+  "descricao": "Fluxos do iGreen Pay no tema escuro: cartão de crédito, faturas, limite, Pix, serviços da conta, gestão financeira, carteira e configurações. Na segunda aba, as homes e telas do cartão para validar.",
+  "tipo": "proposta",
+  "atualizado": "2026-12-16",
+  "paginas": [
+    {
+      "nome": "Fluxos do Pay",
+      "arquivo": "index.html"
+    },
+    {
+      "nome": "Propostas a validar",
+      "arquivo": "propostas-a-validar.html"
+    }
+  ],
+  "tags": [
+    "pay",
+    "conta digital",
+    "pix",
+    "cartão de crédito",
+    "fatura",
+    "limite",
+    "boleto",
+    "ted",
+    "extrato",
+    "gestão financeira",
+    "categorias",
+    "carteira",
+    "favoritos",
+    "configurações",
+    "tema escuro"
+  ]
+}
