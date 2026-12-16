@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa de clientes · cards de resumo</title>
-<meta name="claude:search" content="Protótipo navegável de uma tela de app de celular: lista de clientes com cards de resumo no topo, busca, filtro e abas. Mostra o total de clientes ativos com uma barra dividida e mais quatro status em cards, cada um com quantidade e kWh. Dá para aplicar filtros de exemplo e rolar a lista, que recolhe os cards. Visual claro, verde, no estilo de um painel com números grandes.">
+<title>Mapa de clientes · cards pequenos</title>
+<meta name="claude:search" content="Protótipo navegável de uma tela de app de celular: lista de clientes com cards de resumo no topo, busca, filtro e abas. Mostra seis status de cliente em cards pequenos e cinza, cada um com quantidade e kWh, que filtram a lista ao tocar: em assinatura, em validação, validados, devolutivas, reprovados e campanha vigente. Dá para aplicar filtros de exemplo e rolar a lista, que recolhe os cards. Visual claro, verde, no estilo de um painel com números grandes.">
 <!-- dados de exemplo: todos os clientes e números são fictícios -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,39 +82,43 @@ ul{list-style:none}
 .k-grid.troca{opacity:0;transform:translateY(6px)}
 .num{font-variant-numeric:tabular-nums}
 
-/* total dos ativos, barra e cards com rótulo colorido (a proposta 2, a escolhida) */
-.k2{padding:6px 0 8px}
-/* total e selo na mesma linha, com o selo no meio da altura do total */
-.k2-topo{display:flex;align-items:center;gap:12px}
-.k2-tot{flex:1;min-width:0}
-.k2-selo{flex:none;width:44px;height:44px;border-radius:50%;background:#E7F5EC;color:#1E7A43;display:grid;place-items:center}
-.k2-selo svg{width:21px;height:21px}
-.k2-cap{display:block;font-size:14px;line-height:20px;font-weight:500;color:#5B6168}
-.k2-num{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;margin-top:2px}
-.k2-num>b{font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.025em}
-.k2-num>span{font-size:15px;line-height:20px;font-weight:500;color:#5B6168;white-space:nowrap}
-/* barra em pílulas separadas, como no print */
-.k2-barra{display:flex;gap:4px;height:14px;margin-top:18px}
-.k2-barra i{display:block;min-width:14px;border-radius:99px}
-.k2-barra.vazia{border-radius:99px;background:#EFF1F2}
-.k2-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.k2-lr{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
-.k2-lr i{width:8px;height:8px;border-radius:50%;flex:none}
-.k2-lv{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;margin-top:3px;padding-left:14px}
-.k2-lv>b{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em}
-.k2-lv>span{font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
-.k2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.k2-grid:first-child{margin-top:0}
-/* fundo suave na cor do status (6%) e borda um tom acima; --c vem de cada card */
-.k2c{--c:#5B6168;min-width:0;padding:13px 12px 14px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #E6E8EB}
+/* cards pequenos: cinza, com o ícone num quadrado branco (a antiga proposta 1) */
+.k1{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* título sempre numa linha e o kWh sempre ao lado do número; o quadrado de 28 px deixa caber "Campanha vigente" em 360 px */
+.kc{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 8px 10px 10px;border-radius:14px;background:#F3F5F6}
+.kc-ico{width:28px;height:28px;flex:none;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(22,25,27,.06),inset 0 0 0 1px #E6E9EB;color:var(--c,#5B6168);display:grid;place-items:center;transition:background-color .15s ease,color .15s ease}
+.kc-ico svg{width:15px;height:15px}
+.kc-t{flex:1;min-width:0}
+.kc-r{display:block;font-size:12px;line-height:14px;font-weight:500;color:#5B6168;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-v{display:flex;align-items:baseline;column-gap:5px;margin-top:2px;white-space:nowrap}
+.kc-v>b{flex:none;font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.01em}
+.kc-v>span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:15px;color:#5B6168}
+/* o card de status é um botão: filtra a lista pelo status; tocar de novo tira o filtro */
+button.kc{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease,transform .1s ease}
+button.kc:hover{background:#EBEEF0}
+button.kc:active{transform:scale(.98)}
+button.kc:focus-visible{outline:2px solid #1E7A43;outline-offset:2px}
+/* escolhido, duas variações no painel, sempre na cor do status:
+   suave (padrão): fundo claro (13% da cor), mais fraco que um tom "muted", e o quadrado do ícone na cor forte com o ícone branco
+   forte: fundo na cor forte com texto branco, e o quadrado do ícone branco com o ícone na cor */
+button.kc.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--cf)}
 @supports (background:color-mix(in srgb,red 10%,white)){
-  .k2c{background:color-mix(in srgb,var(--c) 6%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 11%,#fff)}
+  button.kc.on{background:color-mix(in srgb,var(--cf) 13%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cf) 26%,#fff)}
 }
-.k2c-r{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap}
-.k2c-r svg{width:15px;height:15px;flex:none}
-.k2c-v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:8px}
-.k2c-v>b{font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.01em}
-.k2c-v>span{font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
+button.kc.on .kc-ico{background:var(--cf);box-shadow:none;color:#fff}
+body[data-sel=forte] button.kc.on{background:var(--cf);box-shadow:none}
+body[data-sel=forte] button.kc.on .kc-r,body[data-sel=forte] button.kc.on .kc-v>b,body[data-sel=forte] button.kc.on .kc-v>span{color:#fff}
+body[data-sel=forte] button.kc.on .kc-ico{background:#fff;color:var(--cf)}
+@media (prefers-reduced-motion:reduce){button.kc,.kc-ico{transition:none}button.kc:active{transform:none}}
+/* tamanho médio (o padrão): um pouco mais alto e com o número maior; o título continua numa linha em 360 px */
+body[data-tam=medio] .kc{gap:7px;padding:12px 7px 12px 10px;border-radius:16px}
+body[data-tam=medio] .kc-ico{width:30px;height:30px;border-radius:10px}
+body[data-tam=medio] .kc-ico svg{width:16px;height:16px}
+body[data-tam=medio] .kc-r{line-height:15px}
+body[data-tam=medio] .kc-v{margin-top:3px}
+/* 18 px no número e 12 px no kWh: em 360 px "147 99.847 kWh" ainda cabe ao lado (19/13 cortava) */
+body[data-tam=medio] .kc-v>b{font-size:18px;line-height:22px}
+body[data-tam=medio] .kc-v>span{line-height:16px}
 
 /* ---------- busca ---------- */
 .buscar{position:sticky;top:0;z-index:2;display:flex;gap:10px;padding:12px 16px;background:#fff;transition:box-shadow .2s}
@@ -215,22 +219,36 @@ ul{list-style:none}
     <div class="p-cab">
       <div>
         <h1>Cards de resumo</h1>
-        <p class="desc">Mapa de clientes do app Connect, com os 7 status em cards menores acima da busca.</p>
+        <p class="desc">Mapa de clientes do app Connect, com 6 status em cards pequenos acima da busca.</p>
       </div>
       <button class="p-fechar" id="pFechar" aria-label="Fechar"></button>
     </div>
     <div class="p-grupo">
+      <span class="p-rot">Tamanho dos cards</span>
+      <div class="p-par">
+        <button class="p-op" data-tam="medio"><span class="t"><b>Médio</b><small>Um pouco maior</small></span></button>
+        <button class="p-op" data-tam="compacto"><span class="t"><b>Compacto</b><small>O anterior</small></span></button>
+      </div>
+    </div>
+    <div class="p-grupo">
+      <span class="p-rot">Card escolhido</span>
+      <div class="p-par">
+        <button class="p-op" data-sel="suave"><span class="t"><b>Fundo suave</b><small>Quadrado na cor</small></span></button>
+        <button class="p-op" data-sel="forte"><span class="t"><b>Fundo forte</b><small>Quadrado branco</small></span></button>
+      </div>
+    </div>
+    <div class="p-grupo">
       <span class="p-rot">Testar com filtro</span>
-      <button class="p-op" data-cena="nenhum"><span class="t"><b>Sem filtro</b><small>Os 7 status</small></span><span class="ok"></span></button>
+      <button class="p-op" data-cena="nenhum"><span class="t"><b>Sem filtro</b><small>Os 6 status</small></span><span class="ok"></span></button>
       <button class="p-op" data-cena="cashback"><span class="t"><b>Tag: Cashback</b></span><span class="ok"></span></button>
       <button class="p-op" data-cena="inad"><span class="t"><b>Financeiro: Inadimplentes</b></span><span class="ok"></span></button>
       <button class="p-op" data-cena="devol"><span class="t"><b>Status: Devolutiva</b></span><span class="ok"></span></button>
       <button class="p-op" data-cena="dois"><span class="t"><b>Dois filtros</b><small>Cashback + Inadimplentes</small></span><span class="ok"></span></button>
     </div>
     <ul class="p-notas">
+      <li>Toque num card para filtrar a lista por ele; toque de novo para tirar.</li>
       <li>Role a lista: os cards saem e ficam só a busca e as abas.</li>
       <li>Os números dos cards seguem a aba aberta.</li>
-      <li>A barra divide os ativos em validados e aguardando validação.</li>
       <li>A folha de filtros é só para testar; no app fica a de hoje.</li>
     </ul>
   </aside>
@@ -303,6 +321,7 @@ const L = {
   ativo: S('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>'),
   valid: S('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
   raio: S('<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'),
+  assina: S('<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>'),
   espera: S('<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>'),
   devol: S('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
   reprov: S('<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>'),
@@ -315,22 +334,6 @@ const L = {
   x: S('<path d="M18 6 6 18M6 6l12 12"/>'),
   ok: S('<path d="M20 6 9 17l-5-5"/>'),
   vazio: S('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5"/>'),
-};
-
-// ícones preenchidos da proposta 2 (o print usa ícones cheios, não de linha); o recorte branco fica sobre o card branco
-const F = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
-const B = 'stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-const LF = {
-  ativo: F(`<circle cx="9" cy="7" r="4"/><path d="M2 20a7 7 0 0 1 14 0v1H2z"/><path d="m16 11 2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
-  devol: F(`<circle cx="12" cy="12" r="10"/><path d="M10.5 7.5 7 11l3.5 3.5" ${B}/><path d="M7.5 11h6a3 3 0 0 1 0 6H12" ${B}/>`),
-  reprov: F(`<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6" ${B}/>`),
-  cancel: F(`<circle cx="12" cy="12" r="10"/><path d="m8 16 8-8" ${B}/>`),
-  camp: F(`<path d="M3 10.2a1 1 0 0 1 .74-.97l16-4.4A1 1 0 0 1 21 5.8v12.4a1 1 0 0 1-1.26.97l-16-4.4A1 1 0 0 1 3 13.8z"/><path d="M7.5 15.5v1.3a3 3 0 0 0 5.5 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
-  tag: F(`<path d="M2 4a2 2 0 0 1 2-2h7.17a2 2 0 0 1 1.42.59l8.7 8.7a2.43 2.43 0 0 1 0 3.42l-6.58 6.58a2.43 2.43 0 0 1-3.42 0l-8.7-8.7A2 2 0 0 1 2 11.17z"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff"/>`),
-  fin: F(`<path d="M4 4h13a1 1 0 0 1 1 1v2H5a.75.75 0 0 0 0 1.5h15a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><circle cx="16.5" cy="14.5" r="1.6" fill="#fff"/>`),
-  st: F(`<path d="M5 3.4a1 1 0 0 1 .4-.8A6 6 0 0 1 9 1.5c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 21 3.5v10a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-8-2a6 6 0 0 0-4 1.5z"/><path d="M5 22V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
-  varios: F(`<circle cx="9" cy="7" r="4"/><path d="M2 20a7 7 0 0 1 14 0v1H2z"/><circle cx="17.5" cy="8" r="3" opacity=".5"/><path d="M17.5 13a5.5 5.5 0 0 1 4.5 5.4V21h-4v-1a8.4 8.4 0 0 0-2.3-5.8 5.4 5.4 0 0 1 1.8-1.2z" opacity=".5"/>`),
-  raio: F(`<path d="M13 2 3 14h9l-1 8 10-12h-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`),
 };
 
 // ---------- filtros do app (Tags, Financeiro, Status) ----------
@@ -380,12 +383,18 @@ Object.assign(DADOS.propria[0], { nome: 'Helena Prado Moura', cod: 215140, st: '
 Object.assign(DADOS.propria[1], { nome: 'Marcos Teixeira', cod: 218344, st: 'andamento', reg: 'MG Comerc', kwh: 184, fin: null, val: false });
 
 // ---------- estado ----------
-const E = { aba: 'propria', f: SEM(), busca: '' };
+// card = o status escolhido nos cards (k de STATUS); tam e sel = as opções do painel (tamanho e destaque do escolhido)
+const VISUAL = () => ({ tam: 'medio', sel: 'suave' });
+const E = { aba: 'propria', f: SEM(), card: null, busca: '', ...VISUAL() };
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('pt-BR');
 const soma = l => l.reduce((a, c) => a + c.kwh, 0);
 const ligados = (f = E.f) => GRUPOS.map(g => f[g.id]).filter(Boolean);
-const filtra = (l, f = E.f) => l.filter(c => GRUPOS.every(g => !f[g.id] || casa(g.id, c, f[g.id])));
+// filtros da folha mais o card escolhido, que soma como mais um filtro
+const filtra = (l, f = E.f, k = E.card) => {
+  const s = k && STATUS.find(x => x.k === k);
+  return l.filter(c => GRUPOS.every(g => !f[g.id] || casa(g.id, c, f[g.id])) && (!s || s.f(c)));
+};
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -394,40 +403,39 @@ const valAnt = {};
 let modoAnt = null;
 // cor do texto e do ícone de cada status (contraste acima de 4,5:1 no branco e no cinza do card)
 const COR = { verde: '#1E7A43', azul: '#1565C0', ambar: '#9A5B00', vermelho: '#C62828', rosa: '#AD1457', cinza: '#3F4549', roxo: '#6A3FB5' };
-// os 7 status que o Calebe pediu; ativos = validados + aguardando validação
+// cor forte do card escolhido (o quadrado do ícone, ou o fundo na variação forte), com branco acima de 4,5:1;
+// o âmbar vira um laranja vivo (o escuro do texto fica mostarda como fundo)
+const FUNDO = { ...COR, ambar: '#C45500' };
+// os 6 status pedidos, na ordem do pedido; títulos curtos para caber numa linha
+// id = o nome no link (#validacao); diferente dos filtros da folha, para não confundir
 const STATUS = [
-  { k: 'a', rot: 'Ativos', cor: 'verde', ico: 'ativo', f: c => c.st === 'ativo' },
-  { k: 'v', rot: 'Validados', cor: 'verde', ico: 'valid', f: c => c.st === 'ativo' && c.val },
-  { k: 'w', rot: 'Aguardando validação', cor: 'ambar', ico: 'espera', f: c => c.st === 'ativo' && !c.val },
-  { k: 'd', rot: 'Devolutivas', cor: 'vermelho', ico: 'devol', f: c => c.st === 'devolutiva' },
-  { k: 'r', rot: 'Reprovados', cor: 'rosa', ico: 'reprov', f: c => c.st === 'reprovado' },
-  { k: 'c', rot: 'Cancelados', cor: 'cinza', ico: 'cancel', f: c => c.st === 'cancelado' },
-  { k: 'p', rot: 'Campanha vigente', cor: 'roxo', ico: 'camp', f: c => c.camp },
+  { k: 'g', id: 'assinar', rot: 'Em assinatura', cor: 'azul', ico: 'assina', f: c => c.st === 'assinatura' },
+  { k: 'w', id: 'validacao', rot: 'Em validação', cor: 'ambar', ico: 'espera', f: c => c.st === 'ativo' && !c.val },
+  { k: 'v', id: 'validados', rot: 'Validados', cor: 'verde', ico: 'valid', f: c => c.st === 'ativo' && c.val },
+  { k: 'd', id: 'devolutivas', rot: 'Devolutivas', cor: 'vermelho', ico: 'devol', f: c => c.st === 'devolutiva' },
+  { k: 'r', id: 'reprovados', rot: 'Reprovados', cor: 'rosa', ico: 'reprov', f: c => c.st === 'reprovado' },
+  { k: 'p', id: 'campanha', rot: 'Campanha vigente', cor: 'roxo', ico: 'camp', f: c => c.camp },
 ];
-const BARRA = { v: '#1E7A43', w: '#F57C00' }; // validados no verde do app; aguardando num laranja vivo (não mostarda)
+const cardSel = () => STATUS.find(s => s.k === E.card);
 const conta = (k, n) => `<b class="num" data-k="${k}" data-v="${n}">${fmt(valAnt[k] ?? 0)}</b>`;
 const kwh = (k, n) => `<span class="num"><span data-k="${k}" data-v="${n}">${fmt(valAnt[k] ?? 0)}</span> kWh</span>`;
-// card com fundo suave na cor do status, rótulo colorido com ícone preenchido
-const card2 = (s, valor) => `<div class="k2c" style="--c:${COR[s.cor]}"><span class="k2c-r" style="color:${COR[s.cor]}">${LF[s.ico] || L[s.ico]}${s.rot}</span><span class="k2c-v">${valor}</span></div>`;
+// card cinza, ícone no quadrado branco, número e kWh na mesma linha; o de status é um botão que filtra
+const card1 = (s, valor, botao) => {
+  const on = botao && E.card === s.k;
+  const cores = `--c:${COR[s.cor]};--cf:${FUNDO[s.cor]}`;
+  const miolo = `<span class="kc-ico">${L[s.ico]}</span>` +
+    `<span class="kc-t"><span class="kc-r">${s.rot}</span><span class="kc-v">${valor}</span></span>`;
+  return botao ? `<button type="button" class="kc${on ? ' on' : ''}" style="${cores}" data-card="${s.k}" aria-pressed="${on}">${miolo}</button>` : `<div class="kc" style="${cores}">${miolo}</div>`;
+};
 function montaKpis() {
   const base = DADOS[E.aba];
   const fs = ligados();
   if (!fs.length) {
+    // os números são sempre os da aba inteira; o card escolhido só filtra a lista
     const g = {};
     STATUS.forEach(s => { g[s.k] = base.filter(s.f); });
     const valor = s => conta(s.k, g[s.k].length) + kwh(s.k + 'k', soma(g[s.k]));
-    const [a, v, w, ...resto] = STATUS;
-    const seg = s => g[s.k].length ? `<i style="flex:${g[s.k].length} 1 0;background:${BARRA[s.k]}"></i>` : '';
-    const leg = s => `<div><span class="k2-lr"><i style="background:${BARRA[s.k]}"></i>${s.rot}</span><span class="k2-lv">${valor(s)}</span></div>`;
-    return {
-      modo: 'p2', limpar: false,
-      grid: `<div class="k2"><div class="k2-head"><div class="k2-topo"><div class="k2-tot">` +
-        `<span class="k2-cap">Clientes ativos</span><div class="k2-num">${valor(a)}</div></div>` +
-        `<span class="k2-selo" aria-hidden="true">${LF.ativo}</span></div>` +
-        `<div class="k2-barra${g.a.length ? '' : ' vazia'}" role="img" aria-label="${fmt(g.v.length)} validados e ${fmt(g.w.length)} aguardando validação">${seg(v)}${seg(w)}</div>` +
-        `<div class="k2-leg">${leg(v)}${leg(w)}</div></div>` +
-        `<div class="k2-grid">${resto.map(s => card2(s, valor(s))).join('')}</div></div>`,
-    };
+    return { modo: 'p1', limpar: false, grid: `<div class="k1">${STATUS.map(s => card1(s, valor(s), true)).join('')}</div>` };
   }
   const l = filtra(base);
   const um = fs.length === 1 ? OP[fs[0]] : null;
@@ -435,8 +443,8 @@ function montaKpis() {
   const con = { rot: 'Consumo', cor: 'ambar', ico: 'raio' };
   const vc = conta('fc', l.length), vk = conta('fk', soma(l)) + '<span>kWh</span>';
   return {
-    modo: 'f', cap: `Filtrado por <b>${fs.map(id => OP[id].nome).join(' + ')}</b>`, limpar: true,
-    grid: `<div class="k2-grid">${card2(cli, vc)}${card2(con, vk)}</div>`,
+    modo: 'f', cap: `Filtrado por <b>${[...(E.card ? [cardSel().rot] : []), ...fs.map(id => OP[id].nome)].join(' + ')}</b>`, limpar: true,
+    grid: `<div class="k1">${card1(cli, vc)}${card1(con, vk)}</div>`,
   };
 }
 function contar() {
@@ -500,6 +508,7 @@ function renderFiltroBtn() {
   $('fQt').textContent = n;
 }
 function cenaAtual() {
+  if (E.card) return null;
   for (const [id, f] of Object.entries(CENAS)) {
     const alvo = Object.assign(SEM(), f);
     if (GRUPOS.every(g => alvo[g.id] === E.f[g.id])) return id;
@@ -509,15 +518,24 @@ function cenaAtual() {
 function renderPainel() {
   const cena = cenaAtual();
   document.querySelectorAll('[data-cena]').forEach(b => b.classList.toggle('on', b.dataset.cena === cena));
+  document.querySelectorAll('[data-tam]').forEach(b => b.classList.toggle('on', b.dataset.tam === E.tam));
+  document.querySelectorAll('[data-sel]').forEach(b => b.classList.toggle('on', b.dataset.sel === E.sel));
+  document.body.dataset.tam = E.tam;
+  document.body.dataset.sel = E.sel;
 }
 function salvaHash() {
-  const fs = ligados();
-  // link simples: sem filtro fica sem #; com filtro, #inadimplente ou #cashback-inadimplente
-  history.replaceState(null, '', fs.length ? '#' + fs.join('-') : location.pathname + location.search);
+  // o padrão (médio, fundo suave) não entra no link; #compacto e #forte, sim
+  const partes = [...(E.card ? [cardSel().id] : []), ...ligados(), ...(E.tam === 'compacto' ? ['compacto'] : []), ...(E.sel === 'forte' ? ['forte'] : [])];
+  // link simples: sem filtro fica sem #; com filtro, #validacao, #inadimplente ou #validacao-cashback
+  history.replaceState(null, '', partes.length ? '#' + partes.join('-') : location.pathname + location.search);
 }
 function leHash() {
-  // links antigos (#proposta2-cashback, #op2) continuam abrindo: o que não é filtro é ignorado
-  location.hash.slice(1).split(/[-/+]/).forEach(id => { if (OP[id]) E.f[OP[id].g] = id; });
+  // o que não é filtro nem card é ignorado (links antigos como #proposta2-cashback continuam abrindo)
+  location.hash.slice(1).split(/[-/+]/).forEach(id => {
+    const s = STATUS.find(x => x.id === id);
+    if (OP[id]) E.f[OP[id].g] = id; else if (s) E.card = s.k;
+    else if (id === 'compacto') E.tam = 'compacto'; else if (id === 'forte') E.sel = 'forte';
+  });
 }
 function renderTudo() {
   renderAbas(); renderKpis(); renderLista(); renderFiltroBtn(); renderPainel(); salvaHash();
@@ -558,13 +576,26 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.aba) { E.aba = t.dataset.aba; renderTudo(); }
+  else if (t.dataset.card) {
+    // toca no card: filtra a lista por ele; toca de novo: tira. O foco volta ao card redesenhado
+    const k = t.dataset.card;
+    E.card = E.card === k ? null : k;
+    renderTudo();
+    const b = document.querySelector(`[data-card="${k}"]`);
+    if (b) b.focus({ preventScroll: true });
+  }
+  else if (t.dataset.tam || t.dataset.sel) {
+    // opções do painel: o tamanho muda a altura dos cards, então a rolagem é refeita
+    if (t.dataset.tam) E.tam = t.dataset.tam; else E.sel = t.dataset.sel;
+    renderTudo(); ajusta(); rolou(); $('painel').classList.remove('on');
+  }
   else if (t.id === 'fbtn') abreFolha();
   else if (t.id === 'fX') fechaFolha();
   else if (t.dataset.op) { rasc[t.dataset.g] = rasc[t.dataset.g] === t.dataset.op ? null : t.dataset.op; desenhaFolha(); }
   else if (t.id === 'fLimpar') { rasc = SEM(); desenhaFolha(); }
   else if (t.id === 'fVer') { E.f = Object.assign({}, rasc); fechaFolha(); topo(); renderTudo(); }
-  else if (t.id === 'limpar' || t.hasAttribute('data-limpar')) { E.f = SEM(); topo(); renderTudo(); }
-  else if (t.dataset.cena) { E.f = Object.assign(SEM(), CENAS[t.dataset.cena]); fechaFolha(); topo(); renderTudo(); $('painel').classList.remove('on'); }
+  else if (t.id === 'limpar' || t.hasAttribute('data-limpar')) { E.f = SEM(); E.card = null; topo(); renderTudo(); }
+  else if (t.dataset.cena) { E.f = Object.assign(SEM(), CENAS[t.dataset.cena]); E.card = null; fechaFolha(); topo(); renderTudo(); $('painel').classList.remove('on'); }
   else if (t.hasAttribute('data-acao')) toast('As ações do cliente não mudam nesta tarefa.');
   else if (t.id === 'testar') $('painel').classList.add('on');
   else if (t.id === 'pFechar') $('painel').classList.remove('on');
@@ -573,7 +604,7 @@ $('veu').addEventListener('click', fechaFolha);
 $('q').addEventListener('input', e => { E.busca = e.target.value; renderLista(); });
 $('tela').addEventListener('scroll', rolou, { passive: true });
 addEventListener('resize', () => { ajusta(); rolou(); });
-addEventListener('hashchange', () => { E.f = SEM(); leHash(); $('tela').scrollTop = 0; renderTudo(); ajusta(); rolou(); });
+addEventListener('hashchange', () => { E.f = SEM(); E.card = null; Object.assign(E, VISUAL()); leHash(); $('tela').scrollTop = 0; renderTudo(); ajusta(); rolou(); });
 
 document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = ICO[el.dataset.ico] || ''; });
 $('fX').innerHTML = L.x; $('pFechar').innerHTML = L.x; $('limparIco').innerHTML = L.x;
