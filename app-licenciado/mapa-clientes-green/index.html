@@ -84,15 +84,16 @@ ul{list-style:none}
 
 /* cards pequenos: cinza, com o ícone num quadrado branco (a antiga proposta 1) */
 .k1{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-/* título sempre numa linha e o kWh sempre ao lado do número; o quadrado de 28 px deixa caber "Campanha vigente" em 360 px */
+/* título sempre numa linha, com reticências quando a tela é estreita demais (abaixo de 360 px);
+   o kWh fica ao lado do número e só desce para a linha de baixo quando não cabe; o quadrado de 28 px deixa caber "Campanha vigente" em 360 px */
 .kc{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 8px 10px 10px;border-radius:14px;background:#F3F5F6}
 .kc-ico{width:28px;height:28px;flex:none;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(22,25,27,.06),inset 0 0 0 1px #E6E9EB;color:var(--c,#5B6168);display:grid;place-items:center;transition:background-color .15s ease,color .15s ease}
 .kc-ico svg{width:15px;height:15px}
 .kc-t{flex:1;min-width:0}
 .kc-r{display:block;font-size:12px;line-height:14px;font-weight:500;color:#5B6168;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kc-v{display:flex;align-items:baseline;column-gap:5px;margin-top:2px;white-space:nowrap}
+.kc-v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;margin-top:2px;white-space:nowrap}
 .kc-v>b{flex:none;font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.01em}
-.kc-v>span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:15px;color:#5B6168}
+.kc-v>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:15px;color:#5B6168}
 /* o card de status é um botão: filtra a lista pelo status; tocar de novo tira o filtro */
 button.kc{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease,transform .1s ease}
 button.kc:hover{background:#EBEEF0}
