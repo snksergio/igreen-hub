@@ -1,0 +1,10 @@
+{
+  "nome": "Mapa clientes Green",
+  "descricao": "Cards de resumo no Mapa de clientes do app Connect: ativos com a barra de validados e aguardando validação, mais devolutivas, reprovados, cancelados e campanha vigente, com quantidade e kWh.",
+  "tipo": "tarefa",
+  "atualizado": "2026-12-16",
+  "paginas": [
+    { "nome": "Mapa de clientes com os cards de resumo", "arquivo": "index.html" }
+  ],
+  "tags": ["licenciado", "connect", "conexão green", "cliente", "resumo", "kpi", "status", "kwh", "validação", "filtro"]
+}

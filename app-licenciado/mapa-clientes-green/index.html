@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de clientes · cards de resumo</title>
+<meta name="claude:search" content="Protótipo navegável de uma tela de app de celular: lista de clientes com cards de resumo no topo, busca, filtro e abas. Mostra o total de clientes ativos com uma barra dividida e mais quatro status em cards, cada um com quantidade e kWh. Dá para aplicar filtros de exemplo e rolar a lista, que recolhe os cards. Visual claro, verde, no estilo de um painel com números grandes.">
+<!-- dados de exemplo: todos os clientes e números são fictícios -->
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Outfit',system-ui,-apple-system,sans-serif;background:#E3E8E5;color:#16191B;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+svg{display:block}
+ul{list-style:none}
+
+.palco{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+
+/* ---------- painel do protótipo (fora do app) ---------- */
+.painel{width:300px;display:flex;flex-direction:column;gap:22px}
+.p-cab{display:flex;justify-content:space-between;gap:12px}
+.painel h1{font-size:20px;line-height:26px;font-weight:600}
+.painel .desc{margin-top:6px;font-size:14px;line-height:20px;color:#5B6168}
+.p-fechar{display:none}
+.p-grupo{display:flex;flex-direction:column;gap:8px}
+.p-grupo[hidden]{display:none}
+.p-rot{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6A7076}
+.p-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #DADFE2;text-align:left}
+.p-op .t{flex:1;min-width:0}
+.p-op b{display:block;font-size:14px;line-height:19px;font-weight:600}
+.p-op small{display:block;font-size:12px;line-height:16px;color:#6A7076}
+.p-op .ok{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C4CACE;flex:none;display:grid;place-items:center;color:#fff}
+.p-op .ok svg{width:12px;height:12px;display:none}
+.p-op.on{box-shadow:inset 0 0 0 1.5px #1E7A43}
+.p-par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-par .p-op.on b{color:#1E7A43}
+.p-op.on .ok{background:#1E7A43;box-shadow:none}
+.p-op.on .ok svg{display:block}
+.p-notas{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:19px;color:#5B6168}
+.p-notas li{position:relative;padding-left:14px}
+.p-notas li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:#A9B0B5}
+
+/* ---------- aparelho ---------- */
+.aparelho{position:relative;width:390px;height:min(844px,calc(100vh - 48px));min-height:640px;border-radius:46px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 11px #16191B,0 0 0 12px #3A3F44,0 40px 80px -20px rgba(0,0,0,.45);isolation:isolate}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 32px;background:#fff;font-size:15px;font-weight:600}
+.sb-i{display:flex;gap:6px;align-items:center}
+
+.topo{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 12px;background:#fff;position:relative;z-index:4}
+.voltar{width:40px;height:40px;border-radius:999px;box-shadow:inset 0 0 0 1px #E3E6E8;display:grid;place-items:center;flex:none}
+.topo h2{font-size:20px;line-height:28px;font-weight:600;white-space:nowrap}
+.total{margin-left:auto;padding:6px 12px;border-radius:999px;background:#EFF1F2;color:#5B6168;font-size:12px;line-height:16.8px;font-weight:500;white-space:nowrap}
+
+.tela{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#F2F3F4;scrollbar-width:none}
+.tela::-webkit-scrollbar{display:none}
+
+/* abas logo acima da lista, como no app de hoje */
+.abas{position:sticky;top:0;z-index:3;display:flex;gap:22px;padding:10px 16px 0;background:#fff;box-shadow:inset 0 -1px 0 #EFF1F2;overflow-x:auto;scrollbar-width:none;transition:box-shadow .2s}
+.abas.preso{box-shadow:inset 0 -1px 0 #EFF1F2,0 10px 16px -12px rgba(22,25,27,.28)}
+.abas::-webkit-scrollbar{display:none}
+@media (max-width:374px){.abas{gap:16px}}
+.aba{display:flex;align-items:center;gap:6px;padding:2px 0 9px;border-bottom:3px solid transparent;font-size:14px;line-height:20px;font-weight:500;color:#5B6168;white-space:nowrap}
+.aba .n{padding:1px 7px;border-radius:999px;background:#EFF1F2;font-size:12px;line-height:16.8px;font-weight:600;color:#5B6168;font-variant-numeric:tabular-nums}
+.aba.on{border-bottom-color:#1E7A43;color:#1E7A43;font-weight:600}
+.aba.on .n{background:#E7F5EC;color:#14743F}
+
+/* ---------- cards de resumo (o bloco novo) ---------- */
+.kpis{background:#fff;padding:4px 16px 8px;position:relative;z-index:1}
+.kpis-in{transform-origin:50% 0;will-change:opacity,transform}
+.k-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin-bottom:8px}
+.k-top[hidden]{display:none}
+.k-cap{font-size:13px;line-height:18px;font-weight:500;color:#5B6168;min-width:0}
+.k-cap b{font-weight:600;color:#16191B}
+.limpar{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;margin-right:-8px;border-radius:999px;color:#1E7A43;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+.limpar svg{width:14px;height:14px}
+.limpar[hidden]{display:none}
+.k-grid{transition:opacity .16s ease,transform .16s ease}
+.k-grid.troca{opacity:0;transform:translateY(6px)}
+.num{font-variant-numeric:tabular-nums}
+
+/* total dos ativos, barra e cards com rótulo colorido (a proposta 2, a escolhida) */
+.k2{padding:6px 0 8px}
+/* total e selo na mesma linha, com o selo no meio da altura do total */
+.k2-topo{display:flex;align-items:center;gap:12px}
+.k2-tot{flex:1;min-width:0}
+.k2-selo{flex:none;width:44px;height:44px;border-radius:50%;background:#E7F5EC;color:#1E7A43;display:grid;place-items:center}
+.k2-selo svg{width:21px;height:21px}
+.k2-cap{display:block;font-size:14px;line-height:20px;font-weight:500;color:#5B6168}
+.k2-num{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;margin-top:2px}
+.k2-num>b{font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.025em}
+.k2-num>span{font-size:15px;line-height:20px;font-weight:500;color:#5B6168;white-space:nowrap}
+/* barra em pílulas separadas, como no print */
+.k2-barra{display:flex;gap:4px;height:14px;margin-top:18px}
+.k2-barra i{display:block;min-width:14px;border-radius:99px}
+.k2-barra.vazia{border-radius:99px;background:#EFF1F2}
+.k2-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.k2-lr{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
+.k2-lr i{width:8px;height:8px;border-radius:50%;flex:none}
+.k2-lv{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;margin-top:3px;padding-left:14px}
+.k2-lv>b{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em}
+.k2-lv>span{font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
+.k2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.k2-grid:first-child{margin-top:0}
+/* fundo suave na cor do status (6%) e borda um tom acima; --c vem de cada card */
+.k2c{--c:#5B6168;min-width:0;padding:13px 12px 14px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #E6E8EB}
+@supports (background:color-mix(in srgb,red 10%,white)){
+  .k2c{background:color-mix(in srgb,var(--c) 6%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 11%,#fff)}
+}
+.k2c-r{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap}
+.k2c-r svg{width:15px;height:15px;flex:none}
+.k2c-v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:8px}
+.k2c-v>b{font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.01em}
+.k2c-v>span{font-size:13px;line-height:18px;font-weight:500;color:#5B6168;white-space:nowrap}
+
+/* ---------- busca ---------- */
+.buscar{position:sticky;top:0;z-index:2;display:flex;gap:10px;padding:12px 16px;background:#fff;transition:box-shadow .2s}
+.buscar.preso{box-shadow:0 10px 16px -12px rgba(22,25,27,.28)}
+.campo{flex:1;min-width:0;height:46px;border-radius:12px;background:#EFF1F2;display:flex;align-items:center;gap:9px;padding:0 14px;cursor:text}
+.campo:focus-within{box-shadow:inset 0 0 0 1.5px #1E7A43}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:14px;line-height:19.6px;color:#16191B}
+.campo input::placeholder{color:#5B6168}
+.campo input::-webkit-search-cancel-button{-webkit-appearance:none}
+.fbtn{position:relative;width:46px;height:46px;flex:none;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #E3E6E8;display:grid;place-items:center}
+.fbtn.on{box-shadow:inset 0 0 0 1.5px #1E7A43;background:#F3FAF5}
+.fbtn.on path{stroke:#1E7A43}
+.fbtn .qt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#1E7A43;color:#fff;font-size:11px;font-weight:600;line-height:16px;border:2px solid #fff;display:grid;place-items:center}
+.fbtn .qt[hidden]{display:none}
+
+/* ---------- lista (igual ao Figma) ---------- */
+.lista{display:flex;flex-direction:column;gap:12px;padding:14px 16px 24px}
+.card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.c-top{display:flex;gap:12px;align-items:flex-start}
+.c-id{flex:1;min-width:0}
+.c-nome{font-size:17px;line-height:23.8px;font-weight:600}
+.c-nome span{font-size:15px;line-height:21px;font-weight:400;color:#6A7076}
+.c-st{display:flex;flex-wrap:wrap;align-items:center;column-gap:7px;padding-top:4px;font-size:14px;line-height:19.6px;white-space:nowrap}
+.c-st i{width:7px;height:7px;border-radius:50%;flex:none}
+.c-st b{font-weight:600}
+.c-st span{color:#5B6168}
+.c-mais{width:44px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E6E8;display:grid;place-items:center;flex:none}
+.c-div{height:1px;background:#EFF1F2}
+.c-l{display:flex;align-items:center;gap:12px;font-size:14px;line-height:19.6px}
+.c-l .ic{width:32px;height:32px;border-radius:50%;background:#EFF1F2;display:grid;place-items:center;flex:none}
+.c-l .k{flex:1;min-width:0;color:#5B6168;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-l .v{font-weight:500;white-space:nowrap;text-align:right}
+.vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:36px 24px;background:#fff;border-radius:16px}
+.v-ic{width:56px;height:56px;border-radius:50%;background:#EFF1F2;color:#5B6168;display:grid;place-items:center;margin-bottom:6px}
+.v-ic svg{width:26px;height:26px}
+.vazio b{font-size:16px;line-height:22px;font-weight:600}
+.vazio p{font-size:14px;line-height:20px;color:#5B6168;max-width:260px}
+.v-btn{margin-top:10px;height:44px;padding:0 18px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E6E8;font-size:14px;font-weight:600;color:#1E7A43}
+
+.nav{flex:none;display:flex;padding:10px 6px 24px;background:#fff;box-shadow:inset 0 1px 0 #EFF1F2;position:relative;z-index:4}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;line-height:15.4px;color:#5B6168}
+.nav button.on{color:#1E7A43;font-weight:600}
+
+/* ---------- folha de filtros (só para testar) ---------- */
+.veu{position:absolute;inset:0;z-index:10;background:rgba(22,25,27,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.veu.on{opacity:1;pointer-events:auto}
+.folha{position:absolute;left:0;right:0;bottom:0;z-index:11;max-height:88%;display:flex;flex-direction:column;background:#fff;border-radius:24px 24px 0 0;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.folha.on{transform:none}
+.alca{width:40px;height:4px;border-radius:99px;background:#D5D9DC;margin:8px auto 0;flex:none}
+.f-cab{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 4px;flex:none}
+.f-cab h3{font-size:20px;line-height:28px;font-weight:600}
+.f-x{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #E3E6E8;display:grid;place-items:center}
+.f-x svg{width:18px;height:18px}
+.f-corpo{overflow-y:auto;padding:4px 20px 16px}
+.f-g h4{font-size:15px;line-height:21px;font-weight:600;margin:16px 0 10px}
+.f-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px #E3E6E8;background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip svg{width:16px;height:16px;display:none}
+.chip.on{box-shadow:inset 0 0 0 1.5px #1E7A43;color:#1E7A43}
+.chip.on svg{display:block}
+.f-pe{display:flex;gap:10px;padding:12px 20px 24px;box-shadow:inset 0 1px 0 #EFF1F2;flex:none}
+.f-pe button{height:48px;border-radius:12px;font-size:15px;font-weight:600}
+.f-limpar{flex:1;box-shadow:inset 0 0 0 1px #E3E6E8}
+.f-ver{flex:2;background:#1E7A43;color:#fff}
+
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:20;padding:12px 14px;border-radius:12px;background:#16191B;color:#fff;font-size:14px;line-height:20px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+.testar{display:none}
+
+/* ---------- tela estreita: o painel vira folha e abre por um botão ---------- */
+@media (max-width:879px){
+  .palco{flex-direction:column;gap:16px}
+  .aparelho{height:min(844px,calc(100vh - 104px))}
+  .painel{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:440px;z-index:50;width:auto;max-height:82vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:20px 20px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .painel.on{transform:none}
+  .p-fechar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #E3E6E8;flex:none}
+  .p-fechar svg{width:18px;height:18px}
+  .testar{display:flex;order:-1;flex:none;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;background:#16191B;color:#fff;font-size:13px;font-weight:500}
+  .testar b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+}
+/* ---------- celular: a página vira o app ---------- */
+@media (max-width:520px){
+  .palco{gap:0;height:100vh;height:100dvh;padding:0}
+  .aparelho{width:100%;flex:1;height:auto;min-height:0;border-radius:0;box-shadow:none}
+  .sb{display:none}
+  .topo{padding-top:16px}
+  .painel{max-width:none}
+  .testar{width:100%;height:36px;padding:0;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="palco">
+
+  <aside class="painel" id="painel" aria-label="Controles do protótipo">
+    <div class="p-cab">
+      <div>
+        <h1>Cards de resumo</h1>
+        <p class="desc">Mapa de clientes do app Connect, com os 7 status em cards menores acima da busca.</p>
+      </div>
+      <button class="p-fechar" id="pFechar" aria-label="Fechar"></button>
+    </div>
+    <div class="p-grupo">
+      <span class="p-rot">Testar com filtro</span>
+      <button class="p-op" data-cena="nenhum"><span class="t"><b>Sem filtro</b><small>Os 7 status</small></span><span class="ok"></span></button>
+      <button class="p-op" data-cena="cashback"><span class="t"><b>Tag: Cashback</b></span><span class="ok"></span></button>
+      <button class="p-op" data-cena="inad"><span class="t"><b>Financeiro: Inadimplentes</b></span><span class="ok"></span></button>
+      <button class="p-op" data-cena="devol"><span class="t"><b>Status: Devolutiva</b></span><span class="ok"></span></button>
+      <button class="p-op" data-cena="dois"><span class="t"><b>Dois filtros</b><small>Cashback + Inadimplentes</small></span><span class="ok"></span></button>
+    </div>
+    <ul class="p-notas">
+      <li>Role a lista: os cards saem e ficam só a busca e as abas.</li>
+      <li>Os números dos cards seguem a aba aberta.</li>
+      <li>A barra divide os ativos em validados e aguardando validação.</li>
+      <li>A folha de filtros é só para testar; no app fica a de hoje.</li>
+    </ul>
+  </aside>
+
+  <div class="aparelho" id="aparelho">
+    <div class="sb" aria-hidden="true">
+      <span>9:41</span>
+      <span class="sb-i">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#16191B"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#16191B"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#16191B"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#16191B"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 10.2 9a3.2 3.2 0 0 0-4.4 0z" fill="#16191B"/><path d="M3.3 6.6a6.8 6.8 0 0 1 9.4 0M.8 4a10.4 10.4 0 0 1 14.4 0" stroke="#16191B" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#16191B" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#16191B"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#16191B" opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <header class="topo">
+      <button class="voltar" aria-label="Voltar" data-ico="voltar"></button>
+      <h2>Conexão Green</h2>
+      <span class="total">301 clientes</span>
+    </header>
+
+    <main class="tela" id="tela">
+      <section class="kpis" id="kpis" aria-label="Resumo dos clientes">
+        <div class="kpis-in" id="kpisIn">
+          <div class="k-top" id="kTop" hidden>
+            <p class="k-cap" id="kCap"></p>
+            <button class="limpar" id="limpar" hidden><span id="limparIco"></span>Limpar</button>
+          </div>
+          <div class="k-grid" id="kGrid"></div>
+        </div>
+      </section>
+
+      <div class="buscar" id="buscar">
+        <label class="campo"><span data-ico="busca"></span><input id="q" type="search" placeholder="Pesquisar por nome ou código" autocomplete="off"></label>
+        <button class="fbtn" id="fbtn" aria-label="Filtrar clientes"><span data-ico="filtro"></span><span class="qt" id="fQt" hidden>1</span></button>
+      </div>
+
+      <nav class="abas" id="abas" role="tablist">
+        <button class="aba on" role="tab" data-aba="propria">Geração própria <span class="n" id="nPropria">278</span></button>
+        <button class="aba" role="tab" data-aba="indireta">Geração indireta <span class="n" id="nIndireta">23</span></button>
+      </nav>
+
+      <div class="lista" id="lista"></div>
+    </main>
+
+    <footer class="nav">
+      <button><span data-ico="nav-inicio"></span>Início</button>
+      <button class="on" aria-current="page"><span data-ico="nav-clientes"></span>Clientes</button>
+      <button><span data-ico="nav-conexoes"></span>Conexões</button>
+      <button><span data-ico="nav-rede"></span>Rede</button>
+      <button><span data-ico="nav-menu"></span>Menu</button>
+    </footer>
+
+    <div class="veu" id="veu"></div>
+    <div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="fTit">
+      <div class="alca"></div>
+      <div class="f-cab"><h3 id="fTit">Filtros</h3><button class="f-x" id="fX" aria-label="Fechar"></button></div>
+      <div class="f-corpo" id="fCorpo"></div>
+      <div class="f-pe"><button class="f-limpar" id="fLimpar">Limpar</button><button class="f-ver" id="fVer">Ver clientes</button></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <button class="testar" id="testar">Protótipo · <b>testar filtro</b></button>
+</div>
+
+<script>
+const ICO = {"busca":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M12 7.33333C12 9.91066 9.91066 12 7.33333 12C4.756 12 2.66667 9.91066 2.66667 7.33333C2.66667 4.756 4.756 2.66667 7.33333 2.66667C9.91066 2.66667 12 4.756 12 7.33333Z\" stroke-width=\"1.33333\" stroke-linecap=\"round\" stroke=\"#5B6168\"/> <path d=\"M13.3333 13.3333L11 11\" stroke-width=\"1.33333\" stroke-linecap=\"round\" stroke=\"#5B6168\"/> </g> </svg>","calendario":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3.75 3.125H11.25C11.9404 3.125 12.5 3.68464 12.5 4.375V11.25C12.5 11.9404 11.9404 12.5 11.25 12.5H3.75C3.05964 12.5 2.5 11.9404 2.5 11.25V4.375C2.5 3.68464 3.05964 3.125 3.75 3.125Z\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> <path d=\"M5 1.875V4.375M10 1.875V4.375M2.5 6.25H12.5\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","dolar":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M13.125 7.5C13.125 10.6066 10.6066 13.125 7.5 13.125C4.3934 13.125 1.875 10.6066 1.875 7.5C1.875 4.3934 4.3934 1.875 7.5 1.875C10.6066 1.875 13.125 4.3934 13.125 7.5Z\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> <path d=\"M9.25 5.75C8.9375 5.25 8.3125 5 7.5 5C6.5 5 5.75 5.5 5.75 6.25C5.75 7 6.5 7.3125 7.5 7.5C8.5 7.6875 9.25 8 9.25 8.75C9.25 9.5 8.5 10 7.5 10C6.6875 10 6.0625 9.75 5.75 9.25M7.5 4.0625V10.9375\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","filtro":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3 5.25H10.5M13.5 5.25H15M3 12.75H6M9 12.75H15\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"#16191B\"/> <path d=\"M13.5 5.25C13.5 6.07843 12.8284 6.75 12 6.75C11.1716 6.75 10.5 6.07843 10.5 5.25C10.5 4.42157 11.1716 3.75 12 3.75C12.8284 3.75 13.5 4.42157 13.5 5.25Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"#16191B\"/> <path d=\"M9 12.75C9 13.5784 8.32843 14.25 7.5 14.25C6.67157 14.25 6 13.5784 6 12.75C6 11.9216 6.67157 11.25 7.5 11.25C8.32843 11.25 9 11.9216 9 12.75Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"#16191B\"/> </g> </svg>","mais":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3.75 10.275C4.45416 10.275 5.025 9.70416 5.025 9C5.025 8.29584 4.45416 7.725 3.75 7.725C3.04584 7.725 2.475 8.29584 2.475 9C2.475 9.70416 3.04584 10.275 3.75 10.275Z\" fill=\"#16191B\"/> <path d=\"M9 10.275C9.70416 10.275 10.275 9.70416 10.275 9C10.275 8.29584 9.70416 7.725 9 7.725C8.29584 7.725 7.725 8.29584 7.725 9C7.725 9.70416 8.29584 10.275 9 10.275Z\" fill=\"#16191B\"/> <path d=\"M14.25 10.275C14.9542 10.275 15.525 9.70416 15.525 9C15.525 8.29584 14.9542 7.725 14.25 7.725C13.5458 7.725 12.975 8.29584 12.975 9C12.975 9.70416 13.5458 10.275 14.25 10.275Z\" fill=\"#16191B\"/> </g> </svg>","maleta":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3.125 4.375H11.875C12.5654 4.375 13.125 4.93464 13.125 5.625V11.25C13.125 11.9404 12.5654 12.5 11.875 12.5H3.125C2.43464 12.5 1.875 11.9404 1.875 11.25V5.625C1.875 4.93464 2.43464 4.375 3.125 4.375Z\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> <path d=\"M5.625 4.375V3.125H9.375V4.375\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","nav-clientes":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M7.33333 2.75H14.6667C16.6917 2.75 18.3333 4.39162 18.3333 6.41667V15.5833C18.3333 17.6084 16.6917 19.25 14.6667 19.25H7.33333C5.30829 19.25 3.66667 17.6084 3.66667 15.5833V6.41667C3.66667 4.39162 5.30829 2.75 7.33333 2.75Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#1E7A43\"/> <path d=\"M13.3833 9.16667C13.3833 10.4829 12.3163 11.55 11 11.55C9.68372 11.55 8.61667 10.4829 8.61667 9.16667C8.61667 7.85039 9.68372 6.78333 11 6.78333C12.3163 6.78333 13.3833 7.85039 13.3833 9.16667Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#1E7A43\"/> <path d=\"M7.33333 15.5833C7.33333 14.6109 7.71964 13.6782 8.40727 12.9906C9.09491 12.303 10.0275 11.9167 11 11.9167C11.9725 11.9167 12.9051 12.303 13.5927 12.9906C14.2804 13.6782 14.6667 14.6109 14.6667 15.5833\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#1E7A43\"/> </g> </svg>","nav-conexoes":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M8.25 3.66667H13.75C16.2813 3.66667 18.3333 5.71869 18.3333 8.25V13.75C18.3333 16.2813 16.2813 18.3333 13.75 18.3333H8.25C5.71869 18.3333 3.66667 16.2813 3.66667 13.75V8.25C3.66667 5.71869 5.71869 3.66667 8.25 3.66667Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> <path d=\"M11 7.79167V14.2083M7.79167 11H14.2083\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","nav-inicio":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3.66667 10.0833L11 3.66667L18.3333 10.0833V17.4167C18.3333 17.6598 18.2368 17.8929 18.0648 18.0648C17.8929 18.2368 17.6598 18.3333 17.4167 18.3333H13.75V12.8333H8.25V18.3333H4.58333C4.34022 18.3333 4.10706 18.2368 3.93515 18.0648C3.76324 17.8929 3.66667 17.6598 3.66667 17.4167V10.0833Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","nav-menu":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M3.66667 6.41667H18.3333M3.66667 11H18.3333M3.66667 15.5833H18.3333\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke=\"#5B6168\"/> </g> </svg>","nav-rede":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M19.25 11C19.25 15.5563 15.5563 19.25 11 19.25C6.44365 19.25 2.75 15.5563 2.75 11C2.75 6.44365 6.44365 2.75 11 2.75C15.5563 2.75 19.25 6.44365 19.25 11Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> <path d=\"M2.75 11H19.25M11 2.75C12.9399 5.0614 14.0032 7.98245 14.0032 11C14.0032 14.0176 12.9399 16.9386 11 19.25C9.06015 16.9386 7.99682 14.0176 7.99682 11C7.99682 7.98245 9.06015 5.0614 11 2.75Z\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","raio":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M8.125 1.25L3.125 8.75H6.875L6.25 13.75L11.25 6.25H7.5L8.125 1.25Z\" stroke-width=\"1.1875\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#5B6168\"/> </g> </svg>","voltar":"<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <g> <path d=\"M11.25 13.5L6.75 9L11.25 4.5\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#16191B\"/> </g> </svg>"};
+const S = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const L = {
+  ativo: S('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>'),
+  valid: S('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
+  raio: S('<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'),
+  espera: S('<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>'),
+  devol: S('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
+  reprov: S('<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>'),
+  cancel: S('<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>'),
+  camp: S('<path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'),
+  tag: S('<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>'),
+  fin: S('<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'),
+  st: S('<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/>'),
+  varios: S('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  x: S('<path d="M18 6 6 18M6 6l12 12"/>'),
+  ok: S('<path d="M20 6 9 17l-5-5"/>'),
+  vazio: S('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8.5 8.5l5 5M13.5 8.5l-5 5"/>'),
+};
+
+// ícones preenchidos da proposta 2 (o print usa ícones cheios, não de linha); o recorte branco fica sobre o card branco
+const F = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const B = 'stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const LF = {
+  ativo: F(`<circle cx="9" cy="7" r="4"/><path d="M2 20a7 7 0 0 1 14 0v1H2z"/><path d="m16 11 2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`),
+  devol: F(`<circle cx="12" cy="12" r="10"/><path d="M10.5 7.5 7 11l3.5 3.5" ${B}/><path d="M7.5 11h6a3 3 0 0 1 0 6H12" ${B}/>`),
+  reprov: F(`<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6" ${B}/>`),
+  cancel: F(`<circle cx="12" cy="12" r="10"/><path d="m8 16 8-8" ${B}/>`),
+  camp: F(`<path d="M3 10.2a1 1 0 0 1 .74-.97l16-4.4A1 1 0 0 1 21 5.8v12.4a1 1 0 0 1-1.26.97l-16-4.4A1 1 0 0 1 3 13.8z"/><path d="M7.5 15.5v1.3a3 3 0 0 0 5.5 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
+  tag: F(`<path d="M2 4a2 2 0 0 1 2-2h7.17a2 2 0 0 1 1.42.59l8.7 8.7a2.43 2.43 0 0 1 0 3.42l-6.58 6.58a2.43 2.43 0 0 1-3.42 0l-8.7-8.7A2 2 0 0 1 2 11.17z"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff"/>`),
+  fin: F(`<path d="M4 4h13a1 1 0 0 1 1 1v2H5a.75.75 0 0 0 0 1.5h15a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><circle cx="16.5" cy="14.5" r="1.6" fill="#fff"/>`),
+  st: F(`<path d="M5 3.4a1 1 0 0 1 .4-.8A6 6 0 0 1 9 1.5c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 21 3.5v10a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-8-2a6 6 0 0 0-4 1.5z"/><path d="M5 22V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
+  varios: F(`<circle cx="9" cy="7" r="4"/><path d="M2 20a7 7 0 0 1 14 0v1H2z"/><circle cx="17.5" cy="8" r="3" opacity=".5"/><path d="M17.5 13a5.5 5.5 0 0 1 4.5 5.4V21h-4v-1a8.4 8.4 0 0 0-2.3-5.8 5.4 5.4 0 0 1 1.8-1.2z" opacity=".5"/>`),
+  raio: F(`<path d="M13 2 3 14h9l-1 8 10-12h-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`),
+};
+
+// ---------- filtros do app (Tags, Financeiro, Status) ----------
+const GRUPOS = [
+  { id: 'tag', nome: 'Tags', ico: 'tag', ops: [['cashback', 'Cashback', 'verde'], ['boleto', 'Boleto único', 'azul'], ['rateio', 'Rateio', 'cinza']] },
+  { id: 'fin', nome: 'Financeiro', ico: 'fin', ops: [['adimplente', 'Adimplentes', 'verde'], ['inadimplente', 'Inadimplentes', 'vermelho']] },
+  { id: 'st', nome: 'Status', ico: 'st', ops: [['ativo', 'Ativo', 'verde'], ['andamento', 'Em andamento', 'azul'], ['assinatura', 'Aguardando assinatura', 'ambar'], ['devolutiva', 'Devolutiva', 'vermelho']] },
+];
+const OP = {};
+GRUPOS.forEach(g => g.ops.forEach(([id, nome, cor]) => { OP[id] = { id, nome, cor, g: g.id, ico: g.ico }; }));
+const casa = (g, c, v) => g === 'tag' ? c.tags.includes(v) : g === 'fin' ? c.fin === v : c.st === v;
+const SEM = () => ({ tag: null, fin: null, st: null });
+const CENAS = { nenhum: {}, cashback: { tag: 'cashback' }, inad: { fin: 'inadimplente' }, devol: { st: 'devolutiva' }, dois: { tag: 'cashback', fin: 'inadimplente' } };
+
+// ---------- clientes fictícios (sempre os mesmos) ----------
+let semente = 20261214;
+const r = () => (semente = semente * 16807 % 2147483647) / 2147483647;
+const pega = a => a[Math.floor(r() * a.length)];
+const NOMES = ['Neusa', 'Rafael', 'Bianca', 'Marcos', 'Juliana', 'Tiago', 'Patrícia', 'Diego', 'Larissa', 'Fábio', 'Camila', 'Rogério', 'Aline', 'Vanessa', 'Eduardo', 'Priscila', 'Gustavo', 'Renata', 'Leandro', 'Simone', 'Wagner', 'Débora', 'Otávio', 'Helena', 'Caio', 'Mirela', 'Hugo', 'Lúcia', 'André', 'Tânia', 'Paulo', 'Cíntia', 'Murilo', 'Elaine'];
+const SOBRE = ['Reis', 'Andrade', 'Moura', 'Teixeira', 'Campos', 'Pires', 'Barros', 'Lacerda', 'Fontes', 'Nogueira', 'Prado', 'Rezende', 'Tavares', 'Vilela', 'Amaral', 'Brandão', 'Coelho', 'Duarte', 'Freitas', 'Macedo', 'Peixoto', 'Queiroz', 'Rocha', 'Siqueira'];
+const REG = ['MG Comerc', 'MG Comerc', 'MG Comerc', 'MG iGreen', 'GO Comerc', 'SP Comerc'];
+const ST = { ativo: ['Ativo', '#1E7A43'], andamento: ['Em andamento', '#1565C0'], assinatura: ['Aguardando assinatura', '#9A5B00'], devolutiva: ['Devolutiva', '#C62828'], cancelado: ['Cancelado', '#5B6168'], reprovado: ['Reprovado', '#AD1457'] };
+const INI = new Date(2024, 0, 1).getTime(), FIM = new Date(2026, 11, 10).getTime();
+const CAMPANHA = new Date(2026, 9, 1).getTime(); // de exemplo: cadastros a partir de 01/10/2026 contam na campanha
+function novo(aba) {
+  const x = r();
+  // a faixa dos ativos não muda, então ativos e validados ficam iguais aos da versão anterior
+  const st = x < .76 ? 'ativo' : x < .83 ? 'andamento' : x < .875 ? 'assinatura' : x < .93 ? 'devolutiva' : x < .965 ? 'cancelado' : 'reprovado';
+  const nome = pega(NOMES) + ' ' + pega(SOBRE) + (r() < .3 ? ' ' + pega(SOBRE) : '');
+  const tags = [];
+  if (r() < .24) tags.push('cashback');
+  if (r() < .34) tags.push('boleto'); else if (r() < .1) tags.push('rateio');
+  const fin = st === 'ativo' ? (r() < .14 ? 'inadimplente' : 'adimplente') : null;
+  const dia = INI + r() * (FIM - INI), cad = new Date(dia).toLocaleDateString('pt-BR');
+  const resid = r() < .6 ? 'R$0,00 (0%)' : 'R$' + (2 + r() * 38).toFixed(2).replace('.', ',') + ' (' + (1 + Math.floor(r() * 4)) + '%)';
+  return {
+    nome, cod: 200000 + Math.floor(r() * 60000), st, reg: pega(REG), kwh: Math.round(140 + Math.pow(r(), 2.2) * 1500),
+    lic: aba === 'propria' ? 'Carla (58120)' : pega(['Bianca (60418)', 'Rafael (61207)', 'Otávio (59930)']),
+    cad, resid, tags, fin, val: st === 'ativo' && r() < .66, /* cerca de um terço dos ativos aguarda validação */ camp: dia >= CAMPANHA,
+  };
+}
+const DADOS = { propria: [], indireta: [] };
+for (let i = 0; i < 278; i++) DADOS.propria.push(novo('propria'));
+for (let i = 0; i < 23; i++) DADOS.indireta.push(novo('indireta'));
+// os dois primeiros cards são os do Figma
+Object.assign(DADOS.propria[0], { nome: 'Helena Prado Moura', cod: 215140, st: 'ativo', reg: 'MG Comerc', kwh: 184, cad: '19/10/2024', resid: 'R$0,00 (0%)', fin: 'adimplente', val: true, camp: false });
+Object.assign(DADOS.propria[1], { nome: 'Marcos Teixeira', cod: 218344, st: 'andamento', reg: 'MG Comerc', kwh: 184, fin: null, val: false });
+
+// ---------- estado ----------
+const E = { aba: 'propria', f: SEM(), busca: '' };
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('pt-BR');
+const soma = l => l.reduce((a, c) => a + c.kwh, 0);
+const ligados = (f = E.f) => GRUPOS.map(g => f[g.id]).filter(Boolean);
+const filtra = (l, f = E.f) => l.filter(c => GRUPOS.every(g => !f[g.id] || casa(g.id, c, f[g.id])));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- cards de resumo ----------
+const valAnt = {};
+let modoAnt = null;
+// cor do texto e do ícone de cada status (contraste acima de 4,5:1 no branco e no cinza do card)
+const COR = { verde: '#1E7A43', azul: '#1565C0', ambar: '#9A5B00', vermelho: '#C62828', rosa: '#AD1457', cinza: '#3F4549', roxo: '#6A3FB5' };
+// os 7 status que o Calebe pediu; ativos = validados + aguardando validação
+const STATUS = [
+  { k: 'a', rot: 'Ativos', cor: 'verde', ico: 'ativo', f: c => c.st === 'ativo' },
+  { k: 'v', rot: 'Validados', cor: 'verde', ico: 'valid', f: c => c.st === 'ativo' && c.val },
+  { k: 'w', rot: 'Aguardando validação', cor: 'ambar', ico: 'espera', f: c => c.st === 'ativo' && !c.val },
+  { k: 'd', rot: 'Devolutivas', cor: 'vermelho', ico: 'devol', f: c => c.st === 'devolutiva' },
+  { k: 'r', rot: 'Reprovados', cor: 'rosa', ico: 'reprov', f: c => c.st === 'reprovado' },
+  { k: 'c', rot: 'Cancelados', cor: 'cinza', ico: 'cancel', f: c => c.st === 'cancelado' },
+  { k: 'p', rot: 'Campanha vigente', cor: 'roxo', ico: 'camp', f: c => c.camp },
+];
+const BARRA = { v: '#1E7A43', w: '#F57C00' }; // validados no verde do app; aguardando num laranja vivo (não mostarda)
+const conta = (k, n) => `<b class="num" data-k="${k}" data-v="${n}">${fmt(valAnt[k] ?? 0)}</b>`;
+const kwh = (k, n) => `<span class="num"><span data-k="${k}" data-v="${n}">${fmt(valAnt[k] ?? 0)}</span> kWh</span>`;
+// card com fundo suave na cor do status, rótulo colorido com ícone preenchido
+const card2 = (s, valor) => `<div class="k2c" style="--c:${COR[s.cor]}"><span class="k2c-r" style="color:${COR[s.cor]}">${LF[s.ico] || L[s.ico]}${s.rot}</span><span class="k2c-v">${valor}</span></div>`;
+function montaKpis() {
+  const base = DADOS[E.aba];
+  const fs = ligados();
+  if (!fs.length) {
+    const g = {};
+    STATUS.forEach(s => { g[s.k] = base.filter(s.f); });
+    const valor = s => conta(s.k, g[s.k].length) + kwh(s.k + 'k', soma(g[s.k]));
+    const [a, v, w, ...resto] = STATUS;
+    const seg = s => g[s.k].length ? `<i style="flex:${g[s.k].length} 1 0;background:${BARRA[s.k]}"></i>` : '';
+    const leg = s => `<div><span class="k2-lr"><i style="background:${BARRA[s.k]}"></i>${s.rot}</span><span class="k2-lv">${valor(s)}</span></div>`;
+    return {
+      modo: 'p2', limpar: false,
+      grid: `<div class="k2"><div class="k2-head"><div class="k2-topo"><div class="k2-tot">` +
+        `<span class="k2-cap">Clientes ativos</span><div class="k2-num">${valor(a)}</div></div>` +
+        `<span class="k2-selo" aria-hidden="true">${LF.ativo}</span></div>` +
+        `<div class="k2-barra${g.a.length ? '' : ' vazia'}" role="img" aria-label="${fmt(g.v.length)} validados e ${fmt(g.w.length)} aguardando validação">${seg(v)}${seg(w)}</div>` +
+        `<div class="k2-leg">${leg(v)}${leg(w)}</div></div>` +
+        `<div class="k2-grid">${resto.map(s => card2(s, valor(s))).join('')}</div></div>`,
+    };
+  }
+  const l = filtra(base);
+  const um = fs.length === 1 ? OP[fs[0]] : null;
+  const cli = { rot: 'Clientes', cor: um ? um.cor : 'verde', ico: um ? um.ico : 'varios' };
+  const con = { rot: 'Consumo', cor: 'ambar', ico: 'raio' };
+  const vc = conta('fc', l.length), vk = conta('fk', soma(l)) + '<span>kWh</span>';
+  return {
+    modo: 'f', cap: `Filtrado por <b>${fs.map(id => OP[id].nome).join(' + ')}</b>`, limpar: true,
+    grid: `<div class="k2-grid">${card2(cli, vc)}${card2(con, vk)}</div>`,
+  };
+}
+function contar() {
+  document.querySelectorAll('#kGrid [data-k]').forEach(el => {
+    const k = el.dataset.k, ate = +el.dataset.v, de = valAnt[k] ?? 0;
+    valAnt[k] = ate;
+    if (reduz || de === ate) { el.textContent = fmt(ate); return; }
+    const t0 = performance.now(), d = 520;
+    const passo = t => {
+      const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(de + (ate - de) * e));
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  });
+}
+function renderKpis() {
+  const k = montaKpis();
+  $('kCap').innerHTML = k.cap || '';
+  $('kTop').hidden = !k.limpar;
+  $('limpar').hidden = !k.limpar;
+  const g = $('kGrid');
+  const aplica = () => { g.innerHTML = k.grid; contar(); };
+  if (modoAnt && modoAnt !== k.modo && !reduz) {
+    g.classList.add('troca');
+    setTimeout(() => { aplica(); g.classList.remove('troca'); }, 160);
+  } else aplica();
+  modoAnt = k.modo;
+}
+
+// ---------- lista ----------
+const linha = (ic, k, v) => `<div class="c-l"><span class="ic">${ICO[ic]}</span><span class="k">${k}</span><span class="v">${v}</span></div>`;
+function card(c) {
+  const [rot, cor] = ST[c.st];
+  return `<article class="card"><div class="c-top"><div class="c-id"><p class="c-nome">${c.nome} <span>(${c.cod})</span></p>` +
+    `<div class="c-st"><i style="background:${cor}"></i><b style="color:${cor}">${rot}</b><span>${c.reg}</span></div></div>` +
+    `<button class="c-mais" data-acao aria-label="Ações de ${c.nome}">${ICO.mais}</button></div><div class="c-div"></div>` +
+    linha('raio', 'Consumo contratado:', fmt(c.kwh) + ' kWh') + linha('maleta', 'Licenciado:', c.lic) +
+    linha('calendario', 'Cadastro:', c.cad) + linha('dolar', 'Residual GP:', c.resid) + `</article>`;
+}
+function renderLista() {
+  let l = filtra(DADOS[E.aba]);
+  const q = norm(E.busca.trim());
+  if (q) l = l.filter(c => norm(c.nome).includes(q) || String(c.cod).includes(q));
+  $('lista').innerHTML = l.length ? l.map(card).join('') :
+    `<div class="vazio"><span class="v-ic">${L.vazio}</span><b>${q ? 'Nenhum cliente encontrado' : 'Nenhum cliente com esse filtro'}</b>` +
+    `<p>${q ? 'Confira o nome ou o código digitado.' : 'Troque ou limpe o filtro para ver outros clientes.'}</p>` +
+    (q ? '' : '<button class="v-btn" data-limpar>Limpar filtro</button>') + `</div>`;
+}
+
+// ---------- o resto da tela ----------
+function renderAbas() {
+  document.querySelectorAll('.aba').forEach(b => { const on = b.dataset.aba === E.aba; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $('nPropria').textContent = fmt(filtra(DADOS.propria).length);
+  $('nIndireta').textContent = fmt(filtra(DADOS.indireta).length);
+}
+function renderFiltroBtn() {
+  const n = ligados().length;
+  $('fbtn').classList.toggle('on', n > 0);
+  $('fQt').hidden = !n;
+  $('fQt').textContent = n;
+}
+function cenaAtual() {
+  for (const [id, f] of Object.entries(CENAS)) {
+    const alvo = Object.assign(SEM(), f);
+    if (GRUPOS.every(g => alvo[g.id] === E.f[g.id])) return id;
+  }
+  return null;
+}
+function renderPainel() {
+  const cena = cenaAtual();
+  document.querySelectorAll('[data-cena]').forEach(b => b.classList.toggle('on', b.dataset.cena === cena));
+}
+function salvaHash() {
+  const fs = ligados();
+  // link simples: sem filtro fica sem #; com filtro, #inadimplente ou #cashback-inadimplente
+  history.replaceState(null, '', fs.length ? '#' + fs.join('-') : location.pathname + location.search);
+}
+function leHash() {
+  // links antigos (#proposta2-cashback, #op2) continuam abrindo: o que não é filtro é ignorado
+  location.hash.slice(1).split(/[-/+]/).forEach(id => { if (OP[id]) E.f[OP[id].g] = id; });
+}
+function renderTudo() {
+  renderAbas(); renderKpis(); renderLista(); renderFiltroBtn(); renderPainel(); salvaHash();
+}
+// a busca prende no topo e as abas prendem logo abaixo dela
+function ajusta() {
+  const bh = $('buscar').offsetHeight;
+  $('abas').style.top = bh + 'px';
+  $('lista').style.minHeight = Math.max(0, $('tela').clientHeight - bh - $('abas').offsetHeight) + 'px';
+}
+// rolagem: a tela inteira rola; os cards de resumo somem e ficam presas só a busca e as abas
+function rolou() {
+  const y = $('tela').scrollTop, h = $('kpis').offsetHeight;
+  const p = Math.max(0, Math.min(1, y / h));
+  const ki = $('kpisIn');
+  ki.style.opacity = Math.max(0, 1 - p * 1.15).toFixed(3);
+  ki.style.transform = `translateY(${(p * h * .3).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`;
+  $('abas').classList.toggle('preso', y >= h - 1);
+}
+const topo = () => $('tela').scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
+
+// ---------- folha de filtros ----------
+let rasc = SEM();
+function desenhaFolha() {
+  $('fCorpo').innerHTML = GRUPOS.map(g => `<div class="f-g"><h4>${g.nome}</h4><div class="f-chips">` +
+    g.ops.map(([id, nome]) => `<button class="chip ${rasc[g.id] === id ? 'on' : ''}" data-g="${g.id}" data-op="${id}" aria-pressed="${rasc[g.id] === id}">${L.ok}${nome}</button>`).join('') +
+    `</div></div>`).join('');
+  const n = filtra(DADOS[E.aba], rasc).length;
+  $('fVer').textContent = `Ver ${fmt(n)} ${n === 1 ? 'cliente' : 'clientes'}`;
+}
+function abreFolha() { rasc = Object.assign({}, E.f); desenhaFolha(); $('veu').classList.add('on'); $('folha').classList.add('on'); }
+function fechaFolha() { $('veu').classList.remove('on'); $('folha').classList.remove('on'); }
+
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.aba) { E.aba = t.dataset.aba; renderTudo(); }
+  else if (t.id === 'fbtn') abreFolha();
+  else if (t.id === 'fX') fechaFolha();
+  else if (t.dataset.op) { rasc[t.dataset.g] = rasc[t.dataset.g] === t.dataset.op ? null : t.dataset.op; desenhaFolha(); }
+  else if (t.id === 'fLimpar') { rasc = SEM(); desenhaFolha(); }
+  else if (t.id === 'fVer') { E.f = Object.assign({}, rasc); fechaFolha(); topo(); renderTudo(); }
+  else if (t.id === 'limpar' || t.hasAttribute('data-limpar')) { E.f = SEM(); topo(); renderTudo(); }
+  else if (t.dataset.cena) { E.f = Object.assign(SEM(), CENAS[t.dataset.cena]); fechaFolha(); topo(); renderTudo(); $('painel').classList.remove('on'); }
+  else if (t.hasAttribute('data-acao')) toast('As ações do cliente não mudam nesta tarefa.');
+  else if (t.id === 'testar') $('painel').classList.add('on');
+  else if (t.id === 'pFechar') $('painel').classList.remove('on');
+});
+$('veu').addEventListener('click', fechaFolha);
+$('q').addEventListener('input', e => { E.busca = e.target.value; renderLista(); });
+$('tela').addEventListener('scroll', rolou, { passive: true });
+addEventListener('resize', () => { ajusta(); rolou(); });
+addEventListener('hashchange', () => { E.f = SEM(); leHash(); $('tela').scrollTop = 0; renderTudo(); ajusta(); rolou(); });
+
+document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = ICO[el.dataset.ico] || ''; });
+$('fX').innerHTML = L.x; $('pFechar').innerHTML = L.x; $('limparIco').innerHTML = L.x;
+document.querySelectorAll('.p-op .ok').forEach(el => { el.innerHTML = L.ok; });
+leHash();
+renderTudo();
+ajusta();
+rolou();
+</script>
+</body>
+</html>
