@@ -79,10 +79,20 @@ Para publicar, siga a seção 5 do ORQUESTRADOR.md, "Alterar um projeto que já 
 4. refaça os prints se a tela mudou;
 5. valide e publique.
 
+## Versão 2: o canvas (17/12/2026)
+
+O protótipo refeito como canvas, no padrão atual do app: nova home, checkout padrão, Retorno iGreen, Meu cashback, iGreen Club e as telas internas. São duas abas: `../cashback-fluxos.html` (Cashback) e `../home-contas-pagamento.html` (Home, contas e pagamento). Cada linha é um fluxo, com as telas em ordem.
+
+- Gerado fora do hub, pelo construtor `cashback-canvas` da pasta de trabalho do Sergio (`node construir.mjs --hub`). Não edite os dois arquivos à mão: gere de novo e copie.
+- A cópia do hub deixa de fora as notas de pontos a confirmar com as áreas. Elas ficam só no canvas local.
+- Valores, nomes, telefones e CNPJ seguem fictícios, como no protótipo.
+- Os prints da vitrine são da v2 (`hub/prints-hub.mjs` do construtor). A v1 continua aberta em `../prototipo/prototipo-cashback.html` e na apresentação.
+
 ## Onde está cada coisa
 
 | O quê | Onde |
 |---|---|
+| Canvas (v2) | [../cashback-fluxos.html](../cashback-fluxos.html) e [../home-contas-pagamento.html](../home-contas-pagamento.html) · no hub: https://igreen-hub.pages.dev/super-app/cashback/cashback-fluxos |
 | Apresentação | [../index.html](../index.html) · no hub: https://igreen-hub.pages.dev/super-app/cashback/ |
 | Protótipo | [../prototipo/prototipo-cashback.html](../prototipo/prototipo-cashback.html) · no hub: https://igreen-hub.pages.dev/super-app/cashback/prototipo/prototipo-cashback.html |
 | Investigação: pergunta real, certezas e dúvidas, métodos e achados | [2026-10-16-pagamento-universal/README.md](2026-10-16-pagamento-universal/README.md) |

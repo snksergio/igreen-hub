@@ -1,10 +1,18 @@
 {
   "nome": "Cashback",
-  "descricao": "Proposta de UX para pagar com cashback no app do cliente: a apresentação, do problema à solução, e um protótipo navegável com 32 fluxos.",
+  "descricao": "Proposta de UX do cashback no app. Versão nova em canvas: Retorno iGreen, Meu cashback, iGreen Club e pagamento. Também a apresentação para os heads e o protótipo com 32 fluxos.",
   "tipo": "proposta",
-  "atualizado": "2026-11-10",
+  "atualizado": "2026-12-17",
   "repo": "https://github.com/snksergio/igreen-cashback-prototipo",
   "paginas": [
+    {
+      "nome": "Canvas · Cashback",
+      "arquivo": "cashback-fluxos.html"
+    },
+    {
+      "nome": "Canvas · Home, contas e pagamento",
+      "arquivo": "home-contas-pagamento.html"
+    },
     {
       "nome": "Apresentação para os heads",
       "arquivo": "index.html"
@@ -14,12 +22,27 @@
       "arquivo": "prototipo/prototipo-cashback.html"
     }
   ],
+  "versoes": [
+    {
+      "nome": "v2 · canvas no padrão do app",
+      "arquivo": "cashback-fluxos.html",
+      "data": "2026-12-17"
+    },
+    {
+      "nome": "v1 · protótipo com 32 fluxos",
+      "arquivo": "prototipo/prototipo-cashback.html",
+      "data": "2026-11-10"
+    }
+  ],
   "tags": [
     "cashback",
     "pagamento",
     "saldo",
     "fatura",
     "retorno igreen",
-    "pagamento universal"
+    "pagamento universal",
+    "resgate",
+    "club",
+    "extrato"
   ]
 }
