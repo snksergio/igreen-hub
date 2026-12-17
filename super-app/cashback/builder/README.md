@@ -87,6 +87,11 @@ O protótipo refeito como canvas, no padrão atual do app: nova home, checkout p
 - A cópia do hub deixa de fora as notas de pontos a confirmar com as áreas. Elas ficam só no canvas local.
 - Valores, nomes, telefones e CNPJ seguem fictícios, como no protótipo.
 - Os prints da vitrine são da v2 (`hub/prints-hub.mjs` do construtor). A v1 continua aberta em `../prototipo/prototipo-cashback.html` e na apresentação.
+- Rodada 6 (17/12/2026), na mesma v2:
+  - Os sheets de escolha mostram as opções num card. Antes de mexer no dinheiro (resgate, Club e troca de pontos) vem a tela "Confira", no modelo do checkout padrão.
+  - O comprovante do Pix e o detalhe de cada movimentação usam o ticket do checkout, com a 2ª via no topo.
+  - O Extrato ganhou busca, filtro e tags de origem. As Indicações mostram o status de cada pessoa e o link de indicação como cupom.
+  - O "Mais" virou uma grade, e Cashback passou a ser a primeira aba do Retorno.
 
 ## Onde está cada coisa
 
