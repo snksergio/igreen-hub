@@ -1,0 +1,37 @@
+{
+  "nome": "Simulador do plano de carreira",
+  "descricao": "Rascunho do plano de carreira do licenciado em 13 etapas curtas: ganhos, PRO, níveis, time, Conexões, relógios e licença, com um simulador da próxima meta e da recorrência de cada nível.",
+  "tipo": "prototipo",
+  "status": "rascunho",
+  "atualizado": "2026-12-17",
+  "paginas": [
+    {
+      "nome": "Passo a passo",
+      "arquivo": "index.html"
+    },
+    {
+      "nome": "Visão geral",
+      "arquivo": "index.html#visao"
+    },
+    {
+      "nome": "Níveis",
+      "arquivo": "index.html#niveis"
+    },
+    {
+      "nome": "Minha meta",
+      "arquivo": "index.html#meta-exemplo"
+    }
+  ],
+  "tags": [
+    "licenciado",
+    "plano de carreira",
+    "graduação",
+    "nível",
+    "recorrência",
+    "pro",
+    "green points",
+    "simulador",
+    "tutorial",
+    "gamificação"
+  ]
+}
