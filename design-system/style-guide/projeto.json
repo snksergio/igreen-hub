@@ -1,32 +1,44 @@
 {
   "nome": "Style Guide da marca",
-  "descricao": "Guia de estilo da iGreen, versão 0.9: logo, cor, tipografia, fotografia, a Sol, vidro e luz, componentes, app, redes, sites e tokens. Proposta para validação.",
+  "descricao": "Guia de estilo da iGreen. A V2 segue o manual Brand Identity 2026: logo, cor, Montserrat, a Sol, fotografia, tom de voz para cliente e licenciado, as sete linhas e o Club. A V1 continua no ar.",
   "tipo": "documentacao",
-  "atualizado": "2026-12-09",
+  "atualizado": "2026-12-17",
   "paginas": [
     {
-      "nome": "Guia completo",
+      "nome": "Guia completo · V2",
+      "arquivo": "v2.html"
+    },
+    {
+      "nome": "Arquitetura das sete linhas",
+      "arquivo": "v2.html#b03"
+    },
+    {
+      "nome": "Tom de voz e copy",
+      "arquivo": "v2.html#btom"
+    },
+    {
+      "nome": "Linhas de comunicação",
+      "arquivo": "v2.html#b18"
+    },
+    {
+      "nome": "Club · desdobramentos",
+      "arquivo": "v2.html#bclub"
+    },
+    {
+      "nome": "Guia completo · V1",
       "arquivo": "index.html"
+    }
+  ],
+  "versoes": [
+    {
+      "nome": "V2 · manual 2026, em revisão",
+      "arquivo": "v2.html",
+      "data": "2026-12-17"
     },
     {
-      "nome": "Logo",
-      "arquivo": "index.html#b04"
-    },
-    {
-      "nome": "Cor",
-      "arquivo": "index.html#b07"
-    },
-    {
-      "nome": "Tipografia",
-      "arquivo": "index.html#b10"
-    },
-    {
-      "nome": "Componentes",
-      "arquivo": "index.html#b14"
-    },
-    {
-      "nome": "Tokens",
-      "arquivo": "index.html#b19"
+      "nome": "V1 · versão 0.9",
+      "arquivo": "index.html",
+      "data": "2026-12-09"
     }
   ],
   "tags": [
@@ -39,6 +51,11 @@
     "mascote",
     "componente",
     "token",
-    "rede social"
+    "rede social",
+    "tom de voz",
+    "licenciado",
+    "linha de comunicação",
+    "club",
+    "pictograma"
   ]
 }
