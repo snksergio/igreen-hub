@@ -3680,6 +3680,24 @@ html.f20-navoff .fnav{opacity:0;pointer-events:none;transform:translateX(-50%) t
 .th-e .o16-tabs .on,.th-v .o16-tabs .on{color:var(--fb)}
 .th-v .o16-ban .cta{background:#fff;color:var(--grafite-990)}
 
+/* celular (17/12): [03] setas embaixo das imagens e a próxima aparecendo; [13] abas presas no scroll; [19] cards mais baixos */
+@media (max-width:720px){
+  .v2g{display:flex;flex-direction:column}
+  .v2g-h{display:contents}
+  .v2g-set{order:2;align-self:stretch}
+  .v2g-set figure{max-width:84%}
+  .v2g-set img{width:100%}
+  .v2g-nav{display:flex;order:3;margin-top:14px}
+  .v2g-more{order:4;align-self:flex-start}
+  .v2t2 .v2t2-tabs{position:sticky;top:10px;z-index:6;background:rgba(14,16,15,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+@media (max-width:520px){
+  .o17-cards{row-gap:60px;margin-top:80px}
+  .o17-k{min-height:0;padding:18px 20px 20px}
+  .o17-k .tag{margin-bottom:0}
+  .o17-k h3{margin-top:18px;font-size:23px}
+  .o17-k .ob{width:112px;height:112px;top:-46px;right:-8px}
+}
 </style>
 </head>
 <body>
@@ -6456,6 +6474,24 @@ if (tb) applyT('cinza');
 
 /* largura da barra de rolagem, para o carrossel da Arquitetura ir de ponta a ponta sem vazar */
 (() => { const de = document.documentElement; const f = () => de.style.setProperty('--sbw', (innerWidth - de.clientWidth) + 'px'); f(); addEventListener('resize', f); })();
+/* celular: tocar num card da Arquitetura leva às imagens; trocar de aba no Tom de voz volta ao começo do painel */
+(() => {
+  const mq = matchMedia('(max-width:720px)');
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const arq = document.getElementById('b03');
+  const gal = arq && arq.querySelector('.v2g');
+  if (gal) arq.querySelectorAll('.o3-c[data-l]').forEach(c => c.addEventListener('click', () => {
+    if (mq.matches) gal.scrollIntoView({behavior: calm(), block: 'center'});
+  }));
+  const tl = document.querySelector('#btom .v2t2-tabs');
+  if (tl) tl.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => {
+    if (!mq.matches) return;
+    const p = document.querySelector('#btom .v2t2-p:not([hidden])');
+    if (!p) return;
+    const gap = tl.offsetHeight + 24, top = p.getBoundingClientRect().top;
+    if (top < gap) scrollTo({top: scrollY + top - gap, behavior: calm()});
+  }));
+})();
 </script>
 </body>
 </html>
