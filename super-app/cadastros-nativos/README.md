@@ -37,6 +37,11 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 - **2 · Cadastro pelo licenciado:** ele já vendeu o plano: o CPF do cliente, o plano vendido em um toque (o iGreen Total do tamanho das abas, sem rolar), a linha e o chip. O cliente paga e ativa no app.
 - **3 · Depois do cadastro:** o acompanhamento, com os mesmos seis passos em todas as telas: ativar a linha, a biometria pelo SMS da Contel, o SMS do 7678, a troca e o chip, até a linha funcionar.
 
+## Cadastro da Telemedicina · `telemedicina.html`
+
+- **1 · Cadastro da telemedicina:** a entrada, o plano que traz a telemedicina (Club+ ou Premium), seus dados, o pagamento, o confira e assine, a assinatura confirmada e a telemedicina liberada. Em linhas à parte, o Pix Automático (um código paga o 1º mês e autoriza os próximos) e os casos: falta um dado, quem ainda não tem conta, cartão novo e cartão recusado.
+- **2 · Usar a telemedicina:** falar com um médico por chat, vídeo ou voz, e os estados da tela (carregando, liberando e erro); e os dependentes, da lista vazia ao cadastro e ao limite de vagas.
+
 ## Cadastro do Eletroposto · `eletroposto.html`
 
 - **1 · Cadastro pelo formulário:** A, quem já é cliente iGreen e vai direto ao carro; B, conta nova, com o produto primeiro. Depois, os erros (a placa que não acha carro, a placa em outra conta, o cartão recusado) e sair no meio e voltar.
@@ -52,8 +57,8 @@ Proposta dos cadastros nativos dentro do app, para validar com as áreas: cada p
 
 Valores, nomes, CPFs e números de telefone são fictícios.
 
-Cópia das páginas "Green · conta de luz", "Seguro auto", "Telecom", "Eletroposto" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-17, sem os documentos de estudo do topo de cada página. A página "Telecom V2" vem da página "Telecom V2" do canvas, sem as versões do iGreen Total que não seguiram e sem as telas de antes da biometria pela Contel. A página "Seguro V2" traz o estudo da proteção veicular no app, no nosso desenho, sem as perguntas que ainda estão em aberto. A página "Pagamento automático" traz só as telas aprovadas da página "Recorrência · propostas" do canvas, em linhas com título. As outras páginas do canvas não entram aqui. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
+Cópia das páginas "Green · conta de luz", "Seguro auto", "Telecom", "Eletroposto" do canvas "iGreen · Cadastros nativos" (https://claude.ai/artifact/JE34CnwAHkjUyJx6dvVk5R) do Claude, versão de 2026-12-18, sem os documentos de estudo do topo de cada página. A página "Telecom V2" vem da página "Telecom V2" do canvas, sem as versões do iGreen Total que não seguiram e sem as telas de antes da biometria pela Contel. A página "Seguro V2" traz o estudo da proteção veicular no app, no nosso desenho, sem as perguntas que ainda estão em aberto. A página "Telemedicina" traz o estudo da telemedicina no nosso desenho, também sem as perguntas em aberto. A página "Pagamento automático" traz só as telas aprovadas da página "Recorrência · propostas" do canvas, em linhas com título. As outras páginas do canvas não entram aqui. O original continua lá e é a fonte: ajustes são feitos nele e copiados de novo para esta pasta.
 
 A página mostra as telas nas posições do canvas, em fundo escuro: arraste para mover, Ctrl + roda do mouse (ou Ctrl + e Ctrl −, ou pinça no celular) para zoom, dois cliques para focar uma tela, ← → para passar de tela em tela e "Ver tudo" para ver a página inteira. Um link com `#NomeDaTela` abre já focado nela.
 
-As imagens das telas estão em `assets/`, as mesmas para as quatro páginas.
+As imagens das telas estão em `assets/`, as mesmas para todas as páginas.

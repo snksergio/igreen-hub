@@ -1,8 +1,8 @@
 {
   "nome": "Cadastros nativos no app",
-  "descricao": "Proposta dos cadastros dentro do app para quatro produtos, cada um numa página: Green (conta de luz), Seguro auto, Linha iGreen e Eletroposto, pelo formulário e por chat com a Sol, com o pagamento no automático.",
+  "descricao": "Proposta dos cadastros dentro do app para cinco produtos, cada um numa página: Green (conta de luz), Seguro auto, Linha iGreen, Telemedicina e Eletroposto, por formulário ou chat com a Sol, com pagamento automático.",
   "tipo": "proposta",
-  "atualizado": "2026-12-17",
+  "atualizado": "2026-12-18",
   "paginas": [
     {
       "nome": "Cadastro do Green",
@@ -25,6 +25,10 @@
       "arquivo": "telecom-v2.html"
     },
     {
+      "nome": "Cadastro da Telemedicina",
+      "arquivo": "telemedicina.html"
+    },
+    {
       "nome": "Cadastro do Eletroposto",
       "arquivo": "eletroposto.html"
     },
@@ -39,6 +43,8 @@
     "seguro",
     "proteção veicular",
     "linha",
+    "telemedicina",
+    "dependentes",
     "recarga",
     "câmera",
     "biometria",
