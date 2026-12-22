@@ -1,37 +1,27 @@
 {
-  "nome": "Simulador do plano de carreira",
-  "descricao": "Rascunho do plano de carreira do licenciado em 13 etapas curtas: ganhos, PRO, níveis, time, Conexões, relógios e licença, com um simulador da próxima meta e da recorrência de cada nível.",
+  "nome": "Sol, a guia do plano de carreira",
+  "descricao": "A Sol, agente do licenciado, explica o plano de carreira na conversa: três perguntas, passo a passo em 13 etapas, quanto rende cada produto, níveis e respostas para as dúvidas.",
   "tipo": "prototipo",
   "status": "rascunho",
-  "atualizado": "2026-12-17",
+  "atualizado": "2026-12-22",
   "paginas": [
-    {
-      "nome": "Passo a passo",
-      "arquivo": "index.html"
-    },
-    {
-      "nome": "Visão geral",
-      "arquivo": "index.html#visao"
-    },
-    {
-      "nome": "Níveis",
-      "arquivo": "index.html#niveis"
-    },
-    {
-      "nome": "Minha meta",
-      "arquivo": "index.html#meta-exemplo"
-    }
+    { "nome": "Conversa com a Sol", "arquivo": "index.html" },
+    { "nome": "Início, com um perfil de exemplo", "arquivo": "index.html?tela=inicio&nivel=1&prods=green,telecom,seguros&prim=prim" },
+    { "nome": "Passo a passo", "arquivo": "index.html?tela=passos&nivel=1&prods=green,telecom,seguros&prim=prim" },
+    { "nome": "Quanto rende", "arquivo": "index.html?tela=rende&nivel=1&prods=green,telecom,seguros&prim=prim" },
+    { "nome": "Níveis", "arquivo": "index.html?tela=niveis&nivel=1&prods=green,telecom,seguros&prim=prim" }
   ],
   "tags": [
+    "simulador",
     "licenciado",
-    "plano de carreira",
     "graduação",
     "nível",
-    "recorrência",
     "pro",
     "green points",
-    "simulador",
-    "tutorial",
-    "gamificação"
+    "comissão",
+    "recorrência",
+    "agente",
+    "chat",
+    "tutorial"
   ]
 }
