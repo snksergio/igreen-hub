@@ -175,7 +175,7 @@ function escolhaHTML(t){
 function faixa(){$('app').dataset.f=S.fase==='painel'?'p':'o';
   $('faixa').textContent=naAbertura()?'Três perguntas rápidas':S.tela?'Pergunte à Sol':S.et?`Etapa ${ETAPAS.indexOf(S.et)+1}${innerWidth>720?` de ${ETAPAS.length}`:''} · ${DJ.et[S.et].t}`:S.ocup?'Sol, sua agente pessoal':
     {prim:'Escolha uma opção',prods:S.prim==='fora'?'Marque o que você quer vender':'Marque o que você vende',nivel:'Escolha o seu nível',ano:'Exemplo de 12 meses',fim:'Seu perfil está pronto',livre:'Pergunte à Sol'}[S.q]||'Sol, sua agente pessoal';
-  {const e=!!S.et&&!S.tela&&!naAbertura();$('app').toggleAttribute('data-passo',e);if(e)segsEtapa();topoM();}
+  {const e=!!S.et&&!S.tela&&!naAbertura();$('app').toggleAttribute('data-passo',e);if(e)segsEtapa();topoM();trilhoEt();}
   const p=$('tb-perfil'),k=pronto()&&S.nivel>0?S.nivel:0;$('pf-n').textContent=S.prim==='fora'?'Ainda não licenciado':NOMES[Math.max(0,S.nivel)];if(p._k!==k){p._k=k;p.classList.toggle('st',!!k);$('pf-i').innerHTML=k?estrelaImg(k,''):ic('i-perf');}}
 const ONDA='<span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
 /* Na abertura, a moldura tem sempre a mesma altura: só o texto dela troca */

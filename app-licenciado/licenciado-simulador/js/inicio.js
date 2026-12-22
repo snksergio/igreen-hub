@@ -34,7 +34,7 @@ if(window.ResizeObserver)new ResizeObserver(corte).observe($('fio'));
 
 /* ===== Celular: topo limpo, abas embaixo e as opções numa folha que sobe ===== */
 let FH='';
-$('tp-g').innerHTML=document.querySelector('.marca').innerHTML;
+$('tp-g').innerHTML=document.querySelector('.marca').innerHTML;{const s=$('tp-g').firstElementChild;s.setAttribute('viewBox','19.65 3.04 59 83');s.querySelector('.lt').remove();}
 /* A Sol pousa nas abas; no computador, na moldura do campo */
 function pousa(){const m=cel(),c=$('canto'),f=$('fundos');
   if(m){if(c.parentNode!==$('ab-sol'))$('ab-sol').appendChild(c);if(f.parentNode!==$('fh-c'))$('fh-c').appendChild(f);}
@@ -78,5 +78,26 @@ if(window.visualViewport){visualViewport.addEventListener('resize',teclado);visu
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.pede input'))setTimeout(teclado,60);});document.addEventListener('focusout',()=>setTimeout(teclado,60));
 matchMedia('(max-width:720px)').addEventListener('change',()=>{folhao('');pousa();menu(!estreita()&&S.livre);if(S.livre&&S.tela==='inicio')$('atalhos-in').innerHTML=larHTML();$('dock-in')._k='';dock();aba();});
 pousa();
+/* ----- O trilho das etapas, à direita da conversa: cartão com progresso quando sobra espaço, só os círculos quando sobra pouco ----- */
+let TRL='',TRE='',TRP=-1;
+function trilhoEt(){const n=$('trl'),m=$('mesa'),lado=(m.clientWidth-$('compo').offsetWidth)/2,k=!$('app').hasAttribute('data-passo')||innerWidth<=1040||m.clientHeight<520?'':lado>=304?'nomes':lado>=94?'pontos':'';
+  if(k){n.style.setProperty('--tw',Math.max(256,Math.min(312,lado-48))+'px');if(k!==n.dataset.k)n.dataset.k=k;}if(k!==TRL){TRL=k;TRE='';n.toggleAttribute('data-on',!!k);n.inert=!k;}
+  if(!k)return;
+  if(!n.firstChild){let i=0;n.innerHTML=`<h2>Passo a passo</h2><div class="trl-m"><span id="trl-e"></span><span><b><span id="trl-p">0</span>%</b> concluído</span></div><div class="trl-s" aria-hidden="true">${ETAPAS.map(()=>'<i><u></u></i>').join('')}</div>
+    <ol>${ETAPAS.map(e=>`<li data-e="${e}"><button type="button" data-et="${e}"><span class="trl-c" aria-hidden="true"><b>${++i}</b><i>${ic('i-check')}</i></span><span class="trl-t">${DJ.et[e].t}</span><span class="trl-q"></span></button></li>`).join('')}</ol>`;
+    n.insertAdjacentHTML('beforeend','<span class="trl-d" aria-hidden="true"></span>');
+    const d=n.lastElementChild,o=n.querySelector('ol'),fecha=()=>d.classList.remove('on'),abre=x=>{const l=x.target.closest('li');if(!l)return fecha();d.textContent=DJ.et[l.dataset.e].t;d.style.top=l.getBoundingClientRect().top-n.getBoundingClientRect().top+l.offsetHeight/2+'px';d.classList.add('on');};
+    o.addEventListener('scroll',()=>{bordaTrl();fecha();},{passive:true});o.addEventListener('pointerover',abre);o.addEventListener('pointerleave',fecha);o.addEventListener('focusin',abre);o.addEventListener('focusout',fecha);}
+  const L=[...n.querySelectorAll('li')],G=n.querySelectorAll('.trl-s i');let soma=0;
+  $('trl-e').textContent=`Etapa ${ETAPAS.indexOf(S.et)+1} de ${ETAPAS.length}`;
+  L.forEach((l,i)=>{const e=l.dataset.e,ok=S.vistas.includes(e),eu=e===S.et,b=l.firstElementChild,a=S.tls[e]||0,T=telas(e).length,p=ok?1:eu||a?a/(T-1):0;soma+=p;
+    for(const x of [l,G[i]]){x.classList.toggle('ok',ok);x.classList.toggle('nesta',eu);x.style.setProperty('--p',p.toFixed(3));}
+    b.disabled=eu;if(eu)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.lastElementChild.innerHTML=eu?`<span class="sr">Tela </span>${S.tl+1}<span aria-hidden="true">/</span><span class="sr"> de </span>${T}`:ok?'<span class="sr">Concluída</span>':a?`<span class="sr">Parou na tela ${a+1}</span>`:'';});
+  const pc=Math.round(soma/ETAPAS.length*100);if(pc!==TRP){TRP=pc;contaN($('trl-p'),pc);}
+  const o=n.querySelector('ol'),eu=n.querySelector('li.nesta');if(eu&&TRE!==S.et+k){const vai=TRE!=='';TRE=S.et+k;o.scrollTo({top:eu.offsetTop-(o.clientHeight-eu.offsetHeight)/2,behavior:vai&&!reduz?'smooth':'instant'});}
+  bordaTrl();}
+function bordaTrl(){const o=$('trl').querySelector('ol');if(!o)return;o.toggleAttribute('data-c',o.scrollTop>4);o.toggleAttribute('data-b',o.scrollHeight-o.clientHeight-o.scrollTop>4);}
+if(window.ResizeObserver){const o=new ResizeObserver(trilhoEt);o.observe($('mesa'));o.observe($('compo'));}
 addEventListener('resize',marcador);arte();$('fio-in').innerHTML=CASA;segs();dock();marcador();luz();direto();
 if(document.fonts)document.fonts.ready.then(medir);
