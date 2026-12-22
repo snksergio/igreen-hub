@@ -149,11 +149,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .casa p{margin:12px auto 0;max-width:30em;font-size:15px;line-height:1.45;color:var(--tx2);text-wrap:balance}
 .nova .extra{animation:sobe .45s ease-out both}
 @keyframes sobe{from{opacity:0}}
-.resp .dobra{display:flex;justify-content:center}
+.resp .dobra{display:flex;justify-content:center;align-items:flex-start}
 .eu{display:flex;align-items:center;gap:10px;max-width:80%;padding:10px 16px;border-radius:22px;background:var(--acc-esc);color:#fff;font-size:15.5px;font-weight:500;line-height:1.4}
 .nova .eu{animation:entra .45s var(--ease) both}
 .eu.lst{flex-wrap:wrap;gap:8px 20px;padding:9px 18px 9px 10px}
-.eu.lst.gr{display:grid;grid-template-columns:repeat(var(--nc),auto)}
+.eu.lst.muitos{max-width:100%;gap:8px 18px;padding:7px 18px 7px 9px;font-size:15px}.muitos .eu-p{gap:7px}.muitos .eu-p i{width:28px;height:28px;border-radius:10px}.muitos .eu-p img{width:22px;height:22px}
 .eu-p{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 .eu-p i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:radial-gradient(110% 110% at 30% 15%,#1D3325,#0E1912 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .eu-p img{width:25px;height:25px;object-fit:contain;filter:var(--tint,brightness(1)) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
@@ -743,7 +743,7 @@ h1:focus{outline:none}
   .escolha.seis,.escolha.oito{grid-template-columns:repeat(2,minmax(0,1fr))}.oito .esc{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:8px 10px}.oito .esc .bol{width:38px;height:38px}
   .escolha.tres{grid-template-columns:1fr}.tres .esc{grid-template-columns:38px minmax(0,1fr);align-content:center;gap:10px;padding:10px 11px}
   .esc.larga{min-height:52px}
-  .eu.lst{gap:7px 16px}.eu.lst.gm{display:grid;grid-template-columns:repeat(2,auto)}
+  .eu.lst{gap:7px 16px}.eu.lst.gm{display:grid;grid-template-columns:repeat(2,auto)}.eu.lst.muitos{grid-template-columns:repeat(2,auto);gap:6px 16px;padding:9px 18px 9px 10px}
   .eu-p i{width:29px;height:29px;border-radius:10px}.eu-p img{width:23px;height:23px}
   .cartao{padding:14px;border-radius:20px}.cartao.lis{padding:14px 15px 15px}
   .an-top{flex-direction:column;align-items:flex-start;gap:10px}

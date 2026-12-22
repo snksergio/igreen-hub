@@ -152,7 +152,7 @@ async function solDiz(txt,o){const {tok,extra,pensa=420,antes,como,abre}=o,F=$('
   await espera(260);return tok===S.run;}
 /* No balão, cada imagem fica junto do nome dela */
 function eu(txt,itens){const n=itens?itens.length:0;troca2([...$('fio-in').children]);
-  poe('resp',n?`<div class="eu lst${n>3?' gr':''}${n>2?' gm':''}" style="--nc:${n===4?2:3}"><span class="sr">${txt}</span>${itens.map(([img,nome])=>`<span class="eu-p" aria-hidden="true"><i>${img}</i>${nome}</span>`).join('')}</div>`:`<div class="eu">${txt}</div>`);}
+  poe('resp',n?`<div class="eu lst${n>3?' muitos':''}${n>2?' gm':''}"><span class="sr">${txt}</span>${itens.map(([img,nome])=>`<span class="eu-p" aria-hidden="true"><i>${img}</i>${nome}</span>`).join('')}</div>`:`<div class="eu">${txt}</div>`);}
 
 /* ===== Perguntas: escolher na Sol, confirmar no Continuar ===== */
 /* A regra do nível: todo nível pede clientes próprios. Contam os de Green, Telecom, Seguros e Livre.
