@@ -107,14 +107,14 @@ function motor(cv,op){const gl=cv.getContext('webgl',Object.assign({antialias:fa
   const P={};let tex=null;
   const casca=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())console.error(gl.getShaderInfoLog(o));return o;};
   function prog(k,src){if(P[k])return P[k];const p=gl.createProgram();gl.attachShader(p,casca(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,casca(gl.FRAGMENT_SHADER,src));
-    gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};['R','M','T','V','E','G','F','J','K','S','W','B','Q','D','L','A','X','Y','P','Z','C'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return P[k]={p,u};}
+    gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};['R','M','T','V','E','G','F','J','K','S','W','B','Q','D','L','A','X','Y','P','Z','C','H','I','O'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return P[k]={p,u};}
   function monta(){for(const k in P)delete P[k];gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);tex=null;}
   function letras(){if(tex)return;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=480;c.height=72;x.fillStyle='#000';x.fillRect(0,0,480,72);x.fillStyle='#fff';x.font='500 50px "Geist Mono",ui-monospace,Consolas,monospace';x.textAlign='center';x.textBaseline='middle';
     [...' ·:+x%G8#@'].forEach((l,i)=>x.fillText(l,i*48+24,38));tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,c);
     [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]));}
   cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',monta);monta();
   return {gl,refazLetras(){tex=null;},desenha(k,src,v){if(gl.isContextLost())return;const {p,u}=prog(k,src);gl.useProgram(p);const al=v.alvo,vw=al?al.w:cv.width,vh=al?al.h:cv.height;gl.bindFramebuffer(gl.FRAMEBUFFER,al?al.f:null);if(u.G){letras();gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(u.G,0);}
-    if(v.B&&u.B){gl.bindTexture(gl.TEXTURE_2D,v.B);gl.uniform1i(u.B,0);}if(u.S)gl.uniform1f(u.S,v.S);if(u.W)gl.uniform2fv(u.W,v.W);if(u.Q)gl.uniform2fv(u.Q,v.Q);if(u.D)gl.uniform4fv(u.D,v.D);if(u.L)gl.uniform1f(u.L,v.L);if(u.A)gl.uniform1f(u.A,v.A);if(u.X){gl.uniform3fv(u.X,v.X);gl.uniform3fv(u.Y,v.Y);gl.uniform4fv(u.P,v.P);gl.uniform4fv(u.Z,v.Z);gl.uniform1f(u.C,v.C);}
+    if(v.B&&u.B){gl.bindTexture(gl.TEXTURE_2D,v.B);gl.uniform1i(u.B,0);}if(u.S)gl.uniform1f(u.S,v.S);if(u.W)gl.uniform2fv(u.W,v.W);if(u.Q)gl.uniform2fv(u.Q,v.Q);if(u.D)gl.uniform4fv(u.D,v.D);if(u.L)gl.uniform1f(u.L,v.L);if(u.A)gl.uniform1f(u.A,v.A);if(u.X){gl.uniform3fv(u.X,v.X);gl.uniform3fv(u.Y,v.Y);gl.uniform4fv(u.P,v.P);gl.uniform4fv(u.Z,v.Z);gl.uniform1f(u.C,v.C);}if(u.I){gl.uniform1f(u.I,v.I||0);if(v.H){gl.uniform4fv(u.H,v.H);gl.uniform1f(u.O,v.O);}}
     gl.viewport(0,0,vw,vh);gl.uniform2f(u.R,vw,vh);gl.uniform1f(u.T,v.t);gl.uniform1f(u.V,v.v||0);gl.uniform1f(u.E,v.e||1);gl.uniform2f(u.M,v.mx||0,v.my||0);if(u.F)gl.uniform1f(u.F,v.f||0);if(u.K){gl.uniform1f(u.K,v.jan?v.raio:0);if(v.jan)gl.uniform4fv(u.J,v.jan);}
     gl.drawArrays(gl.TRIANGLES,0,3);}};}
 const fonteFundo=k=>{const F=FUNDOS.find(f=>f.k===k);return GLSL+F.cena+FIM;},fonteBorda=k=>GLSL.replace('uniform float T,V,E,K;','uniform float T,V,E,K,F;')+FUNDOS.find(f=>f.k===k).cena+BORDA;
@@ -129,11 +129,12 @@ gl_FragColor=vec4(sqrt(clamp(c*.25,0.,1.)),1.);}`;
 const BASE_B=`precision highp float;uniform sampler2D B;uniform vec2 R,Q;
 void main(){vec2 u=gl_FragCoord.xy/R;vec3 c=vec3(0.);float s=0.;for(int i=-14;i<=14;i++){float f=float(i),w=exp(-f*f/72.);vec3 t=texture2D(B,u+Q*f/R).rgb;c+=t*t*w;s+=w;}
 gl_FragColor=vec4(sqrt(c/s),1.);}`;
-const BASE_C=`uniform sampler2D B;uniform vec4 D;uniform float L,A;uniform vec3 X,Y;uniform vec4 P,Z;uniform float C;
+const BASE_C=`uniform sampler2D B;uniform vec4 D;uniform float L,A;uniform vec3 X,Y;uniform vec4 P,Z,H;uniform float C,I,O;
 vec3 des(vec2 x){vec3 c=texture2D(B,clamp(x/R,.002,.998)).rgb;return c*c;}
 float onda(vec2 q){float t=T*.05;vec2 w=vec2(n(q*.8+vec2(t,3.)),n(q*.8+vec2(7.,-t*.8)));return n(q*.95+w*1.8+vec2(-t*.5,t*.7));}
 float cx(vec2 x){vec2 q=abs(x-(D.xy+D.zw)*.5)-(D.zw-D.xy)*.5+L;return (length(max(q,0.))+min(max(q.x,q.y),0.)-L)/E;}
-void main(){vec2 x=gl_FragCoord.xy,j=J.zw-J.xy,u=(x-J.xy)/j,a=(x*2.-R)/min(R.x,R.y);float d=cx(x);if(d<-60.){gl_FragColor=vec4(0.);return;}
+float ct(vec2 x){vec2 q=abs(x-(H.xy+H.zw)*.5)-(H.zw-H.xy)*.5+O;return (length(max(q,0.))+min(max(q.x,q.y),0.)-O)/E;}
+void main(){vec2 x=gl_FragCoord.xy,j=J.zw-J.xy,u=(x-J.xy)/j,a=(x*2.-R)/min(R.x,R.y);float d=cx(x),k=I>.003?ct(x):99.;if(d<-60.&&k>2.){gl_FragColor=vec4(0.);return;}
 float o=onda(a);vec2 gr=vec2(onda(a+vec2(.03,0.))-o,onda(a+vec2(0.,.03))-o)/.03;
 /* Z.w = quanto o vidro escorre: dobras largas que entortam o fundo e pegam a luz */
 vec2 g2=vec2(0.);float fo=0.,br2=0.;if(Z.w>0.){vec2 q=a*1.45+vec2(4.,1.);float k=onda(q);g2=vec2(onda(q+vec2(.03,0.))-k,onda(q+vec2(0.,.03))-k)/.03;vec3 n2=normalize(vec3(-g2*1.25,1.));fo=clamp(dot(n2,normalize(vec3(-.52,.62,.58)))-.58,-.36,.5)*Z.w;br2=pow(max(dot(n2,normalize(vec3(-.40,.46,1.))),0.),26.)*Z.w;}
@@ -145,14 +146,22 @@ vec3 no=normalize(vec3(-gr*.55,1.));c+=pow(max(dot(no,normalize(normalize(vec3(-
 /* C = mais escuro ou mais claro. O teto segura a leitura do texto branco */
 c=c*C+max(C-1.,0.)*vec3(.030,.037,.034);c/=1.+max(dot(c,vec3(.30,.55,.15))-.20,0.)*2.2;
 /* A sombra do cartão: larga e quase imperceptível, sem faixa escura na divisa */
-float so=(exp(-max(cx(x+vec2(0.,8.*E)),0.)/30.)*.10+exp(-max(cx(x+vec2(0.,20.*E)),0.)/90.)*.09)*Z.z;c*=1.-so;
+vec3 cv=c;float so=(exp(-max(cx(x+vec2(0.,8.*E)),0.)/30.)*.10+exp(-max(cx(x+vec2(0.,20.*E)),0.)/90.)*.09)*Z.z;c*=1.-so;
 vec2 m=(D.xy+D.zw)*.5,q=abs(x-m)-(D.zw-D.xy)*.5+L,N=(q.x>0.&&q.y>0.?normalize(q):q.x>q.y?vec2(1.,0.):vec2(0.,1.))*sign(x-m);
 vec2 bo=x-N*d*E;vec3 l=des(bo-N*26.*E)*.6+des(bo+N*16.*E)*.4;float lu=dot(l,vec3(.30,.55,.15)),ci=max(dot(N,normalize(vec2(-.40,.92))),0.);
 l=max(l-vec3(.014,.018,.020),0.);vec3 co=mix(l*1.7,vec3(.80,1.,.90)*lu*1.6,.40);co=co/(1.+co*.55);
 float fi=exp(-pow((d+.7)/.8,2.)),se=exp(-pow((d+4.6)/2.2,2.)),de=step(d,.4)*exp(min(d,0.)/9.),la=step(d,.4)*exp(min(d,0.)/26.);
 vec3 br=co*(fi*.80+se*.10+de*.16+la*.10)+vec3(.62,.76,.69)*(fi*(.050+.120*ci)+de*.012*ci);
 float co2=smoothstep(-.6,.6,d),gz=(h(x+fract(T)*61.)+h(x*1.7+11.)-1.)/255.*1.6;
-float cb=P.z;vec3 f=c*co2*cb+br+gz*co2;float al=max(co2*(cb+(1.-cb)*so),clamp(max(br.r,max(br.g,br.b))*.6,0.,1.));gl_FragColor=vec4(max(f,0.),al)*A;}`;
+float cb=P.z;vec3 f=c*co2*cb+br+gz*co2;float al=max(co2*(cb+(1.-cb)*so),clamp(max(br.r,max(br.g,br.b))*.6,0.,1.));vec4 fim=vec4(max(f,0.),al);
+/* O cartão do trilho: mais luz no alto, e embaixo ele se desfaz na página. A borda só acende onde a luz do fundo passa */
+if(k<2.){float y=clamp((x.y-H.y)/(H.w-H.y),0.,1.);vec2 m2=(H.xy+H.zw)*.5,q2=abs(x-m2)-(H.zw-H.xy)*.5+O,N2=(q2.x>0.&&q2.y>0.?normalize(q2):q2.x>q2.y?vec2(1.,0.):vec2(0.,1.))*sign(x-m2);
+vec3 l2=max(des(x-N2*(k+14.)*E)-vec3(.010,.014,.015),0.);float lu2=dot(l2,vec3(.30,.55,.15)),c2=max(dot(N2,normalize(vec2(-.30,.95))),0.);
+float cob=mix(.44,.91,smoothstep(0.,1.,y))*mix(.7,1.,cb),f2=exp(-pow((k+.8)/.9,2.)),d2=step(k,.4)*exp(min(k,0.)/18.);
+vec3 co2b=mix(l2*1.6,vec3(.80,1.,.90)*lu2*1.5,.4);co2b=co2b/(1.+co2b*.6);
+vec3 vi=(cv*1.18+vec3(.013,.0175,.0155))*cob+(co2b*(f2*.55+d2*.13)+vec3(.62,.76,.69)*(f2*(.014+.080*c2)+d2*.011*c2))*mix(.30,1.,y)+gz;
+float bo2=smoothstep(.7,-.7,k)*I;fim=vec4(max(vi,0.),cob)*bo2+fim*(1.-cob*bo2);}
+gl_FragColor=fim*A;}`;
 /* Os acabamentos do menu. x e y = a cor do vidro no alto e embaixo; p = luz do fundo, saturação, quanto cobre, relevo; z = luz no canto, brilho, sombra do cartão */
 const MENUS=[
 {k:'fosco',nome:'Fosco',x:[.052,.067,.062],y:[.030,.038,.037],p:[1,1,1,1],z:[1,0,1]},
@@ -243,9 +252,9 @@ function luz(){const g=document.createElement('canvas'),x=g.getContext('2d');g.w
   function base(tudo){if(!me)return;const s=getComputedStyle(fo),A=+s.opacity;
     /* Prepara o vidro antes de ele aparecer, para o menu abrir sem engasgo */
     if(A<.004&&quente===FUNDO){if(!vazio){me.limpa();vazio=true;foi='';}return;}
-    const e=lento?.75:Math.min(devicePixelRatio||1,1.5),b=fo.getBoundingClientRect(),H=innerHeight,D=[b.left*e,(H-b.bottom)*e,b.right*e,(H-b.top)*e],L=parseFloat(s.borderTopLeftRadius)*e,ch=D.map(x=>x.toFixed(1)).join()+L.toFixed(1)+A.toFixed(3);
+    const e=lento?.75:Math.min(devicePixelRatio||1,1.5),b=fo.getBoundingClientRect(),H=innerHeight,D=[b.left*e,(H-b.bottom)*e,b.right*e,(H-b.top)*e],L=parseFloat(s.borderTopLeftRadius)*e,tr=$('trl'),ts=tr.firstChild&&innerWidth>1040?getComputedStyle(tr):null,I=ts?+ts.opacity:0,tb=I>.003?tr.getBoundingClientRect():null,Ht=tb&&[tb.left*e,(H-tb.bottom)*e,tb.right*e,(H-tb.top)*e],ch=D.map(x=>x.toFixed(1)).join()+L.toFixed(1)+A.toFixed(3)+(Ht?Ht.map(x=>x.toFixed(1)).join()+I.toFixed(3):'');
     const cresceu=ajusta(ce,innerWidth,H,e);if(!tudo&&!cresceu&&!vazio&&ch===foi)return;foi=ch;
-    const a=$('app').getBoundingClientRect(),v={t,v:brilho,e,mx:ax,my:ay,jan:[a.left*e,(H-a.bottom)*e,a.right*e,(H-a.top)*e],raio:1,D,L:Math.max(1,L),A};
+    const a=$('app').getBoundingClientRect(),v={t,v:brilho,e,mx:ax,my:ay,jan:[a.left*e,(H-a.bottom)*e,a.right*e,(H-a.top)*e],raio:1,D,L:Math.max(1,L),A,I,H:Ht,O:ts?Math.max(1,parseFloat(ts.borderTopLeftRadius)*e):1};
     /* Ao trocar de acabamento, um vira o outro aos poucos */
     const am=alvoMenu();if(!MV||reduz)MV=am;else if(tudo)MV=MV.map((m,i)=>m+(am[i]-m)*.2);Object.assign(v,dadosMenu(MV));
     if(tudo||cresceu||vazio)me.mini(FUNDO,v);vazio=false;me.fim(v);quente=FUNDO;}

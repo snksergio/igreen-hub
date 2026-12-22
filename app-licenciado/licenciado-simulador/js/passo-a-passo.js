@@ -154,13 +154,13 @@ function feito(){const s=S.te,tok=S.run,i=S.tl;if(s.fez)return;s.fez=s.ok=true;m
 
 /* ----- Passou de fase: o selo antigo se desfaz e o novo aparece ----- */
 function faseHTML(f){const G=Array.from({length:16},(_,i)=>`<i style="--a:${Math.round(i*22.5+(i%2?6:-4))}deg;--d:${64+(i%3)*22}px;--s:${4+(i%4)*1.5}px;--t:${(i%5)*30}ms"></i>`).join('');
-  return `<div class="cartao cz fase"><div class="fz" aria-hidden="true"><span class="fz-r"></span><span class="fz-a"></span><span class="fz-de">${oi(f.ob,f.ob==='estrela'?'t0':'')}</span>${G}<span class="fz-n">${oi(f.ob,f.ob==='estrela'?'t0':'')}</span></div>
+  return `<div class="cartao cz fase"><div class="fz" aria-hidden="true"><span class="fz-r"></span><span class="fz-a"></span><span class="fz-de">${oi(f.ob,f.ob==='estrela'?'t'+Math.max(0,(f.n||1)-2):'')}</span>${G}<span class="fz-n">${oi(f.ob,f.ob==='estrela'?'t'+((f.n||1)-1):'')}</span></div>
     <small>${f.nivel?'Passou de nível':'Passou de fase'}</small><h3>${f.tit}</h3>
-    ${f.nivel?`<ol class="pf-tri" style="--p:0;--c:${COR[1]};--sf:#121716">${NOMES.slice(1).map((n,k)=>`<li class="${k===0?'eu-aqui':k===1?'prox':'dep'}"><span class="pt">${estrelaImg(k+1,'')}</span><span>${k<2?n:''}</span></li>`).join('')}</ol>`:`<div class="fz-m">${f.mapa.map(([a,b,c],i)=>`<span class="cal ${c}" style="--i:${i}">${calT(a)}<span class="cal-c"><b>${c?ic('i-check'):''}${b}</b></span></span>`).join('')}</div>`}
+    ${f.nivel?`<ol class="pf-tri" style="--p:${((f.n||1)-1)/6};--c:${COR[f.n||1]};--sf:#121716">${NOMES.slice(1).map((n,k)=>`<li class="${k<(f.n||1)-1?'feito':k===(f.n||1)-1?'eu-aqui':k===(f.n||1)?'prox':'dep'}"><span class="pt">${estrelaImg(k+1,'')}</span><span>${k===(f.n||1)-1||k===(f.n||1)?n:''}</span></li>`).join('')}</ol>`:`<div class="fz-m">${f.mapa.map(([a,b,c],i)=>`<span class="cal ${c}" style="--i:${i}">${calT(a)}<span class="cal-c"><b>${c?ic('i-check'):''}${b}</b></span></span>`).join('')}</div>`}
     <p>${f.txt}</p></div>`;}
 
 /* ----- Anda pela etapa ----- */
-function etapa(id,i){audio();clique();para();const T=telas(id);S.et=id;S.cv='';S.pausa=null;if(i===undefined)i=S.vistas.includes(id)?0:Math.min(S.tls[id]||0,T.length-1);
+function etapa(id,i){audio();clique();para();const T=telas(id);S.et=id;S.mq=null;S.cv='';S.pausa=null;if(i===undefined)i=S.vistas.includes(id)?0:Math.min(S.tls[id]||0,T.length-1);
   vai('',{prep(sujo){if(sujo)$('fio-in').innerHTML='';S.menor=true;tela(i);},pose:null});}
 async function tela(i){const id=S.et,T=telas(id)[i];if(!T)return;S.run++;digId++;falar(false);const tok=S.run;S.tl=i;S.tls[id]=i;S.mx[id]=Math.max(S.mx[id]||0,i);S.q=null;
   const c=monta(T);S.te={...c,ok:!c.dica||S.mx[id]>i,T};
@@ -187,12 +187,11 @@ function segsEtapa(){const T=telas(S.et);$('segs').innerHTML=T.map((x,i)=>`<i cl
 const larTopo=()=>{const i=S.nivel,fim=!proxEt(),[a,b]=S.prim==='fora'?['O seu ponto de partida está pronto','Agora, conheça o plano passo a passo']:i===7?['Você é Embaixador','O topo do plano é seu']:[i?`Você está no ${NOMES[i]}`:'O seu ponto de partida está pronto',i?`O próximo nível é o ${NOMES[i+1]}`:'O primeiro nível é o Sênior'];
   return `<div class="casa"><h1 tabindex="-1"><span>${a}</span>${b}</h1></div>`;};
 const segsEt=()=>`<div class="ca-seg" aria-hidden="true">${DJ.pt.map(p=>`<i style="--p:${p[1].filter(e=>S.vistas.includes(e)).length/p[1].length}"></i>`).join('')}</div>`;
-function cartoes(){const i=S.nivel,px=Math.min(7,i+1),fora=S.prim==='fora',v=S.vistas.length,T=ETAPAS.length,e=proxEt(),usa=S.prods.length?S.prods:['green','telecom','seguros'],P=PR.filter(p=>usa.includes(p.k)),D=P.filter(p=>p.v),soma=D.reduce((a,x)=>a+x.v,0)*S.qt,req=fora?['Virar licenciado',...REQ[px]]:REQ[px];
+function cartoes(){const v=S.vistas.length,T=ETAPAS.length,e=proxEt(),usa=S.prods.length?S.prods:['green','telecom','seguros'],P=PR.filter(p=>usa.includes(p.k)),D=P.filter(p=>p.v),soma=D.reduce((a,x)=>a+x.v,0)*S.qt;
   const cel=t=>`<small class="so-cel">${t}</small>`;
   const passo=`<article class="ca"><button type="button" class="ca-t" data-jan="passos">${oi('capelo','')}<span><b>Passo a passo</b><small>${v} de ${T} etapas concluídas</small></span>${ic('i-dir')}</button>
       <div class="ca-b">${segsEt()}<div class="ca-p">${e?`<span><small>${v?'Próxima etapa':'Comece por aqui'}</small><b>${DJ.et[e].t}</b></span><button type="button" class="b-peq" data-et="${e}">${v?'Continuar':'Começar'}</button>`:'<span><small>Tudo visto</small><b>Você pode rever quando quiser</b></span>'}</div></div></article>`;
-  const nivel=`<article class="ca"><button type="button" class="ca-t" data-jan="niveis">${estrelaImg(px,'')}<span><b>${i<7?`Para chegar ao ${NOMES[px]}`:'Para continuar Embaixador'}</b>${cel(fora?'Virar licenciado e ter 5 clientes':PEDE[px])}</span>${ic('i-dir')}</button>
-      <div class="ca-b"><ul class="ca-r">${req.map(x=>`<li>${forteN(x)}</li>`).join('')}</ul></div></article>`;
+  const nivel=mtCartao();
   const rende=`<article class="ca"><button type="button" class="ca-t" data-jan="rende">${oi('moedas','')}<span><b>Quanto rende</b>${cel(D.length?`${reais(soma)} por mês, no exemplo`:'Varia com o contrato')}</span>${ic('i-dir')}</button>
       <div class="ca-b"><div class="ca-v"><span>${D.length?`${reais(soma)} <em>por mês</em>`:'Varia <em>com o contrato</em>'}</span><span class="obs" aria-hidden="true">${(D.length?D:P).slice(0,3).map(x=>oi(x.ob,'')).join('')}</span></div><p>${D.length?`Exemplo com ${qtTxt(S.qt)} de ${lista(D.map(x=>x.nome))}.`:`${lista(P.map(x=>x.nome))}: o valor é uma parte de cada contrato.`}</p></div></article>`;
   const agora=`<article class="ca"><button type="button" class="ca-t" ${e?`data-et="${e}"`:'data-jan="passos"'}>${oi('capelo','')}<span><b>${e?DJ.et[e].t:'Passo a passo'}</b><small>${e?`Etapa ${T-ETAPAS.length+ETAPAS.indexOf(e)+1} de ${T}`:'Você concluiu as 13 etapas'}</small></span>${e?`<em>${v||S.tls[e]?'Continuar':'Começar'}</em>`:ic('i-dir')}</button></article>`;
@@ -221,8 +220,8 @@ function vai(k,{prep,pose:ps}={}){const a=$('app'),de=S.tela,pag=!!k&&k!=='inici
   if(ps!==null)pose(k==='inicio'?(S.nivel?'r'+S.nivel:'feliz'):pag?(typeof PAG[k].pose==='function'?PAG[k].pose():PAG[k].pose):'fala');
   if(k)$('pg-in').querySelector('h1').focus({preventScroll:true});}
 /* O fim das três perguntas: a barra se abre em menu e a tela inicial entra no lugar da conversa */
-function painel(tela='inicio'){audio();clique();S.livre=true;S.q='livre';S.sug=sugere();$('app').dataset.livre='';S.rumo={alvo:'livre',resp:'',fala:S.rumo.fala};guardaConv('As três perguntas');menu(!estreita());vai(tela);}
+function painel(tela='inicio'){audio();clique();S.livre=true;if(!S.mt)mtTraz();S.q='livre';S.sug=sugere();$('app').dataset.livre='';S.rumo={alvo:'livre',resp:'',fala:S.rumo.fala};guardaConv('As três perguntas');menu(!estreita());vai(tela);}
 /* Endereço direto, para ver a tela sem responder às perguntas: ?tela=inicio&nivel=1&prods=green,telecom */
 function direto(){const q=new URLSearchParams(location.search),t=q.get('tela');if(t!=='inicio'&&!PAG[t])return;const n=q.get('nivel');
-  S.prim=PRIM.some(p=>p.k===q.get('prim'))?q.get('prim'):'prim';S.prods=(q.has('prods')?q.get('prods'):'green,telecom,seguros').split(',').filter(k=>PR.some(p=>p.k===k));S.nada=!S.prods.length;S.nivel=S.prim==='fora'||S.nada?0:Math.max(0,Math.min(teto(),n===null?1:+n||0));
+  S.prim=PRIM.some(p=>p.k===q.get('prim'))?q.get('prim'):'prim';S.prods=(q.has('prods')?q.get('prods'):'green,telecom,seguros').split(',').filter(k=>PR.some(p=>p.k===k));S.nada=!S.prods.length;S.nivel=S.prim==='fora'||S.nada?0:Math.max(0,Math.min(teto(),n===null?1:+n||0));if(q.has('meta')){S.mt=mtExemplo();S.mt.ex=q.get('meta')==='exemplo';if(MT_ABAS.some(x=>x[0]===q.get('aba')))MTA=q.get('aba');}
   Object.assign(S,{fase:'painel',menor:true,passo:3,q:'fim'});S.rumo={alvo:'fim',resp:'',fala:falaHTML(S.prim==='fora'?PERG.partida:PERG.fim,perfilHTML())};$('fio-in').innerHTML=pronta(S.rumo.fala);const a=$('app');a.classList.add('ja');segs();painel(t);requestAnimationFrame(()=>requestAnimationFrame(()=>{medir();marcador();setTimeout(()=>a.classList.remove('ja'),60);}));}

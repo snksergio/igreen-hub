@@ -1,6 +1,6 @@
 {
   "nome": "Sol, a guia do plano de carreira",
-  "descricao": "A Sol, agente do licenciado, explica o plano de carreira na conversa: três perguntas, passo a passo em 13 etapas, quanto rende cada produto, níveis e respostas para as dúvidas.",
+  "descricao": "A Sol, agente do licenciado, explica o plano de carreira na conversa: três perguntas, passo a passo em 13 etapas, a meta de cada um traçada junto com ela, quanto rende cada produto, níveis e respostas para as dúvidas.",
   "tipo": "prototipo",
   "status": "rascunho",
   "atualizado": "2026-12-22",
@@ -8,6 +8,7 @@
     { "nome": "Conversa com a Sol", "arquivo": "index.html" },
     { "nome": "Início, com um perfil de exemplo", "arquivo": "index.html?tela=inicio&nivel=1&prods=green,telecom,seguros&prim=prim" },
     { "nome": "Passo a passo", "arquivo": "index.html?tela=passos&nivel=1&prods=green,telecom,seguros&prim=prim" },
+    { "nome": "Minha meta, com números de exemplo", "arquivo": "index.html?tela=meta&meta=exemplo&nivel=1&prods=green,telecom,seguros&prim=prim" },
     { "nome": "Quanto rende", "arquivo": "index.html?tela=rende&nivel=1&prods=green,telecom,seguros&prim=prim" },
     { "nome": "Níveis", "arquivo": "index.html?tela=niveis&nivel=1&prods=green,telecom,seguros&prim=prim" }
   ],
@@ -16,6 +17,7 @@
     "licenciado",
     "graduação",
     "nível",
+    "meta",
     "pro",
     "green points",
     "comissão",
