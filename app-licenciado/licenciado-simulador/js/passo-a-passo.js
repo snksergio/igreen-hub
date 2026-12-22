@@ -83,7 +83,7 @@ const FASES={
   nivel:{ob:'estrela',de:'Sem nível',tit:'Sênior',diz:'Você chegou ao Sênior!',txt:'Próxima fase: Gestor, com 10 clientes, 5 indicados ativos e 50 mil pontos de nível.',nivel:1}};
 function monta(T){const p=T.p&&T.p.por?{...T.p,...(T.p.por[S.venda]||T.p.por.green)}:T.p,ob=oi(OBP[parteDe(S.et)],''),fora=S.prim==='fora';
   switch(T.t){
-    case 'lic':return {txt:fora?'Imagine que você fechou o seu primeiro cliente. Qual seria a sua licença? Ela decide o que você pode vender.':'Você fechou o seu primeiro cliente! Qual é a sua licença? Ela decide o que você pode vender.',ops:LICS.map(([k,o,n,d])=>({k,o,n,d})),pose:'cracha'};
+    case 'lic':return {txt:fora?'Imagine que você fechou o seu primeiro cliente. Qual seria a sua licença? Ela decide o que você pode vender. Na dúvida, toque no “?”.':'Você fechou o seu primeiro cliente! Qual é a sua licença? Ela decide o que você pode vender. Na dúvida, toque no “?”.',ops:LICS.map(([k,o,n,d])=>({k,o,n,d})),pose:'cracha'};
     case 'qual':{const l=p.ops.filter(k=>S.lic!=='plus'||k==='telecom'||k==='seguros').sort((a,b)=>S.prods.includes(b)-S.prods.includes(a));
       return {txt:S.lic==='nao'?'Sem problema, aqui estão todas. O que você vendeu?':S.lic==='plus'?'A Connect Plus vende Telecom e Seguros. O que você vendeu?':'Essa licença vende todas estas. O que você vendeu?',ops:l.map(k=>({k,o:OBC[k],n:DJ.ca[k].n,d:DJ.ca[k].o})),pose:'lista'};}
     case 'vendeu':{const c=DJ.ca[S.venda],G=DJ.pv[S.venda],R=G.regras.filter(r=>r[0]!=='lic');
@@ -175,7 +175,7 @@ function etapaOk(){if(!S.et)return;if(S.ocup){pular=true;return;}if(!S.te.ok)ret
 function etapaVolta(){if(S.ocup){pular=true;}clique();if(S.tl>0){$('fio-in').querySelectorAll('.resp').forEach(x=>x.remove());return tela(S.tl-1);}para();vai('passos');}
 function escolheOp(b){if(S.ocup||!S.te.ops)return;const o=S.te.ops.find(x=>x.k===b.dataset.op);if(!o)return;audio();clique();if(S.te.T.t==='lic')S.lic=o.k;else S.venda=o.k;S.q=null;eu(o.n,[[oi(o.o,''),o.n]]);tela(S.tl+1);}
 /* A moldura da etapa: voltar e continuar ficam sempre no mesmo lugar; nas perguntas, as respostas aparecem em cima */
-const etDock=op=>`${op?`<div class="escolha ${S.te.ops.length===4?'quatro':S.te.ops.length>4?'seis':''}" role="group" aria-label="Respostas">${S.te.ops.map(o=>`<button type="button" class="esc" data-op="${o.k}"><span class="bol">${oi(o.o)}</span><span><b>${o.n}</b><small>${o.d}</small></span></button>`).join('')}</div>`:''}<div class="pe-linha">
+const etDock=op=>`${op?`<div class="escolha ${S.te.ops.length===4?'quatro':S.te.ops.length>4?'seis':''}" role="group" aria-label="Respostas">${S.te.ops.map(o=>{const h=`<button type="button" class="esc" data-op="${o.k}"><span class="bol">${oi(o.o)}</span><span><b>${o.n}</b><small>${o.d}</small></span></button>`;return S.te.T.t==='lic'?lcPor(o.k,h):h;}).join('')}</div>`:''}<div class="pe-linha">
   <button type="button" class="b-voltar" data-a="et-volta" aria-label="${S.tl?'Voltar uma tela':'Voltar para o passo a passo'}">${ic('i-esq')}</button><button type="button" class="b-acao" data-a="et-ok" id="b-et"></button></div>`;
 function marcaEt(){const b=$('b-et');if(!b)return;const s=S.te||{},ult=S.et&&S.tl===telas(S.et).length-1;let h,off=false,fl=false;
   if(S.ocup){h=`${ONDA}<span>Pular a fala</span>`;fl=true;}else if(s.ops){h='Escolha uma opção';off=true;}else if(!s.ok){h=s.dica;off=true;}
