@@ -181,7 +181,7 @@ const ONDA='<span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i
 /* Na abertura, a moldura tem sempre a mesma altura: só o texto dela troca */
 function dockHTML(q){const volta=(t,off)=>`<button type="button" class="b-voltar" data-a="volta" aria-label="${t}" ${off?'disabled':''}>${ic('i-esq')}</button>`;
   if(q==='inicio')return `<button type="button" class="b-casa" data-a="ola"><span><b>Conversar com a Sol</b><small>A conversa tem som</small></span><span class="vai">${ic('i-sobe')}</span></button>`;
-  if(q==='ola'||q==='fala')return `<div class="b-casa parado" role="status"><span><b>A Sol está falando</b><small>${cel()?'Toque para adiantar':'Toque nela para adiantar'}</small></span><span class="vai som">${ONDA}</span></div>`;
+  if(q==='ola'||q==='fala')return `<div class="b-casa parado" role="status"><span><b>A Sol está falando</b><small>${cel()?'Toque para adiantar':'Toque nela para adiantar'}</small></span><span class="vai voz-on">${ONDA}</span></div>`;
   if(q==='pronto')return `<button type="button" class="b-casa" data-a="comeca"><span><b>Vamos começar</b><small>Você responde tocando nas opções</small></span><span class="vai">${ic('i-dir')}</span></button>`;
   if(q==='ano')return `<div class="pe-linha">${volta('Voltar e mudar os produtos')}<button type="button" class="b-acao" data-a="continua">Entendi, continuar</button></div>`;
   if(q==='fim')return `<div class="pe-linha">${volta('Voltar para a última pergunta')}<button type="button" class="b-acao" data-a="painel">${S.prim==='fora'?'Ir para a tela inicial':'Abrir o meu painel'} ${ic('i-dir')}</button></div>`;
@@ -257,26 +257,49 @@ function festa(i){const a=$('app');a.classList.remove('festa');void a.offsetWidt
 
 /* ===== Cartões das falas ===== */
 const qtTxt=n=>n===1?'1 cliente':`${n} clientes`;
+/* O exemplo de 12 meses. Cada mês pago põe mais uma moeda na pilha: em cima dela, a soma até ali. Tocar em um mês, ou passar o mouse, mostra o total até ele. */
+for(const k of ['moeda','moeda-venda'])document.documentElement.style.setProperty('--'+k,`url("${new URL(O3[k],document.baseURI).href}")`);
+const MO_D=[0,.7,-.6,.3,-.8,.5,-.2,.8,-.5,.2,-.7,.4];
+const MO_SO={livre:['Até 2% ao mês','Depois de um valor no fechamento. Em reais, muda a cada contrato.'],placas:['Até 10% do projeto','Uma vez, na venda. Em reais, muda a cada projeto.'],eletro:['10% do contrato','E depois 2% de cada recarga. Em reais, muda a cada contrato.']};
+const moPaga=(n,d)=>n*d>1?'se pagarem em dia':'se pagar em dia';
+const moTit=m=>m===12?'Soma de 12 meses':m===1?'No primeiro mês':`Soma até o mês ${m}`;
+const moPilha=(q,k,c='')=>`<span class="mo-s ${c}" style="--q:${q};--k:${k}">${Array.from({length:q},(_,j)=>`<i style="--j:${j};--d:${MO_D[j]}"></i>`).join('')}</span>`;
 function anoHTML(p){const P=PR.filter(x=>p.includes(x.k)),D=P.filter(x=>x.v),F=P.filter(x=>!x.v),n=S.qt,soma=D.reduce((a,x)=>a+x.v,0);if(!P.length)return '';
-  const cel=(x,l)=>x.v?Array.from({length:12},(_,k)=>`<i class="m" style="--k:${k};--l:${l}" data-v="${x.v}">${x.v*n}</i>`).join('')
-    :`<i class="u" style="--k:0;--l:${l}">1×</i><i class="faixa ${x.faixa?'m':'z'}" style="--k:3;--l:${l}">${x.faixa||'não rende de novo'}</i>`;
-  return `<div class="cartao ano">
-    <div class="an-top"><div><h3>${D.length?`Exemplo com <span data-qtx>${qtTxt(n)}</span> de cada`:'Como você recebe'}</h3><p>${D.length?'Contando 12 meses a partir da venda.':'A partir do mês da venda.'}</p></div>
-      ${D.length?`<div class="qt" role="group" aria-label="Clientes de cada produto"><span>Clientes de cada</span><span class="qt-op">${[1,5,10].map(q=>`<button type="button" data-qt="${q}" aria-pressed="${q===n}">${q}</button>`).join('')}</span></div>`:''}</div>
-    ${D.length?`<div class="an-soma"><div><small>${D.length>1?`Somando ${lista(D.map(x=>x.nome))}`:`Só com ${D[0].nome}`}</small><strong><span data-t="${soma}">${reais(soma*n)}</span> <em>por mês</em></strong></div>${ic('i-dir')}<div><small>Se todos pagarem em dia</small><strong><span data-t="${soma*12}">${reais(soma*12*n)}</span> <em>em 12 meses</em></strong></div></div>`
-      :`<div class="an-soma so">O valor em reais muda a cada venda, porque é uma parte do ${F.length>1?'contrato':F[0].k==='placas'?'projeto':'contrato'}.</div>`}
-    <div class="an-eixo" aria-hidden="true"><span>${D.length?'R$ em cada mês':'Mês'}</span><span class="an-m">${Array.from({length:12},(_,k)=>`<span>${k+1}</span>`).join('')}</span><span></span></div>
-    ${P.map((x,l)=>`<div class="an-l"><span class="an-n">${oi(x.ob,'')}<span><b>${x.nome}</b><small>${x.regra}</small></span></span>
-      <span class="an-m" role="img" aria-label="${x.v?`Paga todo mês, por 12 meses.`:x.faixa?`Paga na venda e depois ${x.faixa}.`:'Paga uma vez, na venda.'}">${cel(x,l)}</span>
-      <span class="an-v">${x.v?`<b data-t="${x.v*12}">${reais(x.v*12*n)}</b><small>em 12 meses</small>`:`<b>Varia</b><small>${x.varia}</small>`}</span></div>`).join('')}
-    ${F.length?`<div class="leg"><span><i class="u">1×</i>pago uma vez, na venda</span></div>`:''}
-    <p class="an-nota">${D.length&&F.length?`${lista(F.map(x=>x.nome))} ${F.length>1?'ficam':'fica'} fora da soma, porque o valor depende de cada contrato. `:''}${D.some(x=>x.k!=='seguros')?`Conta com o PRO, a meta de vendas do mês. Sem ele, ${lista(D.filter(x=>x.k!=='seguros').map(x=>x.nome))} ${D.filter(x=>x.k!=='seguros').length>1?'pagam':'paga'} a metade. `:''}${p.includes('eletro')?'No Eletroposto Fast e Ultra, os 10% chegam por parcela. ':''}${p.includes('green')?'O Green está na faixa A do cliente, a de 4%. ':''}É um exemplo, não uma promessa de ganho.</p></div>`;}
+  const um=P.length===1,semPro=D.filter(x=>x.k!=='seguros'),dp=F.some(x=>x.faixa),so=um?MO_SO[P[0].k]:['O valor muda a cada venda','Porque é uma parte do contrato, e não um valor fixo.'];
+  const topo=`<div class="mo-h"><span class="mo-ob" aria-hidden="true">${oi(um?P[0].ob:'moedas','')}</span>
+      <div><h3>${D.length?`<span data-qtx>${qtTxt(n)}</span> de ${um?P[0].nome:'cada produto'}`:lista(P.map(x=>x.nome))}</h3><p>${um?(D.length?P[0].regra:P[0].o):D.length?(D.length>1?'Somando ':'Só com ')+lista(D.map(x=>x.nome)):'A partir do mês da venda'}</p></div>
+      ${D.length?`<div class="qt" role="group" aria-label="${um?'Clientes':'Clientes de cada produto'}"><span>${um?'Clientes':'Clientes de cada'}</span><span class="qt-op">${[1,5,10].map(q=>`<button type="button" data-qt="${q}" aria-pressed="${q===n}">${q}</button>`).join('')}</span></div>`:''}</div>`;
+  const palco=D.length?`<div class="mo-p" data-v="${soma}" data-m="12" data-f="12">
+      <div class="mo-n"><small>${moTit(12)}</small><strong data-t="${soma*12}">${reais(soma*12*n)}</strong><p>${oi('dinheiro','')}<span><b data-t="${soma}">${reais(soma)}</b> por mês, <span data-pg="${D.length}">${moPaga(n,D.length)}</span></span></p></div>
+      <input type="range" class="mo-r" min="1" max="12" value="12" aria-label="Somar até o mês" aria-valuetext="Soma de 12 meses: ${reais(soma*12*n)}">
+      <div class="mo-c" aria-hidden="true">${Array.from({length:12},(_,k)=>`<span class="mo-m${k===11?' sel':''}${[0,2,5,8,11].includes(k)?' mar':''}" style="--k:${k}"><b data-mos="${soma*(k+1)}">${(soma*(k+1)*n).toLocaleString('pt-BR')}</b>${moPilha(k+1,k)}<em>${k+1}</em></span>`).join('')}</div></div>`
+    :`<div class="mo-p so"><div class="mo-n"><strong>${so[0]}</strong><p>${so[1]}</p></div>
+      <div class="mo-c" aria-hidden="true">${Array.from({length:12},(_,k)=>`<span class="mo-m${k?'':' v1'}" style="--k:${k}">${moPilha(1,k,k?dp?'':'nd':'v1')}<em>${k+1}</em></span>`).join('')}</div></div>
+      <div class="mo-lg"><span><i></i>Mês da venda</span>${dp?`<span class="dp"><i></i>Depois, ${um?P[0].faixa:'uma parte menor, conforme o produto'}</span>`:'<span class="nd"><i></i>Não rende de novo</span>'}</div>`;
+  return `<div class="cartao ano">${topo}${palco.replace(`>${reais(soma)}</b> por mês`,`>${reais(soma*n)}</b> por mês`)}
+    ${um?'':`<ul class="mo-ps n${P.length}${F.length?' f':''}">${P.map(x=>`<li>${oi(x.ob,'')}<span><b>${x.nome}</b><small>${x.regra}</small></span><span class="mo-v">${x.v?`<b data-t="${x.v}">${reais(x.v*n)}</b><small>por mês</small>`:`<b>Varia</b><small>${x.varia}</small>`}</span></li>`).join('')}</ul>`}
+    <p class="an-nota">${D.length&&F.length?`${lista(F.map(x=>x.nome))} ${F.length>1?'ficam':'fica'} fora da soma, porque o valor depende de cada contrato. `:''}${semPro.length?`Conta com o PRO, a meta de vendas do mês. Sem ele, ${lista(semPro.map(x=>x.nome))} ${semPro.length>1?'pagam':'paga'} a metade. `:''}${p.includes('eletro')?'No Eletroposto Fast e Ultra, os 10% chegam por parcela. ':''}${p.includes('green')?'O Green está na faixa A do cliente, a de 4%. ':''}É&nbsp;um exemplo, não uma promessa de ganho.</p></div>`;}
+/* Vai até o mês: acende as pilhas até ele e refaz o total */
+function moVai(p,m,fixa){if(fixa)p.dataset.f=m;const r=p.querySelector('.mo-r'),v=p.dataset.v*m;if(+r.value!==m)r.value=m;if(+p.dataset.m===m)return;p.dataset.m=m;
+  p.querySelectorAll('.mo-m').forEach((e,i)=>{e.classList.toggle('fora',i>=m);e.classList.toggle('sel',i===m-1);});
+  p.querySelector('.mo-n small').textContent=moTit(m);const t=p.querySelector('.mo-n strong');t.dataset.t=v;conta(t,v*S.qt);r.setAttribute('aria-valuetext',`${moTit(m)}: ${reais(v*S.qt)}`);}
+/* Na entrada, o total sobe junto com as moedas, do mês 1 ao 12 */
+function moAnda(p){const id=p._a=(p._a||0)+1,t0=performance.now();p.classList.add('anda');moVai(p,1);const N=p.querySelector('.mo-n strong');N._c++;N.textContent=reais(0);
+  const f=t=>{if(p._a!==id||!p.isConnected)return;const m=Math.min(12,1+Math.floor((t-t0-480)/112));if(m===1&&!N._u){N._u=1;conta(N,p.dataset.v*S.qt);}if(m>1)moVai(p,m);if(m<12)requestAnimationFrame(f);else p.classList.remove('anda');};requestAnimationFrame(f);}
+const moPara=p=>{p._a=(p._a||0)+1;p.classList.remove('anda');};
+document.addEventListener('animationstart',e=>{if(e.animationName==='moabre'&&!reduz)moAnda(e.target);});
+document.addEventListener('input',e=>{if(e.target.className!=='mo-r')return;const p=e.target.parentNode;moPara(p);moVai(p,+e.target.value,true);});
+document.addEventListener('click',e=>{if(e.target.className==='mo-r'){const p=e.target.parentNode;p.dataset.f=p.dataset.m;}});
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||e.target.className!=='mo-r')return;const p=e.target.parentNode,r=e.target.getBoundingClientRect();moPara(p);moVai(p,Math.max(1,Math.min(12,Math.ceil((e.clientX-r.left)/r.width*12))));});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.className==='mo-r'){const p=e.target.parentNode;if(e.buttons)return;moVai(p,+p.dataset.f);}});
 /* Trocar 1, 5 ou 10 clientes refaz as contas no próprio cartão */
 function quantos(b){const n=+b.dataset.qt,C=document;S.qt=n;clique();
   C.querySelectorAll('[data-qt]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.qt===n)));
   C.querySelectorAll('[data-qtx]').forEach(x=>x.textContent=qtTxt(n));
-  C.querySelectorAll('[data-v]').forEach(x=>x.textContent=x.dataset.v*n);
-  C.querySelectorAll('[data-t]').forEach(x=>conta(x,x.dataset.t*n));}
+  C.querySelectorAll('.mo-m [data-mos]').forEach(x=>x.textContent=(x.dataset.mos*n).toLocaleString('pt-BR'));
+  C.querySelectorAll('[data-pg]').forEach(x=>x.textContent=moPaga(n,+x.dataset.pg));
+  C.querySelectorAll('.mo-p[data-v]').forEach(p=>p.querySelector('.mo-r').setAttribute('aria-valuetext',`${moTit(+p.dataset.m)}: ${reais(p.dataset.v*p.dataset.m*n)}`));
+  C.querySelectorAll('.ano [data-t]').forEach(x=>conta(x,x.dataset.t*n));}
 function conta(e,alvo){const de=+(e.textContent.replace(/\D/g,''))||0,t0=performance.now(),id=e._c=(e._c||0)+1;if(reduz){e.textContent=reais(alvo);return;}
   const f=t=>{if(e._c!==id)return;const p=Math.min(1,(t-t0)/420),q=1-Math.pow(1-Math.max(0,p),3);e.textContent=reais(Math.round(de+(alvo-de)*q));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 

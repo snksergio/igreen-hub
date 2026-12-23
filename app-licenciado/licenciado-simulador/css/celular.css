@@ -80,7 +80,7 @@
   .app[data-tec] .casa{display:none}
 
   /* Leitura: nada abaixo de 12 px. Toque: a área passa do desenho, sem mudar o tamanho dele */
-  .app .an-m i,.app .an-m i[class],.an-eixo{font-size:12px}.an-n small,.an-v small,.an-eixo>span:first-child,.nvs .aqui,.lic em{font-size:12.5px}.pf-tri span{font-size:12.5px}.ft-g .off small{font-size:12px;letter-spacing:-.02em}
+  .nvs .aqui,.lic em{font-size:12.5px}.pf-tri span{font-size:12.5px}.ft-g .off small{font-size:12px;letter-spacing:-.02em}
   .ca{position:relative}.ca-t::after{content:'';position:absolute;inset:0}
   .chip,.qt-op button,.pg-h .b-peq,.fu-abas button{position:relative}.chip::after,.pg-h .b-peq::after{content:'';position:absolute;inset:-3px 0}.qt-op button::after{content:'';position:absolute;inset:-6px 0}
   .app[data-livre] .sug{padding-block:3px;margin-block:-3px}
@@ -127,7 +127,7 @@
 @media (max-width:720px) and (min-height:620px) and (max-height:740px){.escolha.seis .esc small,.escolha.oito .esc small{display:block;font-size:12px;line-height:1.25}.escolha.seis .esc,.escolha.oito .esc{min-height:54px}}
 @media (max-width:720px) and (max-height:600px){.app .fio-in{--fg:19}.app[data-passo] .fio-in{--fg:18.5}}
 @media (max-width:720px) and (max-height:740px){.app .acs:has([data-nv-a]) .ac{min-height:99px}}
-@media (max-width:350px){.app .ct5{gap:7px;grid-template-columns:auto minmax(8px,1fr) auto}.app .ct-s{gap:4px}.ab{font-size:11px;letter-spacing:-.02em}.app .an-m i,.app .an-m i[class]{font-size:11px}.ft-g .off small{font-size:11px;letter-spacing:-.04em}.ca-t em{padding:8px 12px}}
+@media (max-width:350px){.app .ct5{gap:7px;grid-template-columns:auto minmax(8px,1fr) auto}.app .ct-s{gap:4px}.ab{font-size:11px;letter-spacing:-.02em}.ft-g .off small{font-size:11px;letter-spacing:-.04em}.ca-t em{padding:8px 12px}}
 @media (max-width:720px) and (prefers-reduced-motion:reduce){.fh,.app[data-fh] .fh,.fh-veu,.abas-in::before,.lig::after,.fu-abas::before{transition:none}}
 /* Celular deitado: some a moldura do campo e as sugestões, e o conteúdo ganha a altura */
 @media (min-width:721px) and (max-height:480px) and (pointer:coarse){
@@ -144,6 +144,6 @@
 }
 @media (prefers-reduced-motion:reduce){
   .respira,.janela,.jan,.fundos,.fio-in.vai,.ca,.pg.nova>*,.aj,.cvx,.veu,.trilho{animation:none!important}
-  .nova .extra,.nova .eu,.dock-in>*,.nova .an-m i,.nova .pf-star,.nova .pf-tri::after{animation:none}
+  .nova .extra,.nova .eu,.dock-in>*,.nova .pf-star,.nova .pf-tri::after{animation:none}
   .cap::before,.tb .ic,.app,.palco,.caixa,.compo,.compo-top,.tx,.gr,.app[data-t] #fio,.atalhos,.it,.fio-in,.ln,.fala .dobra>p,.w,.sol .camada{transition:none}
 }

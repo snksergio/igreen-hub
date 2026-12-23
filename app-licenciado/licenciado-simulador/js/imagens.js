@@ -94,7 +94,9 @@ const O3 = {
   "cartao": "img/objetos/cartao.webp",
   "sol": "img/objetos/sol.webp",
   "sino": "img/objetos/sino.webp",
-  "casa": "img/objetos/casa.webp"
+  "casa": "img/objetos/casa.webp",
+  "moeda": "img/objetos/moeda.webp",
+  "moeda-venda": "img/objetos/moeda-venda.webp"
 };
 
 /* Busca tudo logo no começo, para a Sol trocar de pose sem esperar */
