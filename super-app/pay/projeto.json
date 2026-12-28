@@ -1,9 +1,13 @@
 {
   "nome": "iGreen Pay · conta, Pix e cartão",
-  "descricao": "Fluxos do iGreen Pay no tema escuro: cartão de crédito, faturas, limite, Pix, serviços da conta, gestão financeira, carteira e configurações. Na segunda aba, as homes e telas do cartão para validar.",
+  "descricao": "iGreen Pay no tema escuro: cartão, faturas, limite, Pix, serviços da conta, gestão, carteira e configurações. A versão nova traz o fluxo com decisões, os motions, os cenários de erro e três temas.",
   "tipo": "proposta",
-  "atualizado": "2026-12-16",
+  "atualizado": "2026-12-28",
   "paginas": [
+    {
+      "nome": "Canvas 2.0 · fluxos com decisões e motions",
+      "arquivo": "canvas-2.html"
+    },
     {
       "nome": "Fluxos do Pay",
       "arquivo": "index.html"
@@ -11,6 +15,18 @@
     {
       "nome": "Propostas a validar",
       "arquivo": "propostas-a-validar.html"
+    }
+  ],
+  "versoes": [
+    {
+      "nome": "v2 · fluxo com decisões, motions e temas",
+      "arquivo": "canvas-2.html",
+      "data": "2026-12-28"
+    },
+    {
+      "nome": "v1 · fluxos do Pay",
+      "arquivo": "index.html",
+      "data": "2026-12-16"
     }
   ],
   "tags": [
@@ -28,6 +44,9 @@
     "carteira",
     "favoritos",
     "configurações",
-    "tema escuro"
+    "tema escuro",
+    "user flow",
+    "motion",
+    "cenário de erro"
   ]
 }
