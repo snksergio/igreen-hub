@@ -1,0 +1,10 @@
+{
+  "nome": "Tour guiado das novidades",
+  "descricao": "O padrão de tour para apresentar funcionalidades novas no app do Club e no do licenciado: apresentação, passos na própria tela, conclusão e como rever. Um motor só; cada demanda preenche o conteúdo.",
+  "tipo": "prototipo",
+  "atualizado": "2026-12-28",
+  "paginas": [
+    { "nome": "Tour guiado: demonstração interativa", "arquivo": "index.html" }
+  ],
+  "tags": ["guia", "onboarding", "passo a passo", "novidade", "tutorial", "recorrência", "clientes telecom", "pular", "react native", "ilustração"]
+}
