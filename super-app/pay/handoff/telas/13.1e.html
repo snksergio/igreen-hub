@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.1e · Novo acesso</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/13-notificacoes-e-ajuda.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Novo acesso</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="padding: var(--spacing-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight); text-wrap: balance">Foi você que entrou?</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Alguém abriu a sua conta por um celular novo.</p>
+      </div>
+      <div style="margin: var(--spacing-4-5) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-1) var(--spacing-4)">
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Celular</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">iPhone 15</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Lugar</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">São Paulo, SP</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Quando</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">14/12/2026 · 19:22</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Entrou com</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Biometria</span>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--destructive); color: var(--destructive-foreground)">Não fui eu</button>
+      <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Fui eu</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

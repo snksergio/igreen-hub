@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19.3 · Confirme o pagamento</title>
+<!-- Tipo: sheet. Construa só o que está em role="dialog"; o resto é a tela que fica atrás. Fluxo: ../fluxos/19-pagar-a-fatura.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.opc{cursor:pointer;transition:box-shadow .2s ease}
+.opc:has(input:checked){box-shadow: var(--shadow-ring)}
+.opc .marca{border: 1.5px solid var(--input-strong);background:transparent;color:transparent}
+.opc:has(input:checked) .marca{border-color: var(--primary);background: var(--primary);color: var(--primary-foreground)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pagar a fatura</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin-top: var(--spacing-2); display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: #4D2C10; color: #FDBA74; font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="clock-4" width="13" height="13" stroke-width="2.6"></svg>Fechada</span>
+        <span style="margin-top: var(--spacing-2-5); font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Fatura de janeiro</span>
+        <div style="margin-top: var(--spacing-0-5)"><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-1); font-variant-numeric: tabular-nums; color: var(--foreground); white-space: nowrap">
+          <span style="font-size: var(--text-base); font-weight: var(--font-weight-extrabold)">R$</span>
+          <span style="font-size: var(--text-display-lg); line-height: var(--leading-11-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tightest)">486</span>
+          <span style="font-size: var(--text-lg); font-weight: var(--font-weight-extrabold); color: var(--subtle-foreground)">,30</span>
+        </span></div>
+        <span style="margin-top: var(--spacing-0-5); font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground)">Vence em 10/01</span>
+      </div>
+      <span style="display: block; margin: var(--spacing-6) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Como você quer pagar</span>
+      <div style="margin: var(--spacing-2) var(--spacing-4) 0; display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+        <label class="opc" style="min-height: 68px; box-sizing: border-box; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: var(--spacing-2-5) var(--spacing-3-5); display: flex; align-items: center; gap: var(--spacing-3)">
+          <input type="radio" name="pcs" checked class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="wallet" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Saldo do Pay</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Disponível R$&nbsp;650,00 · fica R$&nbsp;163,70</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+        <label class="opc" style="min-height: 68px; box-sizing: border-box; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: var(--spacing-2-5) var(--spacing-3-5); display: flex; align-items: center; gap: var(--spacing-3)">
+          <input type="radio" name="pcs" class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="pix" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Outro banco, com Pix</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Copie o código e pague no app do banco</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+      </div>
+      <p style="margin: var(--spacing-3-5) var(--spacing-5) 0; display: flex; align-items: flex-start; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">
+        <span style="display: flex; flex-shrink: 0; margin-top: 1px; color: var(--secondary-foreground)">
+          <svg data-icon="info" width="16" height="16" stroke-width="2"></svg>
+        </span>
+        <span>O pagamento é sempre do valor total da fatura.</span>
+      </p>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Continuar</button>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--overlay)"></div>
+    <div role="dialog" aria-label="Confirme o pagamento" style="position: absolute; left: 0; right: 0; bottom: 0; padding: var(--spacing-2-5) 0 var(--spacing-7-5); border-radius: var(--radius-4xl) var(--radius-4xl) 0 0; background: var(--popover); --key: rgba(255,255,255,0.06); border-top: 1px solid var(--input); box-shadow: var(--shadow-sheet); display: flex; flex-direction: column">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: var(--radius-full); background: var(--handle)"></span>
+      <div style="padding: var(--spacing-4-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-3xl); line-height: var(--leading-6-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight)">Confirme o pagamento</h2>
+      </div>
+      <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-1) var(--spacing-4)">
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Fatura</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Janeiro · vence em 10/01</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Valor</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0"><span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;486,30</span></span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Pago com</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Saldo do Pay</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Saldo depois do pagamento</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">R$&nbsp;163,70</span>
+        </div>
+      </div>
+      <div style="padding: var(--spacing-4) var(--spacing-4) 0; display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+        <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Pagar R$&nbsp;486,30</button>
+        <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

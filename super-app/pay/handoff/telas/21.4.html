@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21.4 · Primeiro mês</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/21-gestao-financeira.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Gestão financeira</h1>
+        <button aria-label="Como funciona" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="circle-question-mark" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2)">
+        <button disabled aria-label="Mês anterior" style="width: 44px; height: 44px; flex-shrink: 0; border: 0; padding: 0; border-radius: var(--radius-full); background: transparent; color: var(--subtle-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="chevron-left" width="20" height="20" stroke-width="2.2"></svg>
+        </button>
+        <button aria-label="Escolher o mês. Agora: Dezembro 2026" style="height: 44px; padding: 0 var(--spacing-3-5) 0 var(--spacing-4-5); box-sizing: border-box; border-radius: var(--radius-full); border: 1px solid rgba(255,255,255,0.14); background: var(--card); color: var(--foreground); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; gap: var(--spacing-1-5); white-space: nowrap">Dezembro 2026<span style="display: flex; color: var(--muted-foreground)">
+          <svg data-icon="chevron-down" width="16" height="16" stroke-width="2.4"></svg>
+        </span></button>
+        <button disabled aria-label="Próximo mês" style="width: 44px; height: 44px; flex-shrink: 0; border: 0; padding: 0; border-radius: var(--radius-full); background: transparent; color: var(--subtle-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="chevron-right" width="20" height="20" stroke-width="2.2"></svg>
+        </button>
+      </div>
+      <p style="margin: var(--spacing-1) 0 0; text-align: center; font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Até hoje, 16/12</p>
+      <div style="margin-top: var(--spacing-5-5); padding: 0 var(--spacing-4) 0 var(--spacing-5); min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+        <h2 style="margin: 0; font-size: var(--text-2xl); line-height: var(--leading-7); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-snug)">Resumo do mês</h2>
+      </div>
+      <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; padding: var(--spacing-5-5) var(--spacing-4-5) var(--spacing-4-5); border-radius: var(--radius-3xl); border: 1px dashed rgba(255,255,255,0.20); display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="chart-line" width="24" height="24" stroke-width="1.8"></svg>
+        </span>
+        <span style="margin-top: var(--spacing-3); font-size: var(--text-lg); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold)">Seu resumo começa aqui</span>
+        <span style="margin-top: var(--spacing-1); font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Quando você fizer um Pix, pagar uma conta ou comprar no cartão, a gente separa tudo por categoria.</span>
+        <div style="align-self: stretch; margin-top: var(--spacing-4)">
+          <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Colocar dinheiro na conta</button>
+        </div>
+      </div>
+      <div style="margin-top: var(--spacing-7-5); padding: 0 var(--spacing-4) 0 var(--spacing-5); min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+        <h2 style="margin: 0; font-size: var(--text-2xl); line-height: var(--leading-7); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-snug)">Detalhamento</h2>
+      </div>
+      <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; padding: var(--spacing-4); border-radius: var(--radius-3xl); border: 1px dashed rgba(255,255,255,0.20); display: flex; align-items: center; gap: var(--spacing-3-5)">
+        <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="receipt-text" width="20" height="20" stroke-width="1.8"></svg>
+        </span>
+        <span style="min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+          <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Nenhum lançamento em dezembro</span>
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Eles aparecem aqui, do mais novo para o mais antigo.</span>
+        </span>
+      </div>
+      <div style="margin: var(--spacing-4) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+        <a style="min-height: 66px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="sliders-horizontal" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Gerenciar categorias</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">As 10 do app · crie as suas</span>
+          </span>
+          <span style="color: var(--subtle-foreground); display: flex">
+            <svg data-icon="chevron-right" width="18" height="18" stroke-width="2.2"></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

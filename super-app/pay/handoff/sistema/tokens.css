@@ -1,0 +1,266 @@
+/* Tokens do iGreen Pay. Nomes no padrão do shadcn/ui e do Tailwind. O mesmo conteúdo, para React Native, está em tokens.ts.
+   Tema: :root é o iGreen Pay (verde). [data-theme="premium"] e [data-theme="champagne"] trocam só o que muda. */
+:root {
+  /* Paleta: não use direto na tela, use os papéis abaixo */
+  --white: #FFFFFF;
+  --neutral-50: #F2F4F3;
+  --neutral-200: #CDD3CF;
+  --neutral-400: #A2AAA5;
+  --neutral-500: #848C87;
+  --neutral-900: #141816;
+  --neutral-950: #111513;
+  --green-200: #9BE6BC;
+  --green-300: #7BE0A6;
+  --green-400: #5CD394;
+  --green-600: #338449;
+  --green-900: #1B4D2E;
+  --red-300: #FF9A90;
+  --red-400: #F26D63;
+  --red-600: #A9403A;
+  --red-900: #4D1F1F;
+  --amber-200: #F7D27A;
+  --amber-300: #F5C451;
+  --amber-900: #4A3A12;
+  --amber-950: #2B2208;
+
+  /* Superfícies */
+  --background: #060907; /* O fundo do app */
+  --background-from: #143023; /* Começo do degradê do fundo, no canto de cima */
+  --background-via: #0A1711; /* Meio do degradê do fundo */
+  --background-to: #050806; /* Fim do degradê do fundo */
+  --foreground: var(--neutral-50); /* Texto principal e ícones */
+  --foreground-strong: var(--white); /* Texto sobre foto, cartão ou cor forte */
+  --card: rgba(255, 255, 255, 0.06); /* Fundo de card e de campo */
+  --card-solid: var(--neutral-900); /* Card de dentro do aviso, sem transparência */
+  --popover: #0F1713; /* Fundo da sheet */
+  --toast: #1A2720; /* Fundo do aviso que aparece embaixo */
+  --overlay: rgba(0, 0, 0, 0.62); /* Véu escuro atrás da sheet */
+  --inverse: var(--white); /* Aba escolhida e botão Voltar */
+  --inverse-foreground: var(--neutral-950); /* Texto e ícone sobre o inverse */
+
+  /* Ações */
+  --primary: var(--green-600); /* Botão principal, ligado, confirmado */
+  --primary-foreground: var(--white); /* Texto sobre o primary */
+  --secondary: rgba(255, 255, 255, 0.08); /* Botão secundário e círculo dos ícones */
+  --secondary-foreground: var(--neutral-200); /* Ícone e texto de apoio sobre o secondary */
+  --muted: rgba(255, 255, 255, 0.10); /* Botão redondo de ícone e marcador neutro */
+  --muted-foreground: var(--neutral-400); /* Texto de apoio e rótulo */
+  --subtle-foreground: var(--neutral-500); /* Botão desligado e texto que ainda não foi preenchido */
+  --link: var(--green-400); /* Link e ação em texto */
+  --progress: var(--green-400); /* Barra que enche e passo já feito */
+  --track: rgba(255, 255, 255, 0.14); /* Trilho da barra e do interruptor desligado */
+  --key: rgba(255, 255, 255, 0.09); /* Tecla do teclado numérico */
+  --handle: rgba(255, 255, 255, 0.24); /* Puxador da sheet */
+
+  /* Avisos */
+  --destructive: var(--red-600); /* Botão que apaga, cancela ou bloqueia */
+  --destructive-foreground: var(--white); /* Texto sobre o destructive */
+  --destructive-text: var(--red-300); /* Mensagem de erro e ação perigosa em texto */
+  --destructive-ring: var(--red-400); /* Contorno do campo com erro */
+  --destructive-muted: var(--red-900); /* Fundo da etiqueta de erro */
+  --success-text: var(--green-200); /* Texto do aviso verde */
+  --success-muted: var(--green-900); /* Fundo da etiqueta de concluído */
+  --success-muted-foreground: var(--green-300); /* Texto da etiqueta de concluído */
+  --success-border: rgba(92, 211, 148, 0.30); /* Borda do aviso verde */
+  --warning: var(--amber-300); /* Círculo de atenção e texto da etiqueta pendente */
+  --warning-foreground: var(--amber-950); /* Ícone sobre o warning */
+  --warning-text: var(--amber-200); /* Texto do aviso amarelo */
+  --warning-muted: var(--amber-900); /* Fundo da etiqueta pendente */
+  --warning-border: rgba(245, 196, 81, 0.32); /* Borda do aviso amarelo */
+
+  /* Linhas */
+  --border: rgba(255, 255, 255, 0.10); /* Borda do card */
+  --border-subtle: rgba(255, 255, 255, 0.08); /* Linha entre os itens de uma lista */
+  --border-strong: rgba(255, 255, 255, 0.16); /* Borda do botão secundário e do botão redondo */
+  --input: rgba(255, 255, 255, 0.12); /* Borda do campo */
+  --input-strong: rgba(255, 255, 255, 0.34); /* Borda do rádio e da caixa de marcar */
+  --ring: var(--green-400); /* Contorno do que está escolhido ou em foco */
+
+  /* Categorias e gráficos */
+  --chart-1: #1E9E58; /* Mercado */
+  --chart-2: #338CED; /* Transporte */
+  --chart-3: #A88300;
+  --chart-4: #8A75E8;
+  --chart-5: #00808A;
+  --chart-6: #5660D4;
+  --chart-7: #A64EC0;
+  --chart-8: #DB6428;
+  --chart-9: #C84F8E;
+  --chart-10: #9A5F3C;
+
+  /* Superfícies de mais de uma camada */
+  --background-glow: radial-gradient(115% 95% at 0% 0%, rgba(119, 211, 162, 0.228) 0%, rgba(119, 211, 162, 0.072) 34%, rgba(119, 211, 162, 0) 64%); /* A luz do canto de cima, que muda com o tema */
+  --card-glow: radial-gradient(130% 100% at 0% 0%, rgba(119, 211, 162, 0.11) 0%, rgba(119, 211, 162, 0.033) 30%, rgba(119, 211, 162, 0) 58%); /* A mesma luz, dentro do card */
+  --card-solid-glow: radial-gradient(130% 100% at 0% 0%, rgba(119, 211, 162, 0.099) 0%, rgba(119, 211, 162, 0.022) 32%, rgba(119, 211, 162, 0) 58%); /* A luz do card de dentro do aviso */
+  --success-surface: linear-gradient(180deg, rgba(92,211,148,0.17) 0%, rgba(92,211,148,0.10) 100%); /* Fundo do aviso verde */
+  --warning-surface: linear-gradient(180deg, rgba(245,196,81,0.17) 0%, rgba(245,196,81,0.10) 100%); /* Fundo do aviso amarelo */
+  --destructive-surface: linear-gradient(180deg, rgba(255,120,104,0.18) 0%, rgba(255,120,104,0.10) 100%); /* Fundo do aviso vermelho */
+
+  /* O cartão do banco e a luz, que mudam com o tema */
+  --bank-card-1: #1F6B46;
+  --bank-card-2: #0F432C;
+  --bank-card-3: #185A3A;
+  --bank-card-4: #0A301E;
+  --bank-card-portrait-1: #2B8054;
+  --bank-card-portrait-2: #145237;
+  --bank-card-portrait-3: #0C3823;
+  --bank-card-action: #FFFFFF;
+  --bank-card-action-foreground: #0F3D27;
+  --background-rgb: 6, 9, 7;
+  --popover-rgb: 15, 23, 19;
+  --glow-rgb: 119, 211, 162;
+  --glow-card: 1.1;
+  --glow-page: 1.2;
+  --hero-green: 1;
+
+  /* Texto */
+  --text-2xs: 11px; /* Rótulo pequeno em maiúsculas */
+  --text-xs: 12px; /* Etiqueta e nota */
+  --text-sm: 13px; /* Apoio de linha e aviso */
+  --text-md: 14px; /* Texto secundário */
+  --text-base: 15px; /* Título de linha e texto corrido */
+  --text-lg: 16px; /* Botão */
+  --text-xl: 17px; /* Nome da tela, no topo */
+  --text-2xl: 18px; /* Título de seção */
+  --text-3xl: 20px; /* Título de sheet pequena */
+  --text-heading-sm: 22px; /* Título de sheet */
+  --text-heading-md: 24px; /* Número do teclado */
+  --text-heading-lg: 26px; /* Título de status */
+  --text-display-sm: 32px; /* Valor em comprovante */
+  --text-display-md: 36px; /* Valor em destaque */
+  --text-display-lg: 40px; /* Valor digitado */
+  --text-display-xl: 44px; /* Valor na conferência */
+  --font-weight-normal: 400; /* Texto corrido e apoio */
+  --font-weight-medium: 500; /* Raro: data da fatura */
+  --font-weight-semibold: 600; /* Rótulo e número do teclado */
+  --font-weight-bold: 700; /* Título de linha */
+  --font-weight-extrabold: 800; /* Título e botão */
+  --leading-4: 16px;
+  --leading-5: 20px;
+  --leading-6: 24px;
+  --leading-7: 28px;
+  --leading-8: 32px;
+  --leading-3-5: 14px;
+  --leading-4-5: 18px;
+  --leading-5-5: 22px;
+  --leading-6-5: 26px;
+  --leading-7-5: 30px;
+  --leading-9-5: 38px;
+  --leading-10-5: 42px;
+  --leading-11-5: 46px;
+  --leading-12-5: 50px;
+  --tracking-tightest: -0.035em; /* Valores grandes */
+  --tracking-tighter: -0.03em; /* Título de status */
+  --tracking-tight: -0.02em; /* Título de sheet */
+  --tracking-snug: -0.01em; /* Nome da tela */
+  --tracking-wide: 0.02em; /* Sigla no círculo */
+  --tracking-wider: 0.04em; /* Bandeira do cartão */
+  --tracking-widest: 0.08em; /* Rótulo em maiúsculas */
+
+  /* Espaço: o número é o do Tailwind, em passos de 4 px (2-5 = 10 px) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-0-5: 2px;
+  --spacing-1-5: 6px;
+  --spacing-2-5: 10px;
+  --spacing-3-5: 14px;
+  --spacing-4-5: 18px;
+  --spacing-5-5: 22px;
+  --spacing-6-5: 26px;
+  --spacing-7-5: 30px;
+
+  /* Cantos */
+  --radius-xs: 6px; /* Miniatura de cartão */
+  --radius-sm: 8px; /* Logo pequeno */
+  --radius-md: 14px; /* Bloco pequeno */
+  --radius-lg: 16px; /* Tecla */
+  --radius-xl: 18px; /* Campo */
+  --radius-2xl: 20px; /* Card pequeno */
+  --radius-3xl: 24px; /* Card */
+  --radius-4xl: 28px; /* Topo da sheet */
+  --radius-5xl: 30px; /* Aviso (o card de dentro usa 5xl − 5 px) */
+  --radius-full: 9999px; /* Botão, etiqueta, círculo */
+
+  /* Sombras */
+  --shadow-xs: 0 2px 6px rgba(0,0,0,0.35); /* Aba escolhida */
+  --shadow-sm: 0 6px 16px -6px rgba(0,0,0,0.45); /* Botão Voltar */
+  --shadow-md: 0 6px 16px -8px rgba(0,0,0,0.7); /* Card de dentro do aviso */
+  --shadow-lg: 0 18px 40px -12px rgba(0,0,0,0.9); /* Aviso que aparece embaixo */
+  --shadow-sheet: 0 -20px 50px rgba(0,0,0,0.6); /* Sheet */
+  --shadow-button: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -8px rgba(0,0,0,0.6); /* Botão principal */
+  --shadow-highlight: inset 0 1px 0 rgba(255,255,255,0.06); /* Fio de luz no topo do card */
+  --shadow-ring: inset 0 0 0 2px var(--ring); /* Escolhido ou em foco */
+  --shadow-ring-destructive: inset 0 0 0 2px var(--destructive-ring); /* Campo com erro */
+
+  /* Movimento: como usar está em animacoes.md */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* Tudo que chega */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* O que se desenha ou troca de lugar */
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4); /* O que sai */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1); /* Passa um pouco do ponto e volta: interruptor, toast e círculo de resultado */
+  --duration-fast: 200ms; /* Troca de cor e de estado no toque */
+  --duration-normal: 320ms; /* Círculo, ícone, alerta */
+  --duration-slow: 460ms; /* Aba, card novo, sheet sobre sheet */
+  --duration-slower: 520ms; /* Sheet que sobe */
+  --duration-fill: 860ms; /* Barra que enche e valor que corre */
+}
+
+[data-theme="premium"] {
+  --background: #070808;
+  --background-from: #222323;
+  --background-via: #0F1010;
+  --background-to: #060606;
+  --popover: #151616;
+  --toast: #232625;
+  --background-glow: radial-gradient(115% 95% at 0% 0%, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 64%);
+  --card-glow: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 30%, rgba(255, 255, 255, 0) 58%);
+  --card-solid-glow: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0) 58%);
+  --bank-card-1: #353736;
+  --bank-card-2: #222423;
+  --bank-card-3: #2C2E2D;
+  --bank-card-4: #1D1E1E;
+  --bank-card-portrait-1: #222524;
+  --bank-card-portrait-2: #0D0E0E;
+  --bank-card-portrait-3: #060707;
+  --bank-card-action: #338449;
+  --bank-card-action-foreground: #FFFFFF;
+  --background-rgb: 7, 8, 8;
+  --popover-rgb: 21, 22, 22;
+  --glow-rgb: 255, 255, 255;
+  --glow-card: 1;
+  --glow-page: 1;
+  --hero-green: 0;
+}
+
+[data-theme="champagne"] {
+  --background: #0A0906;
+  --background-from: #2A2519;
+  --background-via: #14110B;
+  --background-to: #080705;
+  --popover: #191610;
+  --toast: #2A261C;
+  --background-glow: radial-gradient(115% 95% at 0% 0%, rgba(235, 214, 168, 0.19) 0%, rgba(235, 214, 168, 0.06) 34%, rgba(235, 214, 168, 0) 64%);
+  --card-glow: radial-gradient(130% 100% at 0% 0%, rgba(235, 214, 168, 0.1) 0%, rgba(235, 214, 168, 0.03) 30%, rgba(235, 214, 168, 0) 58%);
+  --card-solid-glow: radial-gradient(130% 100% at 0% 0%, rgba(235, 214, 168, 0.09) 0%, rgba(235, 214, 168, 0.02) 32%, rgba(235, 214, 168, 0) 58%);
+  --bank-card-1: #CDB689;
+  --bank-card-2: #957E53;
+  --bank-card-3: #B39B6E;
+  --bank-card-4: #665537;
+  --bank-card-portrait-1: #222524;
+  --bank-card-portrait-2: #0D0E0E;
+  --bank-card-portrait-3: #060707;
+  --bank-card-action: #338449;
+  --bank-card-action-foreground: #FFFFFF;
+  --background-rgb: 10, 9, 6;
+  --popover-rgb: 25, 22, 16;
+  --glow-rgb: 235, 214, 168;
+  --glow-card: 1;
+  --glow-page: 1;
+  --hero-green: 0;
+}

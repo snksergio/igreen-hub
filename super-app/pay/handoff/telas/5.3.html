@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 · Confira o pagamento</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/05-copia-e-cola-e-qr-code.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Confira o pagamento</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin-top: var(--spacing-2); display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span aria-hidden="true" style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 50%; background: var(--muted); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-3xl); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wide)">MB</span>
+        <span style="margin-top: var(--spacing-2-5); font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground)">Você vai pagar</span>
+        <div style="margin-top: var(--spacing-0-5)"><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-1); font-variant-numeric: tabular-nums; color: var(--foreground); white-space: nowrap">
+          <span style="font-size: var(--text-base); font-weight: var(--font-weight-extrabold)">R$</span>
+          <span style="font-size: var(--text-display-lg); line-height: var(--leading-11-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tightest)">87</span>
+          <span style="font-size: var(--text-lg); font-weight: var(--font-weight-extrabold); color: var(--subtle-foreground)">,40</span>
+        </span></div>
+        <span style="margin-top: var(--spacing-0-5); font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">para Mercado Bom Preço</span>
+      </div>
+      <div style="margin-top: var(--spacing-2-5); display: flex; justify-content: center">
+        <span style="height: 28px; padding: 0 var(--spacing-3); border-radius: var(--radius-full); background: var(--secondary); display: inline-flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--secondary-foreground)"><svg data-icon="lock" width="14" height="14" stroke-width="2"></svg>Valor definido por quem cobra</span>
+      </div>
+      <div style="margin: var(--spacing-4) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-2) var(--spacing-4)">
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">CNPJ</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">12.345.678/0001-90</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Instituição</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Banco Horizonte S.A.</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Identificação</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Pedido 4471</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Vale até</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Hoje, 23:59</span>
+        </div>
+        <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Sai de</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Saldo do Pay · fica R$&nbsp;62,60</span>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Pagar R$&nbsp;87,40</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

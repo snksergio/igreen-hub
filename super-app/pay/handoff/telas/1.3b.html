@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3b · Como funciona, no Premium</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/01-pedir-o-cartao.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.ap-bx{border:1.5px solid rgba(255,255,255,0.40);background:transparent;color:transparent;transition:background .2s ease,border-color .2s ease}
+.ap:has(#ap-ok:checked) .ap-bx{border-color: var(--primary);background: var(--primary);color: var(--primary-foreground)}
+.ap:has(#ap-ok:checked) .ap-ac{box-shadow: var(--shadow-ring)}
+.ap-on,.ap:has(#ap-ok:checked) .ap-off{display:none!important}
+.ap:has(#ap-ok:checked) .ap-on{display:flex!important}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen class="ap" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pedir o cartão</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div role="progressbar" aria-label="Passo 1 de 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" style="margin: var(--spacing-3) var(--spacing-5) 0; display: flex; align-items: center; gap: var(--spacing-3)">
+        <span style="flex-grow: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-1)">
+          <span style="height: 4px; border-radius: var(--radius-full); background: var(--progress)"></span>
+          <span style="height: 4px; border-radius: var(--radius-full); background: var(--track)"></span>
+          <span style="height: 4px; border-radius: var(--radius-full); background: var(--track)"></span>
+          <span style="height: 4px; border-radius: var(--radius-full); background: var(--track)"></span>
+          <span style="height: 4px; border-radius: var(--radius-full); background: var(--track)"></span>
+        </span>
+        <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); color: var(--muted-foreground); white-space: nowrap">1 de 5</span>
+      </div>
+      <div style="padding: var(--spacing-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight); text-wrap: balance">Como funciona</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Leva poucos minutos e você acompanha tudo por aqui.</p>
+      </div>
+      <ol style="margin: var(--spacing-5-5) var(--spacing-5) 0; padding: 0; list-style: none">
+        <li style="position: relative; display: flex; gap: var(--spacing-3-5); padding-bottom: var(--spacing-4-5)">
+          <span aria-hidden="true" style="position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; border-radius: var(--radius-full); background: rgba(255,255,255,0.12)"></span>
+          <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-md); font-weight: var(--font-weight-extrabold)">1</span>
+          <span style="padding-top: 5px; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Você faz o pedido</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Confirma o endereço e cria a senha do cartão</span>
+          </span>
+        </li>
+        <li style="position: relative; display: flex; gap: var(--spacing-3-5); padding-bottom: var(--spacing-4-5)">
+          <span aria-hidden="true" style="position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; border-radius: var(--radius-full); background: rgba(255,255,255,0.12)"></span>
+          <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-md); font-weight: var(--font-weight-extrabold)">2</span>
+          <span style="padding-top: 5px; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Tira uma selfie</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Ela confirma que é você mesmo pedindo</span>
+          </span>
+        </li>
+        <li style="position: relative; display: flex; gap: var(--spacing-3-5); padding-bottom: var(--spacing-4-5)">
+          <span aria-hidden="true" style="position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; border-radius: var(--radius-full); background: rgba(255,255,255,0.12)"></span>
+          <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-md); font-weight: var(--font-weight-extrabold)">3</span>
+          <span style="padding-top: 5px; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">A gente analisa</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">O limite depende da análise de crédito</span>
+          </span>
+        </li>
+        <li style="position: relative; display: flex; gap: var(--spacing-3-5); padding-bottom: 0px">
+          <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-md); font-weight: var(--font-weight-extrabold)">4</span>
+          <span style="padding-top: 5px; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Usa o virtual na hora</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">O cartão de metal chega em casa</span>
+          </span>
+        </li>
+      </ol>
+      <label class="ap-ac" style="margin: var(--spacing-6) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-4); display: flex; gap: var(--spacing-3); transition: box-shadow .2s ease">
+        <input type="checkbox" id="ap-ok" class="sr-only">
+        <span class="ap-bx" aria-hidden="true" style="width: 24px; height: 24px; margin-top: 1px; flex-shrink: 0; box-sizing: border-box; border-radius: 7px; display: flex; align-items: center; justify-content: center">
+          <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+        </span>
+        <span style="font-size: var(--text-md); line-height: var(--leading-5); color: var(--secondary-foreground)">Li e aceito os <a href="#" style="color: var(--link); font-weight: var(--font-weight-bold)">termos do cartão</a> e autorizo o compartilhamento dos meus dados com os parceiros do cartão para emitir o cartão.</span>
+      </label>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button disabled class="ap-off" style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--secondary); color: var(--subtle-foreground)">Continuar</button>
+      <button class="ap-on" style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Continuar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

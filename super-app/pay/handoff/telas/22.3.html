@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22.3 · Nova categoria</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/22-categorias.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.gc3-sw,.gc3-ic{cursor:pointer}
+.gc3-sw .gc3-ck{opacity:0}
+.gc3-sw:has(input:checked){box-shadow:0 0 0 3px #141816,0 0 0 5px #5CD394}
+.gc3-sw:has(input:checked) .gc3-ck{opacity:1}
+.gc3-sw:has(input:focus-visible),.gc3-ic:has(input:focus-visible){outline:2px solid #FFFFFF;outline-offset:4px}
+.gc3-ic{color: var(--secondary-foreground)}
+.gc3-ic:has(input:checked){box-shadow: var(--shadow-ring);color: var(--foreground-strong);background: var(--track)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Nova categoria</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin: var(--spacing-3-5) var(--spacing-4) 0">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <label for="gc3-n" style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Nome</label>
+          <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); font-variant-numeric: tabular-nums">0/20</span>
+        </div>
+        <div style="min-height: 54px; padding: var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-ring); display: flex; align-items: center; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold)">
+          <span aria-hidden="true" style="display: inline-block; width: 2px; height: 20px; margin-left: 1px; vertical-align: -4px; background: var(--progress)"></span>
+          <span style="color: var(--subtle-foreground)">Ex.: Viagem, Pet, Escola</span>
+          <input id="gc3-n" value="" aria-invalid="false" class="sr-only">
+        </div>
+      </div>
+      <span style="display: block; margin: var(--spacing-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Cor</span>
+      <div role="radiogroup" aria-label="Cor">
+        <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between; row-gap: var(--spacing-3)">
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-1); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Verde" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-2); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Azul" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-3); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Âmbar" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-4); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Violeta" checked class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-5); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Verde-água" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-6); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Índigo" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-9); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Rosa" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-8); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Laranja" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--primary); display: flex; align-items: center; justify-content: center; color: var(--primary-foreground)">
+            <input type="radio" name="gc3-c" aria-label="Verde iGreen" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-7); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Púrpura" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--chart-10); display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Caramelo" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+          <label class="gc3-sw" style="position: relative; width: 44px; height: 44px; border-radius: var(--radius-full); background: #6F7772; display: flex; align-items: center; justify-content: center; color: var(--foreground-strong)">
+            <input type="radio" name="gc3-c" aria-label="Grafite" class="sr-only">
+            <span class="gc3-ck" style="display: flex">
+              <svg data-icon="check" width="20" height="20" stroke-width="3"></svg>
+            </span>
+          </label>
+        </div>
+      </div>
+      <span style="display: block; margin: var(--spacing-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Ícone</span>
+      <div role="radiogroup" aria-label="Ícone">
+        <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between; row-gap: var(--spacing-3)">
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Avião" class="sr-only">
+            <svg data-icon="plane" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Haltere" class="sr-only">
+            <svg data-icon="dumbbell" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Pata" class="sr-only">
+            <svg data-icon="paw-print" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Presente" class="sr-only">
+            <svg data-icon="gift" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Livro" class="sr-only">
+            <svg data-icon="book-open" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Coração" class="sr-only">
+            <svg data-icon="heart" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Café" class="sr-only">
+            <svg data-icon="coffee" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Videogame" class="sr-only">
+            <svg data-icon="gamepad-2" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Música" class="sr-only">
+            <svg data-icon="music" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Bebê" class="sr-only">
+            <svg data-icon="baby" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Ferramenta" class="sr-only">
+            <svg data-icon="wrench" width="20" height="20" stroke-width="2"></svg>
+          </label>
+          <label class="gc3-ic" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); display: flex; align-items: center; justify-content: center">
+            <input type="radio" name="gc3-i" aria-label="Roupa" class="sr-only">
+            <svg data-icon="shirt" width="20" height="20" stroke-width="2"></svg>
+          </label>
+        </div>
+      </div>
+      <span style="display: block; margin: var(--spacing-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Como aparece</span>
+      <div style="margin: var(--spacing-2) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-1-5) var(--spacing-4)">
+        <div style="display: flex; align-items: center; gap: var(--spacing-3); min-height: 58px">
+          <span aria-hidden="true" style="position: relative; width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--chart-4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.16); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="tag" width="19" height="19" stroke-width="2"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-1-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Seu lançamento</span>
+            <span style="min-height: 28px; max-width: 100%; padding: 5px var(--spacing-2-5) 5px 9px; box-sizing: border-box; border-radius: var(--radius-full); border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.07); color: var(--secondary-foreground); font: inherit; font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-bold); display: inline-flex; align-items: center; gap: var(--spacing-1-5); white-space: nowrap">
+              <span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--chart-4)"></span>
+              <span style="overflow: hidden; text-overflow: ellipsis">Sua categoria</span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Criar categoria</button>
+      <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Cancelar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

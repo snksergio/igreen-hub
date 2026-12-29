@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38.4 · Preparando a câmera</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/38-celular-novo.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.xPr-gira{animation:xPr-gira 1s linear infinite}
+@keyframes xPr-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+.xPr-gira{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Selfie</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--spacing-6) 80px; text-align: center">
+        <span role="progressbar" aria-label="Preparando a câmera" class="xPr-gira" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: var(--radius-full); border: 4px solid var(--input); border-top-color: #5CD394"></span>
+        <h2 style="margin: var(--spacing-5-5) 0 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight)">Preparando a câmera</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground)">Isso leva só alguns segundos.</p>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36.3b · Recusar</title>
+<!-- Tipo: sheet. Construa só o que está em role="dialog"; o resto é a tela que fica atrás. Fluxo: ../fluxos/36-pix-automatico.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.sw{width:48px;height:28px;flex-shrink:0;border-radius: var(--radius-full);background:rgba(255,255,255,0.18);position:relative;transition:background .2s ease}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius: var(--radius-full);background: var(--inverse);transition:transform .2s ease}
+.swl:has(input:checked) .sw{background: var(--primary)}
+.swl:has(input:checked) .sw::after{transform:translateX(20px)}
+.rad{cursor:pointer}
+.rad .marca{border: 1.5px solid var(--input-strong);background:transparent;color:transparent}
+.rad:has(input:checked) .marca{border-color: var(--primary);background: var(--primary);color: var(--primary-foreground)}
+.rad:has(input:disabled){cursor:default}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Autorizar conta</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin-top: var(--spacing-2); display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span aria-hidden="true" style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%; background: var(--muted); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wide)">AC</span>
+        <span style="margin-top: var(--spacing-2-5); font-size: var(--text-2xl); line-height: var(--leading-6); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Águas da Cidade</span>
+        <span style="margin-top: 1px; font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground)">Conta de água</span>
+      </div>
+      <div style="margin: var(--spacing-4) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-1-5) var(--spacing-4)">
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">CNPJ</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">45.678.912/0001-30</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Matrícula</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">0048812-7</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Valor</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Muda todo mês</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Quando</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Todo mês, no vencimento</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Primeiro pagamento</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">10/01/2027</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Termina</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Sem data para acabar</span>
+        </div>
+        <div style="min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap">Se faltar saldo</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Tenta de novo no mesmo dia</span>
+        </div>
+      </div>
+      <label class="swl" style="margin: var(--spacing-3) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-3) var(--spacing-4); display: flex; align-items: center; gap: var(--spacing-3)">
+        <input type="checkbox" class="sr-only">
+        <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="gauge" width="20" height="20" stroke-width="1.8"></svg>
+        </span>
+        <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+          <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Valor máximo</span>
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Sem ele, qualquer valor é pago</span>
+        </span>
+        <span class="sw" aria-hidden="true"></span>
+      </label>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Autorizar</button>
+      <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Recusar pedido</button>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--overlay)"></div>
+    <div role="dialog" aria-label="Recusar o pedido" style="position: absolute; left: 0; right: 0; bottom: 0; padding: var(--spacing-2-5) 0 var(--spacing-7-5); border-radius: var(--radius-4xl) var(--radius-4xl) 0 0; background: var(--popover); --key: rgba(255,255,255,0.06); border-top: 1px solid var(--input); box-shadow: var(--shadow-sheet); display: flex; flex-direction: column">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: var(--radius-full); background: var(--handle)"></span>
+      <div style="padding: var(--spacing-4-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-3xl); line-height: var(--leading-6-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight)">Por que você quer recusar?</h2>
+        <p style="margin: var(--spacing-1) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">A empresa recebe a resposta. Nada será pago.</p>
+      </div>
+      <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3)">
+          <input type="radio" name="pr" checked class="sr-only">
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Não reconheço esta conta</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Não sou cliente ou não pedi</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle)">
+          <input type="radio" name="pr" class="sr-only">
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Prefiro pagar de outro jeito</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Boleto, Pix ou cartão</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+      </div>
+      <div style="padding: var(--spacing-4) var(--spacing-4) 0; display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+        <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--destructive); color: var(--destructive-foreground)">Recusar conta</button>
+        <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

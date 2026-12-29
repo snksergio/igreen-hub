@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.6 · Cartão na carteira</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/03-meus-cartoes.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.nc-cai{animation:nc-cai .8s cubic-bezier(.2,1,.3,1) both}
+@keyframes nc-cai{from{opacity:0;transform:translateY(-34px)}
+to{opacity:1;transform:none}}
+.nc-flut{animation:nc-flut 4.5s ease-in-out .9s infinite}
+@keyframes nc-flut{0%,100%{transform:none}
+50%{transform:translateY(-6px)}}
+.nc-som{animation:nc-som 4.5s ease-in-out .9s infinite}
+@keyframes nc-som{0%,100%{transform:none;opacity:1}
+50%{transform:scaleX(.9);opacity:.75}}
+.nc-luz{animation:nc-luz 1.3s ease-in-out .7s both}
+@keyframes nc-luz{from{transform:translateX(-120%)}
+to{transform:translateX(120%)}}
+.nc-bola{animation:nc-entra .45s cubic-bezier(.3,1.4,.5,1) .55s both}
+@keyframes nc-entra{from{transform:scale(.6);opacity:0}
+to{transform:none;opacity:1}}
+.nc-v{stroke-dasharray:24;stroke-dashoffset:24;animation:nc-traca .5s ease-out .85s forwards}
+@keyframes nc-traca{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){
+.nc-cai,.nc-flut,.nc-som,.nc-bola{animation:none}
+.nc-luz{display:none}
+.nc-v{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 50px"></div>
+      <header style="position: relative; z-index: 2; height: 52px; display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--spacing-4)">
+        <button aria-label="Fechar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="x" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div style="position: relative; height: 300px">
+        <div aria-hidden="true" style="position: absolute; left: -40px; right: -40px; top: -110px; height: 420px; background: radial-gradient(46% 56% at 50% 34%, rgba(var(--glow-rgb), calc(0.11 * var(--glow-card))) 0%, rgba(var(--glow-rgb), calc(0.03 * var(--glow-card))) 55%, rgba(var(--glow-rgb), 0) 100%)"></div>
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 226px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0) 8%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0) 92%)"></div>
+        <div aria-hidden="true" style="position: absolute; left: 50%; top: 228px; width: 272px; height: 64px; margin-left: -136px; overflow: hidden; mask-image: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0) 75%)">
+          <div style="transform: scaleY(-1); filter: blur(1.5px)">
+            <div aria-hidden="true" aria-label="Cartão Nubank final 4417" style="position: relative; width: 272px; height: 172px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(135deg, #9B44E3 0%, #6A17B9 55%, #4A0C88 100%); border: 1px solid var(--border-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.5), 0 24px 36px -16px rgba(0,0,0,0.95); color: var(--foreground-strong)">
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 46%)"></span>
+              <span style="position: absolute; left: 16px; top: 14px; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Nubank</span>
+              <span style="position: absolute; right: 16px; top: 17px; font-size: var(--text-2xs); line-height: var(--leading-3-5); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-wider); color: rgba(255,255,255,0.86)">Crédito</span>
+              <span style="position: absolute; left: 16px; top: 69px">
+                <svg data-icon="card-chip" width="34" height="26" style="display: block; flex-shrink: 0"></svg>
+              </span>
+              <span style="position: absolute; left: 16px; bottom: 14px; font-size: var(--text-sm); line-height: 17px; font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-widest); font-variant-numeric: tabular-nums">•• 4417</span>
+              <span style="position: absolute; right: 16px; bottom: 15px; font-size: var(--text-2xs); line-height: var(--leading-3-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-widest); color: rgba(255,255,255,0.88)">MASTERCARD</span>
+            </div>
+          </div>
+        </div>
+        <span class="nc-som" aria-hidden="true" style="position: absolute; left: 50%; top: 218px; width: 232px; height: 22px; margin-left: -116px; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%)"></span>
+        <div class="nc-cai" style="position: absolute; left: 50%; top: 52px; margin-left: -136px">
+          <div class="nc-flut" style="position: relative">
+            <div role="img" aria-label="Cartão Nubank final 4417" style="position: relative; width: 272px; height: 172px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(135deg, #9B44E3 0%, #6A17B9 55%, #4A0C88 100%); border: 1px solid var(--border-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.5), 0 24px 36px -16px rgba(0,0,0,0.95); color: var(--foreground-strong)">
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 46%)"></span>
+              <span style="position: absolute; left: 16px; top: 14px; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Nubank</span>
+              <span style="position: absolute; right: 16px; top: 17px; font-size: var(--text-2xs); line-height: var(--leading-3-5); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-wider); color: rgba(255,255,255,0.86)">Crédito</span>
+              <span style="position: absolute; left: 16px; top: 69px">
+                <svg data-icon="card-chip" width="34" height="26" style="display: block; flex-shrink: 0"></svg>
+              </span>
+              <span style="position: absolute; left: 16px; bottom: 14px; font-size: var(--text-sm); line-height: 17px; font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-widest); font-variant-numeric: tabular-nums">•• 4417</span>
+              <span style="position: absolute; right: 16px; bottom: 15px; font-size: var(--text-2xs); line-height: var(--leading-3-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-widest); color: rgba(255,255,255,0.88)">MASTERCARD</span>
+            </div>
+            <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: var(--radius-lg); overflow: hidden; pointer-events: none">
+              <span class="nc-luz" style="position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: linear-gradient(105deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 65%); transform: translateX(120%)"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div style="position: relative; padding: 0 var(--spacing-6); text-align: center; display: flex; flex-direction: column; align-items: center">
+        <span class="nc-bola" style="width: 60px; height: 60px; border-radius: var(--radius-full); background: var(--primary); box-shadow: 0 0 0 8px rgba(92,211,148,0.16), 0 10px 26px -8px rgba(0,0,0,0.8); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="check-large" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="nc-v" d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </span>
+        <h1 style="margin: var(--spacing-5) 0 0; font-size: 28px; line-height: 34px; font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tighter); text-wrap: balance">O Nubank está na sua carteira</h1>
+        <p style="margin: var(--spacing-2-5) 0 0; font-size: var(--text-base); line-height: 21px; color: var(--secondary-foreground); text-wrap: pretty">Final 4417. Já dá para usar nas suas contas iGreen, como a de luz e a do celular.</p>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Ver meus cartões</button>
+      <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Usar no pagamento automático</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

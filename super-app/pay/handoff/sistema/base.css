@@ -1,0 +1,89 @@
+/* A moldura dos arquivos de telas/. Serve só para abrir o html no navegador: não leve para o app. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+html, body { margin: 0; background: #060907 }
+.phone { position: relative; isolation: isolate; width: min(100vw, 390px); height: min(100vh, 844px); overflow: hidden; background: #060907; color: var(--inverse-foreground); font-family: Manrope, system-ui, sans-serif }
+.phone-tall { height: var(--content-height) }
+button { font-family: inherit }
+* { scrollbar-width: none }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+
+/* Celulares menores que 390 x 844. As mesmas regras, em palavras, estão em telas-menores.md */
+@media (max-width: 389px), (max-height: 843px) { .phone-tall { height: auto } }
+/* The rules 0, 2 and 5 also hold on any phone when the person made the letter bigger: there, use them without the media. */
+@media (max-width: 389px), (max-height: 843px) {
+  /* 0. The 844 written inside the screens is the height of the phone they were drawn on */
+  [style*="height: 844px"]:not([style*="min-height: 844px"]) { height: 100% !important }
+
+  /* 2. When it does not fit, the middle scrolls. The buttons at the foot, the keypad and the sheet stay */
+  [style*="height: 844px"] > div[style*="flex-grow: 1"][style*="min-height: 0"], .phone:has(> [data-screen][style*="display: contents"]) { overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none }
+  [style*="height: 844px"] > div[style*="flex-grow: 1"][style*="min-height: 0"] > * { flex-shrink: 0 }
+  /* the screens drawn with a floating notice: the page scrolls under it */
+  [style*="height: 844px"][style*="overflow: hidden"] > div[style*="min-height: 100%"], [data-screen] > div[style*="display: contents"] > div[style*="min-height: 100%"], [data-screen] > div[style*="min-height: 844px"] { height: 100% !important; min-height: 0 !important; overflow-x: hidden; overflow-y: auto; scrollbar-width: none }
+  [data-screen] > div[style*="min-height: 844px"] > div[style*="min-height: 0"] { overflow-y: auto; scrollbar-width: none }
+  [data-screen] > div[style*="min-height: 844px"] > div[style*="min-height: 0"] > * { flex-shrink: 0 }
+  [role=dialog], [role=alertdialog] { box-sizing: border-box; max-height: calc(100% - 24px); overflow-y: auto; scrollbar-width: none }
+  [role=dialog] > *, [role=alertdialog] > * { flex-shrink: 0 }
+  /* the keypad and its button stay at the foot */
+  [aria-label="Teclado numérico"] { position: sticky; bottom: 0; z-index: 2; background: var(--background) }
+  div:has(> button):has(+ [aria-label="Teclado numérico"]) { position: sticky; bottom: var(--keypad-height, 234px); z-index: 2; background: var(--background) }
+  [role=dialog] [aria-label="Teclado numérico"], [role=dialog] div:has(> button):has(+ [aria-label="Teclado numérico"]) { background: var(--popover) }
+
+  /* 5. A long title takes two lines instead of being cut */
+  [data-screen] header h1[style*="text-overflow: ellipsis"] { white-space: normal !important; text-wrap: balance }
+}
+
+/* 1. The 48 px at the top and the 34 px at the foot are the safe areas of a phone with a notch, not space of the design */
+@media (max-height: 740px) {
+  [data-screen] div[style="height: 48px"]:empty, [data-screen] div[style="height: 50px"]:empty { height: 24px !important }
+  [style*="height: 844px"] > div[style*="height: 34px"]:not([role]) { height: 16px !important }
+  [data-screen] div[style*="padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5)"] { padding-bottom: 16px !important }
+}
+/* 3. The keypad gives height back before anything is hidden, and stays with its button when the rest scrolls */
+@media (max-height: 740px) {
+  :root { --keypad-height: 210px }
+  [aria-label="Teclado numérico"] button { height: 48px !important }
+  [role=dialog], [role=alertdialog] { padding-bottom: 16px !important }
+  [style*="height: 844px"] > div > div[style*="flex-grow: 1"][style*="justify-content: center"] { padding-top: 12px !important; padding-bottom: 12px !important }
+  [style*="margin-top: 104px"] { margin-top: clamp(16px, calc(104px - (844px - 100vh) * .45), 104px) !important }
+}
+@media (max-height: 660px) {
+  [aria-label="Teclado numérico"] { row-gap: 4px !important; padding-top: 4px !important }
+  [aria-label="Teclado numérico"] button { height: 44px !important }
+  :root { --keypad-height: 192px }
+  div:has(> button):has(+ [aria-label="Teclado numérico"]) { box-shadow: 0 -5px 5px var(--background) }
+  [role=dialog] div:has(> button):has(+ [aria-label="Teclado numérico"]) { box-shadow: none }
+}
+
+/* 4. The card and the chart are drawings: they shrink whole, with everything that is inside */
+@media (max-width: 389px) { :root { --scale-card: .957; --scale-chart: .95 } }
+@media (max-width: 374px) { :root { --scale-card: .914; --scale-chart: .9 } }
+@media (max-width: 344px) { :root { --scale-card: .8; --scale-chart: .775 } }
+@media (max-width: 389px) {
+  [style*="width: 350px; height: 221px"] { zoom: var(--scale-card); margin-left: auto; margin-right: auto }
+  .wl-pilha { padding-top: calc(159px * var(--scale-card)) !important }
+  .wl-pilha .wl-i { margin-top: calc(-159px * var(--scale-card)) }
+  .wl-pilha .wl-i:has(input:checked) { margin-top: calc(-147px * var(--scale-card)) }
+  div:has(> svg[viewBox="0 0 312 152"]), div:has(> svg[viewBox="0 0 312 152"]) + div { width: 312px; zoom: var(--scale-chart) }
+  div:has(> svg[viewBox="0 0 312 152"]) > span, div:has(> svg[viewBox="0 0 312 152"]) + div > span { font-size: calc(var(--text-xs) / var(--scale-chart)) !important }
+  /* the receipt: the outline drawn at 358 px becomes a box with the same two notches */
+  [style*="width: 358px"] { width: calc(100% - 32px) !important; --notch: 204px }
+  div:has(> svg[viewBox="0 0 358 308"]) { --notch: 164px }
+  svg[viewBox^="0 0 358 "] { display: none }
+  div:has(> svg[viewBox^="0 0 358 "])::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 1px solid var(--input); border-radius: var(--radius-3xl); background: repeating-linear-gradient(90deg, var(--input) 0 4px, transparent 4px 8px) 50% calc(var(--notch) - 1px) / calc(100% - 40px) 1px no-repeat, var(--card-solid);
+    -webkit-mask: radial-gradient(circle at 0 var(--notch), transparent 11.5px, #000 12px) left / 51% 100% no-repeat, radial-gradient(circle at 100% var(--notch), transparent 11.5px, #000 12px) right / 51% 100% no-repeat }
+}
+
+/* 6. Below 360 px the side margin of the header goes from 16 to 12 and the switch of the cards loses its icons */
+@media (max-width: 359px) {
+  [data-screen] header { padding-left: 12px !important; padding-right: 12px !important; gap: 6px !important }
+  [aria-label="Trocar de cartão"] { width: auto !important; flex: 1 1 0; min-width: 0 }
+  [aria-label="Trocar de cartão"] label svg { display: none }
+  [aria-label="Trocar de cartão"] > span:first-child { width: calc(50% - 4px) !important }
+  .cu2:has(#cu2-v:checked) .cu2-th, .abA:has(#abA-v:checked) .abA-th { transform: translateX(100%) }
+}
+
+/* 7. Reading a QR Code: the frame goes up with the text when the phone is short */
+@media (max-height: 740px) {
+  [data-screen] [style*="margin-top: 382px"] { margin-top: clamp(284px, calc(100vh - 284px), 382px) !important }
+  [data-screen]:has([style*="margin-top: 382px"]) > [aria-hidden="true"][style*="top: "] { margin-top: clamp(-112px, calc(100vh - 680px), -14px) }
+}

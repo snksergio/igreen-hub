@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26.3c · Salvos vazio</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/26-favoritos-no-pix.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.trk input:checked+label{background: var(--inverse);color: var(--inverse-foreground)!important;font-weight: var(--font-weight-extrabold)!important;box-shadow: var(--shadow-xs)}
+.trk label{transition:background .2s ease,color .2s ease}
+.pq-l{display:none}
+.pq:has(#pq-f:checked) .pq-lf,.pq:has(#pq-r:checked) .pq-lr,.pq:has(#pq-c:checked) .pq-lc{display:block}
+.pq-st{color: var(--subtle-foreground)}
+.pq-st.on{color: var(--link)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen class="pq" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Enviar Pix</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin: var(--spacing-2-5) var(--spacing-4) 0">
+        <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Enviar para</span>
+        <div style="height: 54px; padding: 0 7px 0 var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-ring); display: flex; align-items: center; gap: var(--spacing-2-5)">
+          <span style="display: flex; color: var(--secondary-foreground)">
+            <svg data-icon="search" width="20" height="20" stroke-width="2"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); color: var(--subtle-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="display: inline-block; width: 2px; height: 20px; margin-right: var(--spacing-0-5); vertical-align: -4px; background: var(--progress)"></span>Nome, CPF, celular ou chave</span>
+          <button style="height: 40px; padding: 0 var(--spacing-3-5); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); font: inherit; font-size: var(--text-md); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; gap: var(--spacing-1-5)"><svg data-icon="copy" width="15" height="15" stroke-width="2"></svg>Colar</button>
+        </div>
+      </div>
+      <a href="#" style="margin: var(--spacing-3) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-3) var(--spacing-3-5); display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+        <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="copy" width="17" height="17" stroke-width="1.8"></svg>
+        </span>
+        <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Você copiou uma chave</span>
+          <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">pedro.alves@email.com</span>
+        </span>
+        <span style="font-size: var(--text-base); font-weight: var(--font-weight-extrabold); color: var(--link)">Usar</span>
+      </a>
+      <div style="margin: var(--spacing-4-5) var(--spacing-4) 0">
+        <div class="trk" role="radiogroup" aria-label="Lista de contatos" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+          <input type="radio" name="pq" id="pq-f" class="sr-only">
+          <label for="pq-f" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Favoritos</label>
+          <input type="radio" name="pq" id="pq-r" class="sr-only">
+          <label for="pq-r" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Recentes</label>
+          <input type="radio" name="pq" id="pq-c" checked class="sr-only">
+          <label for="pq-c" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Salvos</label>
+        </div>
+      </div>
+      <div style="margin: var(--spacing-1-5) var(--spacing-5) 0">
+        <div class="pq-l pq-lr">
+          <div style="padding: var(--spacing-7) var(--spacing-2) 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+            <span aria-hidden="true" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="clock-4" width="26" height="26" stroke-width="1.8"></svg>
+            </span>
+            <h2 style="margin: var(--spacing-3-5) 0 0; font-size: var(--text-2xl); line-height: var(--leading-6); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Nenhum Pix enviado ainda</h2>
+            <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Quem receber um Pix seu aparece aqui, pronto para o próximo.</p>
+          </div>
+        </div>
+        <div class="pq-l pq-lf">
+          <div style="padding: var(--spacing-7) var(--spacing-2) 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+            <span aria-hidden="true" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="star" width="26" height="26" stroke-width="1.8"></svg>
+            </span>
+            <h2 style="margin: var(--spacing-3-5) 0 0; font-size: var(--text-2xl); line-height: var(--leading-6); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Nenhum favorito ainda</h2>
+            <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Toque na estrela de um contato em Recentes ou Salvos e ele aparece aqui.</p>
+          </div>
+        </div>
+        <div class="pq-l pq-lc">
+          <div style="padding: var(--spacing-5) var(--spacing-2) 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+            <span aria-hidden="true" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="landmark" width="26" height="26" stroke-width="1.8"></svg>
+            </span>
+            <h2 style="margin: var(--spacing-3-5) 0 0; font-size: var(--text-2xl); line-height: var(--leading-6); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug)">Nenhuma conta salva</h2>
+            <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Ao enviar por agência e conta, salve a conta para não digitar tudo de novo.</p>
+            <div style="align-self: stretch; margin-top: var(--spacing-4)">
+              <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Enviar por agência e conta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <section aria-label="Outras formas de enviar" style="margin: 0 var(--spacing-4) var(--spacing-6); padding: var(--spacing-3-5) var(--spacing-1) var(--spacing-3); border: 1px solid rgba(255,255,255,0.11); border-radius: var(--radius-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--spacing-1); align-items: start">
+        <a href="#" style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--foreground); text-decoration: none">
+          <span style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="scan-line" width="21" height="21" stroke-width="1.9"></svg>
+          </span>
+          <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-bold); color: var(--secondary-foreground); text-align: center; white-space: nowrap">Ler QR Code</span>
+        </a>
+        <a href="#" style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--foreground); text-decoration: none">
+          <span style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="copy" width="21" height="21" stroke-width="1.9"></svg>
+          </span>
+          <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-bold); color: var(--secondary-foreground); text-align: center; white-space: nowrap">Copia e Cola</span>
+        </a>
+        <a href="#" style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--foreground); text-decoration: none">
+          <span style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="landmark" width="21" height="21" stroke-width="1.9"></svg>
+          </span>
+          <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-bold); color: var(--secondary-foreground); text-align: center; white-space: nowrap">Agência e conta</span>
+        </a>
+      </section>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

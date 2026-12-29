@@ -1,6 +1,6 @@
 {
   "nome": "iGreen Pay · conta, Pix e cartão",
-  "descricao": "iGreen Pay no tema escuro: cartão, faturas, limite, Pix, serviços da conta, gestão, carteira e configurações. A versão nova traz o fluxo com decisões, os motions, os cenários de erro e três temas.",
+  "descricao": "iGreen Pay no tema escuro: cartão, faturas, limite, Pix, serviços da conta, gestão, carteira e configurações. A versão nova traz o fluxo com decisões, motions, cenários de erro, três temas e o handoff para o app.",
   "tipo": "proposta",
   "atualizado": "2026-12-29",
   "paginas": [
@@ -50,6 +50,8 @@
     "cenário de erro",
     "pix automático",
     "contestação",
-    "cartão físico"
+    "cartão físico",
+    "handoff",
+    "react native"
   ]
 }

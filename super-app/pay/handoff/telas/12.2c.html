@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.2c · Extrato não enviado</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/12-extrato.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.av-av{animation:av-sobe .45s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes av-sobe{from{opacity:0;transform:translateY(16px)}
+to{opacity:1;transform:none}}
+.av-tr{stroke-dasharray:24;stroke-dashoffset:0;animation:av-traco .45s .25s ease-out both}
+@keyframes av-traco{from{stroke-dashoffset:24}
+to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){
+.av-av,.av-tr{animation:none}}
+.trk input:checked+label{background: var(--inverse);color: var(--inverse-foreground)!important;font-weight: var(--font-weight-extrabold)!important;box-shadow: var(--shadow-xs)}
+.trk label{transition:background .2s ease,color .2s ease}
+.sw{width:48px;height:28px;flex-shrink:0;border-radius: var(--radius-full);background:rgba(255,255,255,0.18);position:relative;transition:background .2s ease}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius: var(--radius-full);background: var(--inverse);transition:transform .2s ease}
+.swl:has(input:checked) .sw{background: var(--primary)}
+.swl:has(input:checked) .sw::after{transform:translateX(20px)}
+.ea-u,.ea:has(#ea-u:checked) .ea-a{display:none}
+.ea:has(#ea-u:checked) .ea-u{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; overflow: hidden">
+    <div class="ea" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+      <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+      <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+        <div style="height: 48px"></div>
+        <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+          <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+          </button>
+          <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Exportar extrato</h1>
+          <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+        </header>
+        <div style="margin: var(--spacing-3-5) var(--spacing-4) 0">
+          <div class="trk" role="radiogroup" aria-label="Como exportar" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <input type="radio" name="ea" id="ea-a" checked class="sr-only">
+            <label for="ea-a" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Agora</label>
+            <input type="radio" name="ea" id="ea-u" class="sr-only">
+            <label for="ea-u" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Automático</label>
+          </div>
+        </div>
+        <div class="ea-a">
+          <span style="display: block; margin: var(--spacing-4-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Período</span>
+          <div style="margin: var(--spacing-2) var(--spacing-4) 0">
+            <div class="trk" role="radiogroup" aria-label="Período" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+              <input type="radio" name="eap" id="eap7" class="sr-only">
+              <label for="eap7" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">7 dias</label>
+              <input type="radio" name="eap" id="eap15" class="sr-only">
+              <label for="eap15" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">15 dias</label>
+              <input type="radio" name="eap" id="eap30" class="sr-only">
+              <label for="eap30" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">30 dias</label>
+              <input type="radio" name="eap" id="eape" checked class="sr-only">
+              <label for="eape" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Escolher</label>
+            </div>
+          </div>
+          <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; display: flex; gap: var(--spacing-2-5)">
+            <div style="flex: 1; min-width: 0">
+              <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">De</span>
+              <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+                <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">01/12/2026</span>
+                <span style="display: flex; color: var(--muted-foreground)">
+                  <svg data-icon="calendar" width="18" height="18" stroke-width="2"></svg>
+                </span>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Até</span>
+              <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+                <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">16/12/2026</span>
+                <span style="display: flex; color: var(--muted-foreground)">
+                  <svg data-icon="calendar" width="18" height="18" stroke-width="2"></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <span style="display: block; margin: var(--spacing-4-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Formato</span>
+          <div style="margin: var(--spacing-2) var(--spacing-4) 0">
+            <div class="trk" role="radiogroup" aria-label="Formato" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+              <input type="radio" name="eaf" id="eafp" checked class="sr-only">
+              <label for="eafp" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">PDF</label>
+              <input type="radio" name="eaf" id="eafc" class="sr-only">
+              <label for="eafc" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Planilha</label>
+            </div>
+          </div>
+          <div style="margin: var(--spacing-3-5) var(--spacing-4) 0">
+            <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Enviar para</span>
+            <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+              <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">marina.alves@email.com</span>
+            </div>
+          </div>
+        </div>
+        <div class="ea-u">
+          <label class="swl" style="margin: var(--spacing-3) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-3) var(--spacing-4); display: flex; align-items: center; gap: var(--spacing-3)">
+            <input type="checkbox" checked class="sr-only">
+            <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="clock-4" width="20" height="20" stroke-width="1.8"></svg>
+            </span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Envio automático</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">O próximo sai em 01/01</span>
+            </span>
+            <span class="sw" aria-hidden="true"></span>
+          </label>
+          <span style="display: block; margin: var(--spacing-4-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Com que frequência</span>
+          <div style="margin: var(--spacing-2) var(--spacing-4) 0">
+            <div class="trk" role="radiogroup" aria-label="Com que frequência" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+              <input type="radio" name="eaq" id="eaqm" checked class="sr-only">
+              <label for="eaqm" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Todo mês</label>
+              <input type="radio" name="eaq" id="eaqs" class="sr-only">
+              <label for="eaqs" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Toda semana</label>
+              <input type="radio" name="eaq" id="eaqd" class="sr-only">
+              <label for="eaqd" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Todo dia</label>
+            </div>
+          </div>
+          <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; display: flex; gap: var(--spacing-2-5)">
+            <div style="flex: 1; min-width: 0">
+              <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Dia do mês</span>
+              <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+                <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dia 1</span>
+                <span style="display: flex; color: var(--muted-foreground)">
+                  <svg data-icon="chevron-down" width="18" height="18" stroke-width="2"></svg>
+                </span>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Horário</span>
+              <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+                <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">08:00</span>
+                <span style="display: flex; color: var(--muted-foreground)">
+                  <svg data-icon="chevron-down" width="18" height="18" stroke-width="2"></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="margin: var(--spacing-3-5) var(--spacing-4) 0">
+            <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">E-mail</span>
+            <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+              <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">marina.alves@email.com</span>
+            </div>
+          </div>
+          <a href="#" style="margin: var(--spacing-3) var(--spacing-4) 0; height: 44px; display: flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold); color: var(--foreground); text-decoration: none"><svg data-icon="plus" width="18" height="18" stroke-width="2.2"></svg>Adicionar outro e-mail</a>
+        </div>
+      </div>
+      <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+        <span class="ea-a">
+          <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Enviar extrato</button>
+        </span>
+        <span class="ea-u">
+          <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Salvar envio automático</button>
+        </span>
+      </div>
+    </div>
+    <div role="status" class="av-av" style="position: absolute; z-index: 6; left: 16px; right: 16px; bottom: 110px; min-height: 58px; box-sizing: border-box; padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-3); border-radius: var(--radius-2xl); background: var(--toast); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground)">
+      <span aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--track); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+        <svg data-icon="circle-alert" width="18" height="18" stroke-width="2.2"></svg>
+      </span>
+      <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold); text-wrap: pretty">Não deu para enviar o extrato. Tente de novo.</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

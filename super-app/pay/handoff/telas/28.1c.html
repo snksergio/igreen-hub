@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28.1c · Carregando</title>
+<!-- Tipo: carregando. Fluxo: ../fluxos/28-seus-dados.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.sk,.cx,.ct{position:absolute;display:block;box-sizing:border-box}
+.ct{border: 1px solid var(--input);background:linear-gradient(90deg,rgba(255,255,255,0.05) 0%,rgba(255,255,255,0.12) 50%,rgba(255,255,255,0.05) 100%) 0 0/200% 100%,var(--popover);box-shadow:0 -8px 20px rgba(0,0,0,0.35);animation:sk-brilho 1.4s ease-in-out infinite}
+.cx{border: 1px solid var(--border-subtle);background:rgba(255,255,255,0.02)}
+.sk{background:linear-gradient(90deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.15) 50%,rgba(255,255,255,0.07) 100%) 0 0/200% 100%;animation:sk-brilho 1.4s ease-in-out infinite}
+@keyframes sk-brilho{from{background-position:100% 0}
+to{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){
+.sk,.ct{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Meus dados</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div role="status" aria-busy="true" class="sr-only">Carregando seus dados</div>
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 844px; pointer-events: none">
+        <i class="cx" style="left: 155px; top: 110px; width: 80px; height: 80px; border-radius: 99px"></i>
+        <i class="sk" style="left: 174px; top: 140px; width: 40px; height: 19px; border-radius: var(--radius-xs)"></i>
+        <i class="sk" style="left: 205px; top: 158px; width: 34px; height: 34px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 154px; top: 204px; width: 78px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="cx" style="left: 16px; top: 238px; width: 358px; height: 381px; border-radius: var(--radius-5xl)"></i>
+        <i class="cx" style="left: 22px; top: 244px; width: 346px; height: 316px; border-radius: calc(var(--radius-5xl) - 5px)"></i>
+        <i class="sk" style="left: 39px; top: 262px; width: 89px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 282px; width: 87px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 317px; top: 258px; width: 40px; height: 40px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 325px; width: 22px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 345px; width: 111px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 387px; width: 112px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 407px; width: 82px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 449px; width: 35px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 469px; width: 171px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 317px; top: 445px; width: 40px; height: 40px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 511px; width: 40px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 39px; top: 531px; width: 118px; height: 11px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 317px; top: 507px; width: 40px; height: 40px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 34px; top: 576px; width: 24px; height: 24px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 66px; top: 574px; width: 252px; height: 9px; border-radius: var(--radius-full)"></i>
+        <i class="sk" style="left: 66px; top: 592px; width: 263px; height: 9px; border-radius: var(--radius-full)"></i>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

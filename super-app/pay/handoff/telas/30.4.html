@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30.4 · Confirme a senha</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/30-digital-e-senha-de-entrada.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Entrar com a digital</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="padding: var(--spacing-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight); text-wrap: balance">Confirme que é você</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground); text-wrap: pretty">Digite a senha que você usa para entrar no app.</p>
+      </div>
+      <div style="margin: var(--spacing-5) var(--spacing-4) 0">
+        <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Senha</span>
+        <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-ring); display: flex; align-items: center; gap: var(--spacing-2-5)">
+          <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">••••••••••<span aria-hidden="true" style="display: inline-block; width: 2px; height: 20px; margin-left: var(--spacing-0-5); vertical-align: -4px; background: var(--progress)"></span></span>
+          <button aria-label="Mostrar a senha" style="width: 40px; height: 40px; margin: -10px -10px -10px 0; flex-shrink: 0; border: 0; padding: 0; border-radius: var(--radius-full); background: none; color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="eye" width="19" height="19" stroke-width="1.9"></svg>
+          </button>
+        </div>
+      </div>
+      <div style="margin: var(--spacing-3-5) var(--spacing-5) 0"><a href="#" style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold); color: var(--link); text-decoration: none; white-space: nowrap">Esqueci minha senha</a></div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Continuar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

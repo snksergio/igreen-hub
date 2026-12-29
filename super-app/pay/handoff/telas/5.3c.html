@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3c · PIN do app</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/05-copia-e-cola-e-qr-code.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pagar QR Code</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--spacing-6); text-align: center">
+        <span aria-hidden="true" style="width: 72px; height: 72px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="lock" width="28" height="28" stroke-width="1.8"></svg>
+        </span>
+        <h2 style="margin: var(--spacing-4) 0 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight)">Digite seu PIN</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground)">Os 6 números que você usa no app</p>
+        <div style="margin-top: var(--spacing-6-5)">
+          <div role="img" aria-label="3 de 6 números digitados" style="display: flex; justify-content: center; gap: var(--spacing-4)">
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--foreground)"></span>
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--foreground)"></span>
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--foreground)"></span>
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); border: 1.5px solid var(--input-strong)"></span>
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); border: 1.5px solid var(--input-strong)"></span>
+            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: var(--radius-full); border: 1.5px solid var(--input-strong)"></span>
+          </div>
+        </div>
+        <a href="#" style="margin-top: var(--spacing-5-5); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); color: var(--link); text-decoration: none">Esqueci meu PIN</a>
+      </div>
+      <div style="margin: 0 var(--spacing-4) var(--spacing-3-5); background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: var(--spacing-2-5) var(--spacing-3-5); display: flex; align-items: center; gap: var(--spacing-3)">
+        <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--muted); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center; font-size: var(--text-md); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wide)">MB</span>
+        <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); font-variant-numeric: tabular-nums">R$&nbsp;87,40 · Pix</span>
+          <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Mercado Bom Preço · pedido 4471</span>
+        </span>
+      </div>
+      <div role="group" aria-label="Teclado numérico" style="padding: 0 var(--spacing-4); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-1-5) var(--spacing-2-5)">
+        <button aria-label="1" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">1</button>
+        <button aria-label="2" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">2</button>
+        <button aria-label="3" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">3</button>
+        <button aria-label="4" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">4</button>
+        <button aria-label="5" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">5</button>
+        <button aria-label="6" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">6</button>
+        <button aria-label="7" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">7</button>
+        <button aria-label="8" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">8</button>
+        <button aria-label="9" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">9</button>
+        <span></span>
+        <button aria-label="0" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--key); color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">0</button>
+        <button aria-label="Apagar" style="height: 54px; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-heading-md); line-height: var(--leading-7-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">
+          <svg data-icon="delete" width="24" height="24" stroke-width="1.8"></svg>
+        </button>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

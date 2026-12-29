@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2b · E-mail inválido</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/07-minhas-chaves-e-portabilidade.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.rad{cursor:pointer}
+.rad .marca{border: 1.5px solid var(--input-strong);background:transparent;color:transparent}
+.rad:has(input:checked) .marca{border-color: var(--primary);background: var(--primary);color: var(--primary-foreground)}
+.rad:has(input:disabled){cursor:default}
+.nk-f{display:none}
+.nk:has(#nk-e:checked) .nk-fe,.nk:has(#nk-c:checked) .nk-fc,.nk:has(#nk-a:checked) .nk-fa{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen class="nk" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Nova chave</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="padding: var(--spacing-5) var(--spacing-5) 0">
+        <h2 style="margin: 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight); text-wrap: balance">Qual chave você quer cadastrar?</h2>
+      </div>
+      <div style="margin: var(--spacing-4) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3)">
+          <input type="radio" name="nk" id="nk-e" checked class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="mail" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">E-mail</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle)">
+          <input type="radio" name="nk" id="nk-c" class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="smartphone" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Celular</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle)">
+          <input type="radio" name="nk" id="nk-a" class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="hash" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Chave aleatória</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Um código que nós criamos</span>
+          </span>
+          <span class="marca" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="check" width="15" height="15" stroke-width="3"></svg>
+          </span>
+        </label>
+        <label class="rad" style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle)">
+          <input type="radio" name="nk" disabled class="sr-only">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="id-card" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold); color: var(--subtle-foreground)">CPF</span>
+          </span>
+          <span style="font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-bold); color: var(--subtle-foreground); white-space: nowrap">Já cadastrada</span>
+        </label>
+      </div>
+      <div class="nk-f nk-fe">
+        <div style="margin: var(--spacing-4) var(--spacing-4) 0">
+          <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Seu e-mail</span>
+          <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-ring-destructive); display: flex; align-items: center; gap: var(--spacing-2-5)">
+            <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">marina.alves@email</span>
+          </div>
+          <span role="alert" style="margin-top: var(--spacing-1-5); display: flex; align-items: flex-start; gap: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-semibold); color: var(--destructive-text)"><span style="display: flex; flex-shrink: 0; margin-top: 1px">
+            <svg data-icon="circle-alert" width="15" height="15" stroke-width="2.2"></svg>
+          </span>Falta o final do e-mail, como .com ou .com.br</span>
+        </div>
+      </div>
+      <div class="nk-f nk-fc">
+        <div style="margin: var(--spacing-4) var(--spacing-4) 0">
+          <span style="display: block; margin-bottom: var(--spacing-1-5); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Seu celular</span>
+          <div style="height: 54px; padding: var(--spacing-3-5) var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--input); display: flex; align-items: center; gap: var(--spacing-2-5)">
+            <span style="flex-grow: 1; min-width: 0; font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">(00) 99812-3374</span>
+          </div>
+        </div>
+        <span style="display: block; margin: var(--spacing-1-5) var(--spacing-5) 0; font-size: var(--text-xs); line-height: var(--leading-4); color: var(--muted-foreground)">Vamos mandar um código por SMS</span>
+      </div>
+      <div class="nk-f nk-fa">
+        <p style="margin: var(--spacing-4) var(--spacing-5) 0; display: flex; align-items: flex-start; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">
+          <span style="display: flex; flex-shrink: 0; margin-top: 1px; color: var(--secondary-foreground)">
+            <svg data-icon="info" width="16" height="16" stroke-width="2"></svg>
+          </span>
+          <span>A chave aleatória é criada na hora e não mostra seus dados.</span>
+        </p>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button disabled style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--secondary); color: var(--subtle-foreground)">Enviar código</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

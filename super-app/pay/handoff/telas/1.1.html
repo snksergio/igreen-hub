@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 · Apresentação do cartão</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/01-pedir-o-cartao.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.pa-f2{opacity:0;transition:opacity .5s ease}
+.pa:has(#pa-2:checked) .pa-f2{opacity:1}
+.pa-x{grid-area:1/1;transition:opacity .35s ease}
+.pa-s2,.pa:has(#pa-2:checked) .pa-s1{opacity:0;visibility:hidden}
+.pa:has(#pa-2:checked) .pa-s2{opacity:1;visibility:visible}
+.pa-trilho{width:100%;box-sizing:border-box;padding-left: var(--spacing-4);display:flex;align-items:stretch;gap: var(--spacing-3-5);transition:transform .55s cubic-bezier(.3,1.15,.5,1)}
+.pa:has(#pa-2:checked) .pa-trilho{transform:translateX(calc(-100% + 62px))}
+.pa-e1,.pa:has(#pa-2:checked) .pa-e2{display:none}
+.pa:has(#pa-2:checked) .pa-e1{display:block}
+.pa-d{width:8px;height:8px;border-radius: var(--radius-full);background:rgba(255,255,255,0.42);transition:width .3s ease,background .3s ease}
+.pa:has(#pa-1:checked) .pa-d1,.pa:has(#pa-2:checked) .pa-d2{width:28px;background: var(--progress)}
+@media (prefers-reduced-motion: reduce){
+.pa-f2,.pa-x,.pa-trilho,.pa-d{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen class="pa" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <input type="radio" name="pa" id="pa-1" checked class="sr-only">
+      <input type="radio" name="pa" id="pa-2" class="sr-only">
+      <div data-cena aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 844px; overflow: hidden">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 440px; background: var(--background) url('../assets/images/hero-card-black.webp') center top / cover"></div>
+        <div class="pa-f2" style="position: absolute; left: 0; right: 0; top: 0; height: 440px; background: var(--background) url('../assets/images/hero-card-black.webp') center top / cover"></div>
+        <div style="position: absolute; inset: 0 -1px; background: linear-gradient(180deg, rgba(var(--background-rgb), 0.40) 0%, rgba(var(--background-rgb), 0) 12%, rgba(var(--background-rgb), 0) 34%, rgba(var(--background-rgb), 0.55) 42%, rgba(var(--background-rgb), 0.92) 49%, var(--background) 54%)"></div>
+      </div>
+      <div style="height: 50px"></div>
+      <header style="position: relative; z-index: 2; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2"></svg>
+        </button>
+        <button aria-label="Como funciona" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="circle-question-mark" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div style="position: relative; z-index: 2; margin-top: auto; margin-bottom: -26px; display: flex; flex-direction: column; gap: var(--spacing-4-5)">
+        <div style="padding: 0 var(--spacing-6)"><span
+          style="height: 34px; padding: 0 13px 0 var(--spacing-1); box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); display: inline-flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-extrabold); white-space: nowrap"><span style="width: 26px; height: 26px; border-radius: var(--radius-full); background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="credit-card" width="14" height="14" stroke-width="2.2"></svg>
+          </span>Cartão de crédito</span><div
+          style="display: grid">
+            <div class="pa-x pa-s1">
+              <h1 style="margin: var(--spacing-3) 0 0; font-size: 30px; line-height: 36px; font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tighter); color: var(--foreground-strong); text-wrap: balance">Seu cartão iGreen, sem anuidade</h1>
+            </div>
+            <div class="pa-x pa-s2">
+              <h1 style="margin: var(--spacing-3) 0 0; font-size: 30px; line-height: 36px; font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tighter); color: var(--foreground-strong); text-wrap: balance">Premium: o dobro de cashback</h1>
+            </div>
+          </div></div>
+        <div role="region" aria-roledescription="carrossel" aria-label="Escolher o cartão" style="position: relative; overflow: hidden">
+          <div class="pa-trilho">
+            <div style="flex: 0 0 calc(100% - 38px); min-width: 0; box-sizing: border-box; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: 32px; box-shadow: 0 -6px 40px rgba(0,0,0,0.45); padding: var(--spacing-1-5) var(--spacing-4) var(--spacing-4-5); display: flex; flex-direction: column">
+              <div style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2-5)">
+                <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold)">Com o iGreen Pay</span>
+                <span style="height: 24px; padding: 0 var(--spacing-2-5); flex-shrink: 0; border-radius: var(--radius-full); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; white-space: nowrap">Sem anuidade</span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="zap" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Virtual na hora</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Use assim que for aprovado</span>
+                </span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="sliders-horizontal" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Limite que você ajusta</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Definido na análise de crédito</span>
+                </span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="pix" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Fatura paga por Pix</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Com o saldo do Pay ou de outro banco</span>
+                </span>
+              </div>
+              <div style="margin-top: auto; padding-top: var(--spacing-2-5)">
+                <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Pedir o iGreen Pay</button>
+              </div>
+            </div>
+            <div style="flex: 0 0 calc(100% - 38px); min-width: 0; box-sizing: border-box; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: 32px; box-shadow: 0 -6px 40px rgba(0,0,0,0.45); padding: var(--spacing-1-5) var(--spacing-4) var(--spacing-4-5); display: flex; flex-direction: column">
+              <div style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2-5)">
+                <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold)">Com o Premium</span>
+                <span style="height: 24px; padding: 0 var(--spacing-2-5); flex-shrink: 0; border-radius: var(--radius-full); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; white-space: nowrap">Convite</span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="coins" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Cashback em dobro</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Nas contas iGreen pagas no cartão</span>
+                </span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="gem" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Cartão de metal</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Preto, com o seu nome</span>
+                </span>
+              </div>
+              <div style="min-height: 58px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="headset" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Atendimento prioritário</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Fila própria no chat, 24 horas</span>
+                </span>
+              </div>
+              <div style="margin-top: auto; padding-top: var(--spacing-2-5)">
+                <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Pedir o Premium</button>
+              </div>
+            </div>
+          </div>
+          <label for="pa-2" class="pa-e2" aria-label="Ver o Premium" style="position: absolute; right: 0; top: 0; bottom: 0; width: 34px"></label>
+          <label for="pa-1" class="pa-e1" aria-label="Ver o iGreen Pay" style="position: absolute; left: 0; top: 0; bottom: 0; width: 34px"></label>
+        </div>
+        <div style="margin-top: -6px; display: flex; justify-content: center; gap: 0">
+          <label for="pa-1" aria-label="Cartão 1 de 2" style="height: 20px; padding: 0 var(--spacing-1); display: flex; align-items: center">
+            <span class="pa-d pa-d1"></span>
+          </label>
+          <label for="pa-2" aria-label="Cartão 2 de 2" style="height: 20px; padding: 0 var(--spacing-1); display: flex; align-items: center">
+            <span class="pa-d pa-d2"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

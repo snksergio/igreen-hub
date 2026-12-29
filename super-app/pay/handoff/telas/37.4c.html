@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37.4c · A selfie não confere</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/37-esqueci-meu-pin.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.nf-tr{stroke-dasharray:26;stroke-dashoffset:0;animation:nf-traco .55s .2s ease-out both}
+@keyframes nf-traco{from{stroke-dashoffset:26}
+to{stroke-dashoffset:0}}
+.nf-halo{animation:nf-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes nf-pop{from{transform:scale(.72);opacity:0}
+to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+.nf-tr,.nf-halo{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div aria-hidden="true" style="position: absolute; left: -60px; right: -60px; top: 120px; height: 330px; background: radial-gradient(34% 36% at 50% 46%, rgba(245,196,81,0.34) 0%, rgba(245,196,81,0.08) 55%, rgba(245,196,81,0) 100%), radial-gradient(22% 20% at 70% 26%, rgba(var(--glow-rgb), calc(0.10 * var(--glow-card))) 0%, rgba(var(--glow-rgb), 0) 100%)"></div>
+      <div style="height: 50px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--spacing-4)">
+        <button aria-label="Fechar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="x" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div style="position: relative; margin-top: 104px; display: flex; justify-content: center">
+        <span class="nf-halo" style="width: 124px; height: 124px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); border: 1px solid var(--border-strong); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center">
+          <span style="width: 84px; height: 84px; border-radius: var(--radius-full); background: var(--warning); display: flex; align-items: center; justify-content: center">
+            <span style="display: flex; color: var(--warning-foreground)">
+              <svg data-icon="circle-alert" width="38" height="38" stroke-width="2.2"></svg>
+            </span>
+          </span>
+        </span>
+      </div>
+      <div style="position: relative; margin-top: var(--spacing-4-5); padding: 0 var(--spacing-6); text-align: center; display: flex; flex-direction: column; align-items: center">
+        <h1 style="margin: 0; font-size: var(--text-heading-lg); line-height: var(--leading-8); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tighter); text-wrap: balance">Não deu para confirmar que é você</h1>
+        <span style="margin-top: var(--spacing-2); font-size: var(--text-base); line-height: var(--leading-5-5); color: var(--secondary-foreground); text-wrap: pretty">A foto ficou diferente da do seu cadastro. Tente num lugar com mais luz, sem óculos escuros nem boné.</span>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Tentar de novo</button>
+      <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Falar com a gente</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

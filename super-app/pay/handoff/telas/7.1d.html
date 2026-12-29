@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1d · Já tem cinco chaves</title>
+<!-- Tipo: sheet. Construa só o que está em role="dialog"; o resto é a tela que fica atrás. Fluxo: ../fluxos/07-minhas-chaves-e-portabilidade.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Minhas chaves</h1>
+        <button aria-label="Ajuda" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="circle-question-mark" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <p style="margin: var(--spacing-2) var(--spacing-5) 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--muted-foreground)">Você tem <strong style="color: var(--foreground); font-weight: var(--font-weight-extrabold)">5 de 5 chaves</strong>. Quem envia Pix por elas não precisa dos dados da sua conta.</p>
+      <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+        <div style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="id-card" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">CPF</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">•••.315.208-••</span>
+          </span>
+          <button aria-label="Copiar chave CPF" style="width: 40px; height: 40px; margin-right: -8px; flex-shrink: 0; border: 0; padding: 0; border-radius: var(--radius-full); background: none; color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="copy" width="19" height="19" stroke-width="1.9"></svg>
+          </button>
+        </div>
+        <div style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+          <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="hash" width="20" height="20" stroke-width="1.8"></svg>
+          </span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+            <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Chave aleatória</span>
+            <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">7f3a9c21-…-5e8d0b7f</span>
+          </span>
+          <button aria-label="Copiar chave aleatória" style="width: 40px; height: 40px; margin-right: -8px; flex-shrink: 0; border: 0; padding: 0; border-radius: var(--radius-full); background: none; color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="copy" width="19" height="19" stroke-width="1.9"></svg>
+          </button>
+        </div>
+        <a href="#" style="min-height: 56px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: var(--spacing-3); font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); color: var(--link); text-decoration: none"><span style="width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); border: 1.5px dashed rgba(92,211,148,0.6); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="plus" width="18" height="18" stroke-width="2.2"></svg>
+        </span>Cadastrar nova chave</a>
+      </div>
+      <span style="display: block; margin: var(--spacing-4-5) var(--spacing-5) 0; font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--muted-foreground)">Portabilidade</span>
+      <div style="margin: var(--spacing-2) var(--spacing-4) 0; border-radius: var(--radius-5xl); background: var(--success-surface); border: 1px solid var(--success-border); padding: 5px 5px 0; box-shadow: var(--shadow-highlight)">
+        <div style="border-radius: calc(var(--radius-5xl) - 5px); background: var(--card-solid-glow), var(--card-solid); border: 1px solid var(--border); padding: var(--spacing-0-5) var(--spacing-4); box-shadow: var(--shadow-md)">
+          <a style="min-height: 68px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+            <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="arrow-left-right" width="20" height="20" stroke-width="1.8"></svg>
+            </span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Pedidos de portabilidade</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">1 pedido esperando sua resposta</span>
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--spacing-2-5)">
+              <span role="img" aria-label="Não lida" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--progress)"></span>
+              <span style="color: var(--subtle-foreground); display: flex">
+                <svg data-icon="chevron-right" width="18" height="18" stroke-width="2.2"></svg>
+              </span>
+            </span>
+          </a>
+        </div>
+        <div role="note" style="padding: var(--spacing-2-5) var(--spacing-3) var(--spacing-3); display: flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--success-text)">
+          <span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="info" width="15" height="15" stroke-width="2.1"></svg>
+          </span>
+          <span style="text-wrap: pretty">A portabilidade leva uma chave de um banco para outro em até 7 dias. Dá para cancelar antes de terminar.</span>
+        </div>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--overlay)"></div>
+    <div role="dialog" aria-label="Você já tem cinco chaves" style="position: absolute; left: 0; right: 0; bottom: 0; padding: var(--spacing-2-5) 0 var(--spacing-7-5); border-radius: var(--radius-4xl) var(--radius-4xl) 0 0; background: linear-gradient(90deg, rgba(222, 152, 74, 0) 6%, rgba(222, 152, 74, 0.8) 50%, rgba(222, 152, 74, 0) 94%) 0 0 / 100% 1px no-repeat, radial-gradient(58% 110px at 50% 0, rgba(222, 152, 74, 0.15) 0%, rgba(222, 152, 74, 0.05) 55%, rgba(222, 152, 74, 0) 100%), linear-gradient(180deg, rgba(222, 152, 74, 0.09) 0%, rgba(222, 152, 74, 0.035) 110px, rgba(222, 152, 74, 0) 230px), var(--popover); --key: rgba(255,255,255,0.06); border-top: 1px solid var(--input); box-shadow: var(--shadow-sheet); display: flex; flex-direction: column">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: var(--radius-full); background: var(--handle)"></span>
+      <div style="padding: var(--spacing-6-5) var(--spacing-6) 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span aria-hidden="true" data-sinal style="width: 84px; height: 84px; box-sizing: border-box; border-radius: var(--radius-full); background: radial-gradient(90% 90% at 50% 0%, rgba(222, 152, 74, 0.20) 0%, rgba(222, 152, 74, 0.05) 70%), rgba(0,0,0,0.22); border: 1px solid rgba(222, 152, 74, 0.26); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); color: #E9C08A; display: flex; align-items: center; justify-content: center">
+          <svg data-icon="key-round" width="38" height="38" stroke-width="1.6"></svg>
+        </span>
+        <h2 style="margin: var(--spacing-5-5) 0 0; font-size: var(--text-heading-sm); line-height: var(--leading-7); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tight); text-wrap: balance">Você já tem cinco chaves</h2>
+        <p style="margin: var(--spacing-1-5) 0 0; font-size: var(--text-md); line-height: var(--leading-5); color: var(--secondary-foreground); text-wrap: pretty">Esse é o máximo por conta. Exclua uma que você não usa para cadastrar outra.</p>
+      </div>
+      <div style="padding: var(--spacing-5-5) var(--spacing-4) 0; display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+        <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Escolher qual excluir</button>
+        <button style="box-sizing: border-box; font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; height: 52px; border-radius: 26px; width: 100%; border: 1px solid var(--border-strong); background: var(--secondary); color: var(--foreground)">Agora não</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

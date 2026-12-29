@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18.2 · Faturas · anteriores</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/18-faturas.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.trk input:checked+label{background: var(--inverse);color: var(--inverse-foreground)!important;font-weight: var(--font-weight-extrabold)!important;box-shadow: var(--shadow-xs)}
+.trk label{transition:background .2s ease,color .2s ease}
+.fa-sk{display:block;background:linear-gradient(90deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.14) 50%,rgba(255,255,255,0.07) 100%);background-size:200% 100%;animation:fa-br 1.4s ease-in-out infinite}
+@keyframes fa-br{from{background-position:100% 0}
+to{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){
+.fa-sk{animation:none}}
+.fa-pn{display:none}
+.fa:has(#fa-a:checked) .fa-pa,.fa:has(#fa-n:checked) .fa-pb{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen class="fa" style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Faturas</h1>
+        <span aria-hidden="true" style="width: 44px; flex-shrink: 0"></span>
+      </header>
+      <div style="margin: var(--spacing-3-5) var(--spacing-4) 0">
+        <div class="trk" role="radiogroup" aria-label="Faturas" style="height: 44px; padding: 3px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--secondary); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <input type="radio" name="fa" id="fa-a" class="sr-only">
+          <label for="fa-a" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Aberta</label>
+          <input type="radio" name="fa" id="fa-n" checked class="sr-only">
+          <label for="fa-n" style="border-radius: 19px; color: var(--secondary-foreground); font-size: var(--text-md); line-height: var(--leading-5); font-weight: var(--font-weight-bold); display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-0-5); box-sizing: border-box; white-space: nowrap">Anteriores</label>
+        </div>
+      </div>
+      <div class="fa-pn fa-pa">
+        <div style="margin: var(--spacing-4) var(--spacing-4) 0; border-radius: var(--radius-5xl); background: var(--success-surface); border: 1px solid var(--success-border); padding: 5px 5px 0; box-shadow: var(--shadow-highlight)">
+          <div style="border-radius: calc(var(--radius-5xl) - 5px); background: var(--card-solid-glow), var(--card-solid); border: 1px solid var(--border); padding: 0; box-shadow: var(--shadow-md)">
+            <a href="#" style="padding: var(--spacing-3-5) var(--spacing-4) var(--spacing-1-5); display: block; color: var(--foreground); text-decoration: none">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+                <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Fatura de janeiro</span>
+                <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: rgba(255,255,255,0.12); color: var(--secondary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="calendar" width="13" height="13" stroke-width="2.6"></svg>Aberta</span>
+              </div>
+              <div style="margin-top: var(--spacing-2)"><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-1); font-variant-numeric: tabular-nums; color: var(--foreground); white-space: nowrap">
+                <span style="font-size: var(--text-base); font-weight: var(--font-weight-extrabold)">R$</span>
+                <span style="font-size: var(--text-display-md); line-height: var(--leading-10-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tightest)">486</span>
+                <span style="font-size: var(--text-lg); font-weight: var(--font-weight-extrabold); color: var(--subtle-foreground)">,30</span>
+              </span></div>
+              <span style="display: block; margin-top: var(--spacing-0-5); font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground)">Fecha em 03/01 · vence em 10/01</span>
+              <span style="margin-top: var(--spacing-3); min-height: 48px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Ver lançamentos<span style="display: flex; align-items: center; gap: var(--spacing-1); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--muted-foreground)">9 lançamentos<span style="color: var(--subtle-foreground); display: flex">
+                <svg data-icon="chevron-right" width="18" height="18" stroke-width="2.2"></svg>
+              </span></span></span>
+            </a>
+          </div>
+          <div role="note" style="padding: var(--spacing-2-5) var(--spacing-3) var(--spacing-3); display: flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--success-text)">
+            <span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+              <svg data-icon="info" width="15" height="15" stroke-width="2.1"></svg>
+            </span>
+            <span style="text-wrap: pretty">O total pode mudar até o fechamento: compras novas entram e estornos abatem.</span>
+          </div>
+        </div>
+        <div style="margin-top: -4px">
+          <section style="margin-top: var(--spacing-7); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+            <div style="height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); padding: 0 var(--spacing-4) 0 var(--spacing-5)">
+              <h2 style="margin: 0; min-width: 0; font-size: var(--text-2xl); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-snug); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Seus gastos nesta fatura</h2>
+            </div>
+            <div style="padding: 0 var(--spacing-4); display: flex; gap: var(--spacing-2-5); overflow-x: auto; scrollbar-width: none">
+              <a href="#" aria-label="Mercado: R$&nbsp;200,40 em 2 compras, 41% da fatura" style="flex: 0 0 150px; box-sizing: border-box; padding: var(--spacing-3-5); border-radius: var(--radius-xl); background: var(--card-glow), var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="shopping-cart" width="18" height="18" stroke-width="1.9"></svg>
+                </span>
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: var(--text-base); line-height: 19px; font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Mercado</span>
+                  <span style="font-size: var(--text-xs); line-height: var(--leading-4); color: #929A95; white-space: nowrap">2 compras</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+                  <span style="font-size: var(--text-2xl); line-height: 23px; font-weight: var(--font-weight-semibold); white-space: nowrap; font-variant-numeric: tabular-nums">R$&nbsp;200,40</span>
+                  <span style="display: flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: #2FB36A"></span>41% da fatura</span>
+                </span>
+              </a>
+              <a href="#" aria-label="Transporte: R$&nbsp;107,10 em 3 compras, 22% da fatura" style="flex: 0 0 150px; box-sizing: border-box; padding: var(--spacing-3-5); border-radius: var(--radius-xl); background: var(--card-glow), var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="ev-charger" width="18" height="18" stroke-width="1.9"></svg>
+                </span>
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: var(--text-base); line-height: 19px; font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Transporte</span>
+                  <span style="font-size: var(--text-xs); line-height: var(--leading-4); color: #929A95; white-space: nowrap">3 compras</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+                  <span style="font-size: var(--text-2xl); line-height: 23px; font-weight: var(--font-weight-semibold); white-space: nowrap; font-variant-numeric: tabular-nums">R$&nbsp;107,10</span>
+                  <span style="display: flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--chart-2)"></span>22% da fatura</span>
+                </span>
+              </a>
+              <a href="#" aria-label="Restaurantes: R$&nbsp;104,40 em 2 compras, 21% da fatura" style="flex: 0 0 150px; box-sizing: border-box; padding: var(--spacing-3-5); border-radius: var(--radius-xl); background: var(--card-glow), var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="utensils" width="18" height="18" stroke-width="1.9"></svg>
+                </span>
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: var(--text-base); line-height: 19px; font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Restaurantes</span>
+                  <span style="font-size: var(--text-xs); line-height: var(--leading-4); color: #929A95; white-space: nowrap">2 compras</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+                  <span style="font-size: var(--text-2xl); line-height: 23px; font-weight: var(--font-weight-semibold); white-space: nowrap; font-variant-numeric: tabular-nums">R$&nbsp;104,40</span>
+                  <span style="display: flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: #D28E05"></span>21% da fatura</span>
+                </span>
+              </a>
+              <a href="#" aria-label="Saúde: R$&nbsp;46,90 em 1 compra, 10% da fatura" style="flex: 0 0 150px; box-sizing: border-box; padding: var(--spacing-3-5); border-radius: var(--radius-xl); background: var(--card-glow), var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="pill" width="18" height="18" stroke-width="1.9"></svg>
+                </span>
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: var(--text-base); line-height: 19px; font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Saúde</span>
+                  <span style="font-size: var(--text-xs); line-height: var(--leading-4); color: #929A95; white-space: nowrap">1 compra</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+                  <span style="font-size: var(--text-2xl); line-height: 23px; font-weight: var(--font-weight-semibold); white-space: nowrap; font-variant-numeric: tabular-nums">R$&nbsp;46,90</span>
+                  <span style="display: flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: #9887EF"></span>10% da fatura</span>
+                </span>
+              </a>
+              <a href="#" aria-label="Outros: R$&nbsp;27,50 em 1 compra, 6% da fatura" style="flex: 0 0 150px; box-sizing: border-box; padding: var(--spacing-3-5); border-radius: var(--radius-xl); background: var(--card-glow), var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--foreground-strong); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="ellipsis" width="18" height="18" stroke-width="1.9"></svg>
+                </span>
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: var(--text-base); line-height: 19px; font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Outros</span>
+                  <span style="font-size: var(--text-xs); line-height: var(--leading-4); color: #929A95; white-space: nowrap">1 compra</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+                  <span style="font-size: var(--text-2xl); line-height: 23px; font-weight: var(--font-weight-semibold); white-space: nowrap; font-variant-numeric: tabular-nums">R$&nbsp;27,50</span>
+                  <span style="display: flex; align-items: center; gap: var(--spacing-1-5); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-semibold); color: var(--muted-foreground); white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-full); background: #6F7772"></span>6% da fatura</span>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+        <div style="margin-top: -4px">
+          <section style="margin-top: var(--spacing-7); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+            <div style="height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); padding: 0 var(--spacing-4) 0 var(--spacing-5)">
+              <h2 style="margin: 0; min-width: 0; font-size: var(--text-2xl); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-snug); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Próximas faturas</h2>
+            </div>
+            <div style="margin: 0 var(--spacing-4); background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+              <div style="min-height: 64px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+                <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); display: flex; align-items: center; justify-content: center">
+                  <svg data-icon="tv" width="20" height="20" stroke-width="1.8"></svg>
+                </span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+                  <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Eletro Lar · 4 parcelas</span>
+                  <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">De fevereiro a maio, R$&nbsp;78,20 por mês</span>
+                </span>
+                <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;312,80</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="fa-pn fa-pb">
+        <div style="margin: var(--spacing-4) var(--spacing-4) 0; background: var(--card-glow), var(--card); border: 1px solid var(--border); border-radius: var(--radius-3xl); padding: var(--spacing-0-5) var(--spacing-4)">
+          <a href="#" style="min-height: 72px; box-sizing: border-box; padding: var(--spacing-3) 0; display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground); text-decoration: none">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wider); text-transform: uppercase; display: flex; align-items: center; justify-content: center">dez</span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Dezembro 2026</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Paga em 08/12</span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;521,70</span>
+              <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--success-muted); color: var(--success-muted-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="check" width="13" height="13" stroke-width="2.6"></svg>Paga</span>
+            </span>
+          </a>
+          <a href="#" style="min-height: 72px; box-sizing: border-box; padding: var(--spacing-3) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wider); text-transform: uppercase; display: flex; align-items: center; justify-content: center">nov</span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Novembro 2026</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Paga em 15/11</span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;390,25</span>
+              <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--success-muted); color: var(--success-muted-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="check" width="13" height="13" stroke-width="2.6"></svg>Paga</span>
+            </span>
+          </a>
+          <a href="#" style="min-height: 72px; box-sizing: border-box; padding: var(--spacing-3) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wider); text-transform: uppercase; display: flex; align-items: center; justify-content: center">out</span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Outubro 2026</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Paga em 08/10</span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;466,00</span>
+              <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--success-muted); color: var(--success-muted-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="check" width="13" height="13" stroke-width="2.6"></svg>Paga</span>
+            </span>
+          </a>
+          <a href="#" style="min-height: 72px; box-sizing: border-box; padding: var(--spacing-3) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle); color: var(--foreground); text-decoration: none">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--secondary); color: var(--secondary-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-wider); text-transform: uppercase; display: flex; align-items: center; justify-content: center">set</span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-0-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-bold)">Setembro 2026</span>
+              <span style="font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Paga em 09/09</span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1-5)">
+              <span style="font-size: var(--text-base); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--foreground)">R$&nbsp;538,10</span>
+              <span style="height: 24px; padding: 0 9px 0 7px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--success-muted); color: var(--success-muted-foreground); font-size: var(--text-xs); line-height: var(--leading-4); font-weight: var(--font-weight-extrabold); display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap"><svg data-icon="check" width="13" height="13" stroke-width="2.6"></svg>Paga</span>
+            </span>
+          </a>
+          <div role="status" aria-label="Carregando mais faturas" style="min-height: 72px; box-sizing: border-box; padding: var(--spacing-3) 0; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: var(--spacing-3)">
+            <span class="fa-sk" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--spacing-2)">
+              <span class="fa-sk" style="width: 118px; height: 12px; border-radius: var(--radius-full)"></span>
+              <span class="fa-sk" style="width: 84px; height: 10px; border-radius: var(--radius-full)"></span>
+            </span>
+            <span class="fa-sk" style="width: 72px; height: 12px; border-radius: var(--radius-full)"></span>
+          </div>
+        </div>
+        <span style="display: block; margin: var(--spacing-2-5) var(--spacing-5) 0; text-align: center; font-size: var(--text-sm); line-height: var(--leading-4-5); color: var(--muted-foreground)">Carregando mais faturas</span>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

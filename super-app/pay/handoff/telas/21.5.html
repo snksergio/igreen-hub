@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21.5 · Carregando</title>
+<!-- Tipo: carregando. Fluxo: ../fluxos/21-gestao-financeira.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.gf-sk{background:linear-gradient(90deg,rgba(255,255,255,0.06) 0%,rgba(255,255,255,0.13) 50%,rgba(255,255,255,0.06) 100%) 0 0/200% 100%;animation:gf-brilho 1.4s ease-in-out infinite}
+@keyframes gf-brilho{from{background-position:100% 0}
+to{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){
+.gf-sk{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="height: 48px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; gap: var(--spacing-2-5); padding: 0 var(--spacing-4)">
+        <button aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--inverse); border: 1px solid var(--inverse); box-shadow: var(--shadow-sm); color: var(--inverse-foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="arrow-left" width="19" height="19" stroke-width="2.1"></svg>
+        </button>
+        <h1 style="flex-grow: 1; min-width: 0; margin: 0; font-size: var(--text-xl); line-height: var(--leading-5-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-snug); color: var(--foreground-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Gestão financeira</h1>
+        <button aria-label="Como funciona" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="circle-question-mark" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div role="status" aria-busy="true" class="sr-only">Carregando a gestão financeira</div>
+      <div aria-hidden="true">
+        <div style="margin: var(--spacing-2-5) var(--spacing-4) 0; display: flex; justify-content: space-between; align-items: center">
+          <span class="gf-sk" style="display: block; width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+          <span class="gf-sk" style="display: block; width: 170px; height: 44px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+          <span class="gf-sk" style="display: block; width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+        </div>
+        <div style="margin: var(--spacing-4-5) var(--spacing-4) 0; display: flex; gap: var(--spacing-2)">
+          <span class="gf-sk" style="display: block; width: 70px; height: 36px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+          <span class="gf-sk" style="display: block; width: 76px; height: 36px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+          <span class="gf-sk" style="display: block; width: 80px; height: 36px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+        </div>
+        <div style="margin: var(--spacing-7-5) var(--spacing-5) 0">
+          <span class="gf-sk" style="display: block; width: 140px; height: 20px; flex-shrink: 0; border-radius: var(--radius-sm)"></span>
+        </div>
+        <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; box-sizing: border-box; padding: var(--spacing-4); border-radius: var(--radius-4xl); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: var(--spacing-4)">
+          <span class="gf-sk" style="display: block; width: 100%; height: 44px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+          <div style="display: flex; gap: var(--spacing-3-5)">
+            <span class="gf-sk" style="display: block; width: 130px; height: 46px; flex-shrink: 0; border-radius: var(--radius-sm)"></span>
+            <span class="gf-sk" style="display: block; width: 130px; height: 46px; flex-shrink: 0; border-radius: var(--radius-sm)"></span>
+          </div>
+          <span class="gf-sk" style="display: block; width: 100%; height: 150px; flex-shrink: 0; border-radius: 12px"></span>
+        </div>
+        <div style="margin: var(--spacing-7-5) var(--spacing-5) 0">
+          <span class="gf-sk" style="display: block; width: 130px; height: 20px; flex-shrink: 0; border-radius: var(--radius-sm)"></span>
+        </div>
+        <div style="margin: var(--spacing-3-5) var(--spacing-4) 0; padding: 0 var(--spacing-4); border-radius: var(--radius-3xl); border: 1px solid var(--border-subtle)">
+          <div style="padding: var(--spacing-3-5) 0; display: flex; align-items: center; gap: var(--spacing-3)">
+            <span class="gf-sk" style="display: block; width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--spacing-2)">
+              <span class="gf-sk" style="display: block; width: 150px; height: 14px; flex-shrink: 0; border-radius: var(--radius-xs)"></span>
+              <span class="gf-sk" style="display: block; width: 96px; height: 24px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2)">
+              <span class="gf-sk" style="display: block; width: 76px; height: 14px; flex-shrink: 0; border-radius: var(--radius-xs)"></span>
+              <span class="gf-sk" style="display: block; width: 52px; height: 12px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            </span>
+          </div>
+          <div style="padding: var(--spacing-3-5) 0; display: flex; align-items: center; gap: var(--spacing-3); border-top: 1px solid var(--border-subtle)">
+            <span class="gf-sk" style="display: block; width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--spacing-2)">
+              <span class="gf-sk" style="display: block; width: 150px; height: 14px; flex-shrink: 0; border-radius: var(--radius-xs)"></span>
+              <span class="gf-sk" style="display: block; width: 96px; height: 24px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2)">
+              <span class="gf-sk" style="display: block; width: 76px; height: 14px; flex-shrink: 0; border-radius: var(--radius-xs)"></span>
+              <span class="gf-sk" style="display: block; width: 52px; height: 12px; flex-shrink: 0; border-radius: var(--radius-full)"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height: 34px"></div>
+  </div>
+</div>
+</body>
+</html>

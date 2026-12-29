@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.4c · Pago depois das 22h</title>
+<!-- Tipo: tela. Fluxo: ../fluxos/10-pagar-boleto.md -->
+<link rel="stylesheet" href="../sistema/tokens.css">
+<link rel="stylesheet" href="../sistema/base.css">
+<script src="../assets/screen.js" defer></script>
+<style>
+.es-tr{stroke-dasharray:26;stroke-dashoffset:0;animation:es-traco .55s .2s ease-out both}
+@keyframes es-traco{from{stroke-dashoffset:26}
+to{stroke-dashoffset:0}}
+.es-halo{animation:es-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes es-pop{from{transform:scale(.72);opacity:0}
+to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+.es-tr,.es-halo{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div data-screen style="position: relative; height: 844px; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); overflow: hidden">
+    <div data-background aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 460px; background: var(--background-glow), linear-gradient(165deg, var(--background-from) 0%, var(--background-via) 46%, var(--background-to) 100%); mask-image: linear-gradient(180deg, #000 38%, transparent)"></div>
+    <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column">
+      <div aria-hidden="true" style="position: absolute; left: -60px; right: -60px; top: 20px; height: 330px; background: radial-gradient(34% 36% at 50% 46%, rgba(var(--glow-rgb), calc(0.16 * var(--glow-card))) 0%, rgba(var(--glow-rgb), calc(0.04 * var(--glow-card))) 55%, rgba(var(--glow-rgb), 0) 100%)"></div>
+      <div style="height: 50px"></div>
+      <header style="position: relative; height: 52px; display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--spacing-4)">
+        <button aria-label="Fechar" style="width: 44px; height: 44px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full); background: var(--muted); border: 1px solid var(--border-strong); color: var(--foreground); display: flex; align-items: center; justify-content: center">
+          <svg data-icon="x" width="19" height="19" stroke-width="2"></svg>
+        </button>
+      </header>
+      <div style="position: relative; margin-top: var(--spacing-1); display: flex; justify-content: center">
+        <span class="es-halo" style="width: 124px; height: 124px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--card); border: 1px solid var(--border-strong); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center">
+          <span style="width: 84px; height: 84px; border-radius: var(--radius-full); background: var(--track); display: flex; align-items: center; justify-content: center">
+            <span style="display: flex; color: var(--foreground)">
+              <svg data-icon="clock-4" width="36" height="36" stroke-width="1.9"></svg>
+            </span>
+          </span>
+        </span>
+      </div>
+      <div style="position: relative; margin-top: var(--spacing-4-5); padding: 0 var(--spacing-6); text-align: center; display: flex; flex-direction: column; align-items: center">
+        <h1 style="margin: 0; font-size: var(--text-heading-lg); line-height: var(--leading-8); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tighter); text-wrap: balance">Seu pagamento sai amanhã</h1>
+        <div style="margin-top: var(--spacing-1-5)"><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-1); font-variant-numeric: tabular-nums; color: var(--foreground); white-space: nowrap">
+          <span style="font-size: var(--text-base); font-weight: var(--font-weight-extrabold)">R$</span>
+          <span style="font-size: var(--text-display-sm); line-height: var(--leading-9-5); font-weight: var(--font-weight-extrabold); letter-spacing: var(--tracking-tightest)">134</span>
+          <span style="font-size: var(--text-lg); font-weight: var(--font-weight-extrabold); color: var(--subtle-foreground)">,90</span>
+        </span></div>
+        <span style="margin-top: var(--spacing-0-5); font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); text-wrap: pretty">para Escola Raio de Sol</span>
+      </div>
+      <div style="margin: var(--spacing-4-5) var(--spacing-4) 0; border-radius: var(--radius-5xl); background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.05) 100%); border: 1px solid rgba(255,255,255,0.14); padding: 5px 5px 0; box-shadow: var(--shadow-highlight)">
+        <div style="border-radius: calc(var(--radius-5xl) - 5px); background: var(--card-solid-glow), var(--card-solid); border: 1px solid var(--border); padding: var(--spacing-2) var(--spacing-4); box-shadow: var(--shadow-md)">
+          <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5)">
+            <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Vai sair em</span>
+            <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Quinta, 17/12/2026</span>
+          </div>
+          <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+            <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Vencimento</span>
+            <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Sexta, 18/12/2026</span>
+          </div>
+          <div style="min-height: 46px; box-sizing: border-box; padding: var(--spacing-2-5) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3-5); border-top: 1px solid var(--border-subtle)">
+            <span style="font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground); white-space: nowrap">Situação</span>
+            <span style="font-size: var(--text-md); line-height: 19px; font-weight: var(--font-weight-bold); text-align: right; min-width: 0">Agendado</span>
+          </div>
+        </div>
+        <div role="note" style="padding: var(--spacing-2-5) var(--spacing-3) var(--spacing-3); display: flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-sm); line-height: var(--leading-4-5); font-weight: var(--font-weight-bold); color: var(--secondary-foreground)">
+          <span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--muted); display: flex; align-items: center; justify-content: center">
+            <svg data-icon="info" width="15" height="15" stroke-width="2.1"></svg>
+          </span>
+          <span style="text-wrap: pretty">Passou das 22h. O pagamento sai no próximo dia útil, antes do vencimento.</span>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; padding: var(--spacing-3) var(--spacing-4) var(--spacing-7-5); display: flex; flex-direction: column; gap: var(--spacing-2-5)">
+      <button style="height: 54px; box-sizing: border-box; border-radius: var(--radius-full); font: inherit; font-size: var(--text-lg); line-height: var(--leading-5); font-weight: var(--font-weight-extrabold); display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); text-decoration: none; white-space: nowrap; width: 100%; border: 0; background: var(--primary); box-shadow: var(--shadow-button); color: var(--primary-foreground)">Voltar ao início</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
