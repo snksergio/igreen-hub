@@ -60,7 +60,7 @@ Tela. [html](../telas/40.3d.html), [imagem](../telas/40.3d.webp)
 
 ### 40.4 · A chave foi liberada
 
-Tela. [html](../telas/40.4.html), [imagem](../telas/40.4.webp). Mesma estrutura de 40.3b (63% igual). O que é novo no texto: "A chave foi liberada", "Falta confirmar que o celular é seu.", "Chave", "(00) 98844-7120", "Confirme até", "15/01/2027" e mais 3.
+Tela. [html](../telas/40.4.html), [imagem](../telas/40.4.webp). Mesma estrutura de 40.3b (63% igual). O que é novo no texto: "A chave foi liberada", "Falta confirmar que o celular é seu.", "Chave", "(31) 98844-7120", "Confirme até", "15/01/2027" e mais 3.
 
 Decisão: Ela confirma até 15/01?
 
@@ -108,27 +108,27 @@ Decisão: Ela ainda usa a chave?
 
 ### 40.7b · Liberar a chave
 
-Sheet. [html](../telas/40.7b.html), [imagem](../telas/40.7b.webp). Mesma estrutura de 40.3c (72% igual). O que é novo no texto: "Liberar esta chave?", "Os Pix para (00) 99187-2045 deixam de cair no iGreen Pay. A o…", "Liberar chave", "Continuar com a chave". Atrás da sheet: 40.7.
+Sheet. [html](../telas/40.7b.html), [imagem](../telas/40.7b.webp). Mesma estrutura de 40.3c (72% igual). O que é novo no texto: "Liberar esta chave?", "Os Pix para (31) 99187-2045 deixam de cair no iGreen Pay. A o…", "Liberar chave", "Continuar com a chave". Atrás da sheet: 40.7.
 
 - Toca em "Liberar chave" → 40.7c Chave liberada
 - Volta. Toca em "Continuar com a chave" → 40.7 Pediram a sua chave
 
 ### 40.7c · Chave liberada
 
-Tela. [html](../telas/40.7c.html), [imagem](../telas/40.7c.webp). Estado de 40.3d (99% igual). O que é novo no texto: "A chave (00) 99187-2045 foi liberada".
+Tela. [html](../telas/40.7c.html), [imagem](../telas/40.7c.webp). Estado de 40.3d (99% igual). O que é novo no texto: "A chave (31) 99187-2045 foi liberada".
 
 - Fim do caminho, ou continua em outro fluxo
 
 ### 40.7d · A chave parou de funcionar
 
-Tela. [html](../telas/40.7d.html), [imagem](../telas/40.7d.webp). Mesma estrutura de 40.4 (75% igual). O que é novo no texto: "Sua chave parou de funcionar", "Outra pessoa pediu a chave e você não respondeu até 23/12.", "(00) 99187-2045", "Dá para recuperar até", "30/12/2026", "Depois dessa data, ela vai para a outra pessoa." e mais 2.
+Tela. [html](../telas/40.7d.html), [imagem](../telas/40.7d.webp). Mesma estrutura de 40.4 (75% igual). O que é novo no texto: "Sua chave parou de funcionar", "Outra pessoa pediu a chave e você não respondeu até 23/12.", "(31) 99187-2045", "Dá para recuperar até", "30/12/2026", "Depois dessa data, ela vai para a outra pessoa." e mais 2.
 
 - Toca em "Recuperar a chave" → 40.8 Código de confirmação
 - Toca em "Deixar com a outra pessoa" → 7.1 Minhas chaves (fluxo 7)
 
 ### 40.8 · Código de confirmação
 
-Tela. [html](../telas/40.8.html), [imagem](../telas/40.8.webp). Mesma estrutura de 40.5 (96% igual). O que é novo no texto: "Reivindicação de chave", "Mandamos 6 números por SMS para (00) 99187-2045".
+Tela. [html](../telas/40.8.html), [imagem](../telas/40.8.webp). Mesma estrutura de 40.5 (96% igual). O que é novo no texto: "Reivindicação de chave", "Mandamos 6 números por SMS para (31) 99187-2045".
 
 Decisão: O código está certo?
 
@@ -143,7 +143,7 @@ Tela. [html](../telas/40.8b.html), [imagem](../telas/40.8b.webp). Estado de 40.8
 
 ### 40.9 · A chave continua com você
 
-Tela. [html](../telas/40.9.html), [imagem](../telas/40.9.webp). Mesma estrutura de 40.6 (86% igual). O que é novo no texto: "A chave continua com você", "O pedido da outra pessoa foi cancelado.", "(00) 99187-2045", "Confirmada em", "Os Pix para este celular seguem caindo no iGreen Pay.".
+Tela. [html](../telas/40.9.html), [imagem](../telas/40.9.webp). Mesma estrutura de 40.6 (86% igual). O que é novo no texto: "A chave continua com você", "O pedido da outra pessoa foi cancelado.", "(31) 99187-2045", "Confirmada em", "Os Pix para este celular seguem caindo no iGreen Pay.".
 
 - Toca em "Ver minhas chaves" → 7.1 Minhas chaves (fluxo 7)
 

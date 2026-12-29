@@ -36,7 +36,7 @@ O número é o endereço de tudo. A tela 2.4b está em `telas/2.4b.html` (a medi
 
 ## O que ainda não está decidido
 
-As regras têm quatro situações: confirmada (C), do desenho original (D), suposição (S) e em aberto para o time técnico (T). São 92 suposições, 56 regras do desenho original que ninguém confirmou e 58 perguntas técnicas.
+As regras têm quatro situações: confirmada (C), do desenho original (D), suposição (S) e em aberto para o time técnico (T). São 93 suposições, 56 regras do desenho original que ninguém confirmou e 57 perguntas técnicas.
 
 - **S e D**: siga o desenho e deixe o valor num lugar só, com o código no comentário: `const DIAS_PARA_NOVO_PEDIDO = 90; // Pay S1.5, a validar`. Quando alguém decidir, muda uma linha.
 - **T**: deixe a costura pronta (tipo, função e dado de exemplo) e pergunte ao dev antes de escolher.

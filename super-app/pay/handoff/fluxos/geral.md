@@ -1,5 +1,9 @@
 # Regras que valem para todos os fluxos
 
+### Confirmado
+
+- **C0.1** Nas telas, a conta e o cartão são sempre iGreen Pay. O nome de quem emite o cartão ou processa a conta não aparece em nenhum texto, nem em mensagem de erro que venha do serviço. Telas 1.3, 1.3b. Fonte: decisão do dono do desenho, 29/12/2026.
+
 ### Do desenho original, ninguém confirmou
 
 - **D0.1** O PIN do app tem 6 números e confirma tudo que move dinheiro, muda segurança ou revela dado do cartão. Telas 2.5, 1.7, 16.2, 29.5.

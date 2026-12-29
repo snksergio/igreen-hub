@@ -78,7 +78,7 @@ Tela. [html](../telas/28.2b.html), [imagem](../telas/28.2b.webp). Estado de 28.2
 
 ### 28.2c · Celular novo
 
-Tela. [html](../telas/28.2c.html), [imagem](../telas/28.2c.webp). Mesma estrutura de 28.2 (86% igual). O que é novo no texto: "Trocar celular", "Qual é o seu celular novo?", "A gente manda um código por SMS, para ter certeza de que é seu.", "Celular novo", "(00) 98844-7120", "Hoje: (00) 99187-2045. Até confirmar o novo, os avisos seguem…".
+Tela. [html](../telas/28.2c.html), [imagem](../telas/28.2c.webp). Mesma estrutura de 28.2 (86% igual). O que é novo no texto: "Trocar celular", "Qual é o seu celular novo?", "A gente manda um código por SMS, para ter certeza de que é seu.", "Celular novo", "(31) 98844-7120", "Hoje: (31) 99187-2045. Até confirmar o novo, os avisos seguem…".
 
 - Toca em "Enviar código" → 28.3c Código por SMS
 
@@ -99,7 +99,7 @@ Tela. [html](../telas/28.3b.html), [imagem](../telas/28.3b.webp). Estado de 28.3
 
 ### 28.3c · Código por SMS
 
-Tela. [html](../telas/28.3c.html), [imagem](../telas/28.3c.webp). Mesma estrutura de 28.3 (97% igual). O que é novo no texto: "Trocar celular", "Mandamos 6 números por SMS para (00) 98844-7120.".
+Tela. [html](../telas/28.3c.html), [imagem](../telas/28.3c.webp). Mesma estrutura de 28.3 (97% igual). O que é novo no texto: "Trocar celular", "Mandamos 6 números por SMS para (31) 98844-7120.".
 
 Decisão: O código está certo?
 
@@ -108,7 +108,7 @@ Decisão: O código está certo?
 
 ### 28.3d · Código do SMS errado
 
-Tela. [html](../telas/28.3d.html), [imagem](../telas/28.3d.webp). Estado de 28.3c (80% igual). O que é novo no texto: "Enviamos para (00) 98844-7120.", "Vale por 10 minutos.", "Código errado. Confira o SMS e digite de novo.", "Reenviar código".
+Tela. [html](../telas/28.3d.html), [imagem](../telas/28.3d.webp). Estado de 28.3c (80% igual). O que é novo no texto: "Enviamos para (31) 98844-7120.", "Vale por 10 minutos.", "Código errado. Confira o SMS e digite de novo.", "Reenviar código".
 
 - Volta. Toca em "Reenviar código" → 28.3c Código por SMS
 
@@ -120,7 +120,7 @@ Tela. [html](../telas/28.4.html), [imagem](../telas/28.4.webp). Estado de 28.1 (
 
 ### 28.4b · Celular trocado
 
-Tela. [html](../telas/28.4b.html), [imagem](../telas/28.4b.webp). Estado de 28.1 (93% igual). O que é novo no texto: "(00) 98844-7120", "Celular atualizado".
+Tela. [html](../telas/28.4b.html), [imagem](../telas/28.4b.webp). Estado de 28.1 (93% igual). O que é novo no texto: "(31) 98844-7120", "Celular atualizado".
 
 - Volta às configurações (toca em o botão de ícone "Voltar") → 27.4 iGreen Pay (fluxo 27)
 

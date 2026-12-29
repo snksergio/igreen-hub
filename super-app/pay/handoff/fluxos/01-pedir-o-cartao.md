@@ -267,12 +267,12 @@ Tela. [html](../telas/1.10-premium.html), [imagem](../telas/1.10-premium.webp). 
 - **S1.3** O físico chega em até 7 dias úteis. Tela 1.10.
 - **S1.4** Pedimos só profissão, renda, nacionalidade e cargo público. O resto vem da conta. Tela 1.4.
 - **S1.5** Quem teve o crédito negado pede de novo depois de 90 dias (a data na tela é exemplo). Tela 1.9d.
+- **S1.6** Quem mais recebe os dados da pessoa fica escrito nos termos do cartão, que abrem no link, e não na tela. O jurídico confirma o texto. Telas 1.3, 1.3b.
 
 ### Em aberto, é do time técnico
 
 - **T1.1** A selfie é feita dentro do app ou numa página do parceiro de identidade? Muda a tela da câmera e a volta para o app. Telas 1.8, 1.8b, 1.8c, 1.8d.
 - **T1.2** O que o servidor devolve em cada etapa e em cada recusa, e como o app descobre que a pessoa tem convite. Telas 1.9, 1.9c, 1.9d, 1.9e, 1.2b.
-- **T1.3** O aceite precisa dizer o nome das empresas que recebem os dados da pessoa? O texto final é do jurídico. Telas 1.3, 1.3b.
 
 ## Cuidados
 
