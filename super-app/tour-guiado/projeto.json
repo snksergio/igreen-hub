@@ -1,10 +1,10 @@
 {
   "nome": "Tour guiado das novidades",
-  "descricao": "O padrão de tour para apresentar funcionalidades novas no app do Club e no do licenciado: apresentação, passos na própria tela, conclusão e como rever. Um motor só; cada demanda preenche o conteúdo.",
+  "descricao": "O padrão de tour para apresentar novidades nos apps: apresentação, passos na própria tela e como rever. Traz o componente React Native para baixar, com guia de instalação e de uso para pessoas e IA.",
   "tipo": "prototipo",
-  "atualizado": "2026-12-28",
+  "atualizado": "2026-12-29",
   "paginas": [
     { "nome": "Tour guiado: demonstração interativa", "arquivo": "index.html" }
   ],
-  "tags": ["guia", "onboarding", "passo a passo", "novidade", "tutorial", "recorrência", "clientes telecom", "pular", "react native", "ilustração"]
+  "tags": ["guia", "onboarding", "passo a passo", "novidade", "tutorial", "recorrência", "clientes telecom", "componente", "react native", "ilustração"]
 }
